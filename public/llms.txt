@@ -1,0 +1,27 @@
+# Glitchtune
+
+> AI voice agents that handle inbound and outbound customer calls like real humans. Built for businesses that need 24/7 coverage without hiring more staff.
+
+## Services
+
+- [AI Voice Agent Services](https://glitchtune.com/ai-voice-agent-services): Conversational AI that answers instantly, qualifies leads, and handles thousands of concurrent calls. Built for teams that need scale without sacrificing quality.
+- [AI Phone Agent](https://glitchtune.com/ai-phone-agent): An AI phone agent that picks up, qualifies, books, and follows up — inbound and outbound, around the clock, without scripts or hold music.
+- [AI Receptionist](https://glitchtune.com/ai-receptionist): An AI receptionist that answers every call instantly, books appointments, routes inquiries, and never takes a break.
+- [AI Call Automation](https://glitchtune.com/ai-call-automation): AI call automation that handles routing, follow-ups, and workflows so your team focuses on calls that actually need a human.
+- [Conversational AI Services](https://glitchtune.com/conversational-ai-services): Beyond chatbots and IVR menus. Conversational AI that understands context, remembers the thread, and resolves issues across voice and text.
+
+## Comparisons
+
+- [AI Voice Agents vs Call Centers](https://glitchtune.com/compare/ai-voice-agents-vs-call-centers): Traditional call centers are expensive and inconsistent. AI voice agents deliver 24/7 coverage at 95% lower cost with zero hold times.
+- [AI Receptionist vs Answering Service](https://glitchtune.com/compare/ai-receptionist-vs-answering-service): Answering services miss calls and charge premium rates. An AI receptionist answers every call instantly at a predictable monthly cost.
+
+## Resources
+
+- [FAQ](https://glitchtune.com/faq): Pricing, setup time, integrations, compliance, and what happens when the AI gets stuck.
+- [Blog: Why Businesses Lose Customers After Missed Calls](https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls): 85% of callers who reach voicemail never call back. Here's what's actually happening.
+
+## Contact
+
+- Email: 303suriya@gmail.com
+- Phone: +1 (205) 964-1201
+- Website: https://glitchtune.com

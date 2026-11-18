@@ -1,0 +1,241 @@
+import { useState } from 'react';
+import { ArrowLeft, Clock, Calendar, Globe, AlignLeft, Loader2, CheckCircle, Send } from 'lucide-react';
+import { supabase } from '../../lib/supabase';
+
+interface ConsultationFormProps {
+  selectedDate: Date;
+  selectedTime: string;
+  onBack: () => void;
+}
+
+const inputClass =
+  'w-full bg-[#111111] border border-[#222] rounded-lg px-5 py-3.5 text-white text-base placeholder-[#555] outline-none focus:border-[#ffb800] transition-colors';
+const labelClass = 'block text-[#ccc] text-sm font-medium mb-2 uppercase tracking-wider';
+const textareaClass =
+  'w-full bg-[#111111] border border-[#222] rounded-lg px-5 py-3.5 text-white text-base placeholder-[#555] outline-none focus:border-[#ffb800] transition-colors resize-none';
+
+type FormState = 'idle' | 'submitting' | 'success' | 'error';
+
+export default function ConsultationForm({ selectedDate, selectedTime, onBack }: ConsultationFormProps) {
+  const [formState, setFormState] = useState<FormState>('idle');
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [businessName, setBusinessName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [industry, setIndustry] = useState('');
+  const [businessOverview, setBusinessOverview] = useState('');
+  const [leadsPerMonth, setLeadsPerMonth] = useState('');
+  const [currentCrm, setCurrentCrm] = useState('');
+  const [aiVoiceGoals, setAiVoiceGoals] = useState('');
+  const [idealOutcome, setIdealOutcome] = useState('');
+
+  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const offset = new Date().getTimezoneOffset();
+  const absH = Math.floor(Math.abs(offset) / 60);
+  const absM = Math.abs(offset) % 60;
+  const sign = offset <= 0 ? '+' : '-';
+  const gmtLabel = `GMT${sign}${String(absH).padStart(2, '0')}:${String(absM).padStart(2, '0')}`;
+
+  const dateLabel = selectedDate.toLocaleDateString('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+
+  const endHour = (() => {
+    const match = selectedTime.match(/^(\d+):(\d+)\s*(AM|PM)$/i);
+    if (!match) return '';
+    let h = parseInt(match[1]);
+    const m = parseInt(match[2]);
+    const period = match[3].toUpperCase();
+    if (period === 'PM' && h !== 12) h += 12;
+    if (period === 'AM' && h === 12) h = 0;
+    let totalMin = h * 60 + m + 30;
+    let endH = Math.floor(totalMin / 60) % 24;
+    const endM = totalMin % 60;
+    const endPeriod = endH >= 12 ? 'PM' : 'AM';
+    if (endH > 12) endH -= 12;
+    if (endH === 0) endH = 12;
+    return `${endH}:${String(endM).padStart(2, '0')} ${endPeriod}`;
+  })();
+
+  const isValid =
+    fullName.trim() &&
+    email.trim() &&
+    businessName.trim() &&
+    phone.trim() &&
+    industry.trim() &&
+    businessOverview.trim() &&
+    leadsPerMonth.trim() &&
+    currentCrm.trim() &&
+    aiVoiceGoals.trim() &&
+    idealOutcome.trim();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!isValid) return;
+
+    setFormState('submitting');
+
+    const { error } = await supabase.from('consultation_bookings').insert({
+      full_name: fullName.trim(),
+      email: email.trim(),
+      business_name: businessName.trim(),
+      phone: phone.trim(),
+      industry: industry.trim(),
+      business_overview: businessOverview.trim(),
+      leads_per_month: leadsPerMonth.trim(),
+      current_crm: currentCrm.trim(),
+      ai_voice_goals: aiVoiceGoals.trim(),
+      ideal_outcome: idealOutcome.trim(),
+      selected_date: selectedDate.toISOString().split('T')[0],
+      selected_time: selectedTime,
+      timezone,
+    });
+
+    if (error) {
+      setFormState('error');
+      setTimeout(() => setFormState('idle'), 3000);
+    } else {
+      setFormState('success');
+    }
+  };
+
+  if (formState === 'success') {
+    return (
+      <div className="py-16 flex flex-col items-center text-center px-6">
+        <div className="w-16 h-16 rounded-full bg-[#ffb800]/10 border border-[#ffb800]/30 flex items-center justify-center mb-6">
+          <CheckCircle size={32} className="text-[#ffb800]" />
+        </div>
+        <h3 className="text-white text-xl font-semibold mb-2">You're all set!</h3>
+        <p className="text-[#999] text-sm max-w-sm leading-relaxed">
+          Your consultation is booked for {dateLabel} at {selectedTime}. Our team will reach out to confirm the details.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={onBack}
+        className="flex items-center gap-1.5 text-[#999] hover:text-white text-sm mb-5 transition-colors"
+      >
+        <ArrowLeft size={16} />
+        Back
+      </button>
+
+      <h3 className="text-white text-2xl font-semibold mb-2">Glitchtune - Introduction Call</h3>
+
+      <div className="border border-[#222] rounded-xl p-6 my-6 space-y-4">
+        <div className="flex items-center gap-3 text-[#999] text-base">
+          <Clock size={18} className="text-[#666] shrink-0" />
+          30 min
+        </div>
+        <div className="flex items-center gap-3 text-[#999] text-base">
+          <Calendar size={18} className="text-[#666] shrink-0" />
+          {selectedTime} - {endHour}, {dateLabel}
+        </div>
+        <div className="flex items-center gap-3 text-[#999] text-base">
+          <Globe size={18} className="text-[#666] shrink-0" />
+          {timezone} ({gmtLabel})
+        </div>
+        <div className="flex items-start gap-3 text-[#999] text-base">
+          <AlignLeft size={18} className="text-[#666] shrink-0 mt-0.5" />
+          <span>
+            <strong className="text-[#ccc]">For Businesses Who Want To Save Time & Make More Money By Automating Lead Nurturing With AI Agents.</strong>
+            <br />
+            <span className="text-sm text-[#777]">This is just a quick introduction to see if you would be a good fit for our solution.</span>
+          </span>
+        </div>
+      </div>
+
+      <h4 className="text-white text-lg font-semibold mb-5">Enter Details</h4>
+
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div>
+          <label className={labelClass}>Full Name *</label>
+          <input type="text" required value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="John Smith" className={inputClass} />
+        </div>
+
+        <div>
+          <label className={labelClass}>Email *</label>
+          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="john@company.com" className={inputClass} />
+        </div>
+
+        <div>
+          <label className={labelClass}>Name Of Business *</label>
+          <input type="text" required value={businessName} onChange={(e) => setBusinessName(e.target.value)} placeholder="Acme Inc." className={inputClass} />
+        </div>
+
+        <div>
+          <label className={labelClass}>Phone *</label>
+          <input type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+1 (555) 000-0000" className={inputClass} />
+        </div>
+
+        <div>
+          <label className={labelClass}>What Industry Are You In? *</label>
+          <input type="text" required value={industry} onChange={(e) => setIndustry(e.target.value)} placeholder="e.g. Real Estate, Healthcare, SaaS" className={inputClass} />
+        </div>
+
+        <div>
+          <label className={labelClass}>Give Me A Quick Overview Of Your Business *</label>
+          <textarea required rows={3} value={businessOverview} onChange={(e) => setBusinessOverview(e.target.value)} placeholder="What does your business do?" className={textareaClass} />
+        </div>
+
+        <div>
+          <label className={labelClass}>How Many Leads Do You Generate/Manage Per Month? *</label>
+          <input type="text" required value={leadsPerMonth} onChange={(e) => setLeadsPerMonth(e.target.value)} placeholder="e.g. 100-500" className={inputClass} />
+        </div>
+
+        <div>
+          <label className={labelClass}>What CRM Or System Do You Currently Use To Manage Your Leads? *</label>
+          <input type="text" required value={currentCrm} onChange={(e) => setCurrentCrm(e.target.value)} placeholder="e.g. HubSpot, Salesforce, GoHighLevel" className={inputClass} />
+        </div>
+
+        <div>
+          <label className={labelClass}>Describe What You're Hoping To Build With AI Voice *</label>
+          <textarea required rows={3} value={aiVoiceGoals} onChange={(e) => setAiVoiceGoals(e.target.value)} placeholder="What would your ideal AI voice agent do?" className={textareaClass} />
+        </div>
+
+        <div>
+          <label className={labelClass}>What Would Be Your Ideal Outcome By The End Of This Call? *</label>
+          <textarea required rows={2} value={idealOutcome} onChange={(e) => setIdealOutcome(e.target.value)} placeholder="What do you want to walk away with?" className={textareaClass} />
+        </div>
+
+        {formState === 'error' && (
+          <p className="text-red-400 text-sm">Something went wrong. Please try again.</p>
+        )}
+
+        <button
+          type="submit"
+          disabled={formState === 'submitting' || !isValid}
+          className="w-full flex items-center justify-center gap-2.5 bg-white text-black py-4 rounded-full font-medium text-base hover:bg-gray-100 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {formState === 'submitting' ? (
+            <>
+              <Loader2 size={16} className="animate-spin" />
+              Booking...
+            </>
+          ) : (
+            <>
+              <Send size={14} />
+              Book a Demo
+            </>
+          )}
+        </button>
+
+        <p className="text-[#666] text-xs leading-relaxed text-center pt-3">
+          By submitting this form, you agree to receive text messages and phone calls from Glitchtune, which may include automated, pre-recorded, or AI voice communications for marketing purposes. You can opt out at any time by replying STOP to texts or requesting removal during calls.
+        </p>
+        <div className="flex items-center justify-center gap-3 text-[11px]">
+          <span className="text-[#555] hover:text-[#999] cursor-pointer transition-colors">Privacy Policy</span>
+          <span className="text-[#444]">|</span>
+          <span className="text-[#555] hover:text-[#999] cursor-pointer transition-colors">Terms of Service</span>
+        </div>
+      </form>
+    </div>
+  );
+}
