@@ -1,10 +1,12 @@
 import { useState, lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Hero from './components/Hero';
 import MetricsStrip from './components/MetricsStrip';
 import ScrollReveal from './components/ScrollReveal';
 import BackToTop from './components/BackToTop';
-import ClickBurst from './components/ClickBurst';
+import SignalRule from './components/signal/SignalRule';
+import TimecodeRail from './components/signal/TimecodeRail';
+import RouteCut from './components/signal/RouteCut';
 
 function SectionSkeleton({ height = 'h-96' }: { height?: string }) {
   return (
@@ -44,31 +46,28 @@ const Pricing = lazy(() => import('./pages/Pricing'));
 
 function HomePage({ openContact }: { openContact: () => void }) {
   return (
-    <div className="px-4">
-      <div className="border border-[#222] rounded-2xl overflow-hidden mt-20">
+    <div className="px-3 sm:px-4 xl:pl-16">
+      <TimecodeRail />
+      <div className="border border-[#1f1f1f] rounded-2xl overflow-clip mt-[68px] lg:mt-[76px]">
         <Hero onOpenContact={openContact} />
-        <ScrollReveal>
-          <MetricsStrip />
-        </ScrollReveal>
+        <MetricsStrip />
         <Suspense fallback={<SectionSkeleton height="h-[600px]" />}>
           <ScrollReveal delay={100}>
             <UseCaseCards onCtaClick={openContact} />
           </ScrollReveal>
+        </Suspense>
+        <SignalRule variant="break" left="00:02:12 / Patching" right="Line 01" />
+        <Suspense fallback={<SectionSkeleton height="h-[400px]" />}>
+          <DeploymentJourney />
         </Suspense>
         <Suspense fallback={<SectionSkeleton height="h-[500px]" />}>
           <ScrollReveal>
             <BookingSection />
           </ScrollReveal>
         </Suspense>
-        <Suspense fallback={<SectionSkeleton height="h-[400px]" />}>
-          <ScrollReveal>
-            <DeploymentJourney />
-          </ScrollReveal>
-        </Suspense>
+        <SignalRule variant="pulse" left="00:04:12 / Signing off" right="Glitchtune" />
         <Suspense fallback={<SectionSkeleton height="h-[300px]" />}>
-          <ScrollReveal delay={100}>
-            <Footer onCtaClick={openContact} />
-          </ScrollReveal>
+          <Footer onCtaClick={openContact} />
         </Suspense>
       </div>
     </div>
@@ -78,12 +77,14 @@ function HomePage({ openContact }: { openContact: () => void }) {
 function App() {
   const [contactOpen, setContactOpen] = useState(false);
   const openContact = () => setContactOpen(true);
+  const { pathname } = useLocation();
 
   return (
     <div className="min-h-screen bg-[#0d0d0d]">
       <div className="noise-overlay" />
-      <ClickBurst />
+      <RouteCut />
       <Suspense fallback={<PageSkeleton />}>
+        <div key={pathname} className="gt-route">
         <Routes>
           <Route path="/" element={<HomePage openContact={openContact} />} />
           <Route path="/ai-voice-agent-services" element={<AIVoiceAgentServices onCtaClick={openContact} />} />
@@ -98,6 +99,7 @@ function App() {
           <Route path="/blog" element={<Blog onCtaClick={openContact} />} />
           <Route path="/blog/why-businesses-still-lose-customers-after-missed-calls" element={<BlogMissedCalls onCtaClick={openContact} />} />
         </Routes>
+        </div>
       </Suspense>
       <BackToTop />
       <Suspense fallback={null}>
