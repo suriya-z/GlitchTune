@@ -97,7 +97,7 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
       <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[#0d0d0d] border border-[#1a1a1a] rounded-2xl shadow-2xl">
         <div className="sticky top-0 z-10 bg-[#0d0d0d] border-b border-[#1a1a1a] px-6 py-5 flex items-center justify-between">
           <div>
-            <h2 className="text-white text-3xl" style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontWeight: 400 }}>
+            <h2 className="text-white text-xl font-semibold" style={{ fontFamily: "'Barlow', sans-serif" }}>
               Let's talk
             </h2>
             <p className="text-[#808080] text-sm mt-0.5">Tell us about your project</p>

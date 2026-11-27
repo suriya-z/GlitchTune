@@ -8,6 +8,7 @@ import {
   User,
   Gamepad2,
   Truck,
+  ChevronDown,
 } from "lucide-react";
 import { useTTS } from "../hooks/useTTS";
 
@@ -157,21 +158,13 @@ export default function DemoBox() {
   }, [text]);
 
   return (
-    <div className="bg-[#0f0f0f] border border-[#232323] rounded-sm">
-      <div className="flex items-center justify-between px-6 lg:px-10 py-3 border-b border-[#1c1c1c] gt-kicker text-[#5c5c5c]">
-        <span className="flex items-center gap-2">
-          <span className={state === "playing" ? "gt-onair" : "w-1.5 h-1.5 rounded-full bg-[#333]"} />
-          {state === "playing" ? "Recording / on air" : "Script / Take 01"}
-        </span>
-        <span className="hidden sm:inline">Voice EN-US</span>
-      </div>
-      <div className="p-6 lg:p-10">
-      <div className="mb-8 relative group">
-        <div className="relative border-l border-[#2a2a2a] focus-within:border-[#ffb800] transition-colors">
+    <div className="bg-[#111111]/95 backdrop-blur-sm rounded-xl border border-[#1a1a1a] p-8 lg:p-10">
+      <div className="mb-10 relative group">
+        <div className="relative rounded-lg border border-transparent transition-colors hover:border-[#333] focus-within:border-[#444]">
           <div
             ref={highlightRef}
             aria-hidden
-            className="absolute inset-0 p-4 text-[20px] sm:text-[24px] leading-[1.6] gt-serif whitespace-pre-wrap break-words overflow-hidden pointer-events-none text-[#e8e8e8]"
+            className="absolute inset-0 p-4 text-[22px] leading-[1.7] font-mono whitespace-pre-wrap break-words overflow-hidden pointer-events-none text-[#e0e0e0]"
           >
             {highlightTranscript(text)}
           </div>
@@ -181,77 +174,109 @@ export default function DemoBox() {
             onChange={handleTextChange}
             onScroll={syncScroll}
             spellCheck={false}
-            aria-label="Demo script"
-            className="relative w-full bg-transparent text-transparent caret-white text-[20px] sm:text-[24px] leading-[1.6] gt-serif resize-none p-4 outline-none placeholder-[#555] min-h-[140px]"
+            className="relative w-full bg-transparent text-transparent caret-white text-[22px] leading-[1.7] font-mono resize-none p-4 outline-none placeholder-[#555] min-h-[140px]"
             placeholder="Type your text here to convert to speech..."
             rows={5}
-            style={{ caretColor: "#ffb800" }}
+            style={{ caretColor: "white" }}
           />
         </div>
-        <div className="flex items-center justify-between mt-2 gt-kicker">
-          <span className="text-[#555] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">Editable script</span>
-          <span className={text.length > MAX_CHARS * 0.9 ? 'text-amber-500' : 'text-[#555]'}>
+        <div className="flex items-center justify-between mt-2">
+          <div className="opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="text-[11px] text-[#666] bg-[#333] px-2 py-1 rounded">
+              editable
+            </span>
+          </div>
+          <span className={`text-[11px] transition-colors ${
+            text.length > MAX_CHARS * 0.9 ? 'text-amber-500' : 'text-[#555]'
+          }`}>
             {text.length}/{MAX_CHARS}
           </span>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-5 border-t border-l border-[#1f1f1f] mb-8" role="group" aria-label="Voice channels">
-        {demoCategories.map((cat, i) => {
+      <div className="flex flex-wrap items-center gap-3 mb-8">
+        {demoCategories.map((cat) => {
           const Icon = cat.icon;
           const isActive = activeCategory === cat.id;
           return (
             <button
               key={cat.id}
               onClick={() => handleCategoryChange(cat.id)}
-              aria-pressed={isActive}
-              className={`relative text-left px-4 py-3 border-r border-b border-[#1f1f1f] transition-colors ${
-                isActive ? "bg-[#151515] text-white" : "text-[#8a8a8a] hover:text-white hover:bg-[#121212]"
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-full border transition-all text-sm ${
+                isActive
+                  ? "text-white"
+                  : "bg-transparent border-[#3a3a3a] text-[#999999] hover:border-[#555555] hover:text-white"
               }`}
+              style={isActive ? {
+                backgroundColor: `${cat.color}18`,
+                borderColor: `${cat.color}50`,
+                boxShadow: `0 0 12px ${cat.color}15`,
+              } : undefined}
             >
-              <span className="flex items-center justify-between gt-mono text-[10px] tracking-[0.16em] text-[#555] mb-2">
-                CH 0{i + 1}
-                <Icon size={13} style={{ color: isActive ? cat.color : "#555" }} />
-              </span>
-              <span className="text-[14px]">{cat.label}</span>
-              <span
-                className="absolute left-0 right-0 bottom-0 h-[2px] origin-left transition-transform duration-500"
-                style={{ backgroundColor: cat.color, transform: `scaleX(${isActive ? 1 : 0})` }}
-              />
+              <Icon size={14} style={{ color: isActive ? cat.color : cat.color }} />
+              {cat.label}
             </button>
           );
         })}
       </div>
 
-      <div className="flex items-center gap-5">
-        <div className="flex-1 flex items-center gap-3" aria-hidden="true">
-          <span className="gt-mono text-[11px] text-[#666] tabular-nums w-10">{String(Math.round(state === "playing" ? progress : 0)).padStart(3, "0")}%</span>
-          <div className="relative flex-1 h-px bg-[#2a2a2a]">
-            <div className="absolute inset-y-0 left-0 bg-[#ffb800]" style={{ width: `${state === "playing" ? progress : 0}%` }} />
+      {state === "playing" && (
+        <div className="mb-6">
+          <div className="h-1 w-full bg-[#333] rounded-full overflow-hidden">
             <div
-              className="absolute -top-[7px] w-px h-[15px] bg-white transition-[left] duration-100 ease-linear"
-              style={{ left: `${state === "playing" ? progress : 0}%` }}
+              className="h-full rounded-full transition-all duration-100 ease-linear"
+              style={{
+                width: `${progress}%`,
+                backgroundColor: activeCat.color,
+              }}
             />
           </div>
         </div>
+      )}
+
+      <div className="flex items-center justify-between">
+        <button className="flex items-center gap-2 px-3 py-2 rounded-lg text-white hover:text-gray-200 transition-all text-sm">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            className="rounded-full overflow-hidden flex-shrink-0"
+          >
+            <clipPath id="flagClip">
+              <circle cx="10" cy="10" r="10" />
+            </clipPath>
+            <g clipPath="url(#flagClip)">
+              <rect width="20" height="20" fill="#b22234" />
+              <rect y="1.54" width="20" height="1.54" fill="white" />
+              <rect y="4.62" width="20" height="1.54" fill="white" />
+              <rect y="7.69" width="20" height="1.54" fill="white" />
+              <rect y="10.77" width="20" height="1.54" fill="white" />
+              <rect y="13.85" width="20" height="1.54" fill="white" />
+              <rect y="16.92" width="20" height="1.54" fill="white" />
+              <rect width="8" height="10.77" fill="#3c3b6e" />
+            </g>
+          </svg>
+          English
+          <ChevronDown size={14} className="text-[#888]" />
+        </button>
 
         <button
           onClick={handlePlay}
           disabled={state === "loading" || !text.trim()}
-          className={`gt-btn-glow flex items-center gap-2.5 px-7 py-3 rounded-full font-medium transition-colors text-[12px] tracking-[0.14em] uppercase border ${
+          className={`flex items-center gap-2.5 px-7 py-3 rounded-full font-medium transition-all text-sm border ${
             state === "playing"
-              ? "bg-[#ff2d6f] text-white border-[#ff2d6f]"
+              ? "bg-[#dc2626] text-white border-[#dc2626] hover:bg-[#b91c1c]"
               : state === "loading"
-                ? "bg-[#e5e5e5] text-[#777] border-[#d4d4d4] cursor-wait"
+                ? "bg-[#e5e5e5] text-[#999] border-[#d4d4d4] cursor-wait"
                 : state === "error"
-                  ? "bg-[#fca5a5] text-[#7f1d1d] border-[#fca5a5]"
-                  : "bg-white text-black border-white hover:bg-[#f0f0f0]"
+                  ? "bg-[#fca5a5] text-[#991b1b] border-[#fca5a5]"
+                  : "bg-white text-black border-[#e0e0e0] hover:bg-gray-100"
           }`}
         >
           {state === "loading" ? (
             <>
               <Loader2 size={12} className="animate-spin" />
-              Generating
+              Generating...
             </>
           ) : state === "playing" ? (
             <>
@@ -270,7 +295,6 @@ export default function DemoBox() {
             </>
           )}
         </button>
-      </div>
       </div>
     </div>
   );
