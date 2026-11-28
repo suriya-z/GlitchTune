@@ -69,6 +69,7 @@ columns, four columns on a line, sticky aside with a list, split with a widget, 
 | Text links | the underline withdraws, the arrow travels |
 | Headings | letters tune in (random width and weight to the set value) |
 | Signal line | static to voice with scroll, breaks up near the pointer, keeps speaking at rest |
+| Footer | none: the footer is still. Hover and focus change colour only |
 | Page change | amber bands sweep across from alternating sides and off again; the lines jam while covered |
 
 **Idle state:** the signal line never stops moving while it is on screen.
@@ -95,15 +96,46 @@ CALL      sticky: [ h2 / clock / status marks (1-5) ] [ the call log (7-12) ]  [
 STATEMENT amber, full bleed: [ Never miss / a call ]  [ ~~~ line ~~~ ]  [ text (7-12) ]
 JOBS      paper: [ h2 (1-8) text (10-12) ]  index rows (1-7) | the row's sample call (9-12)
 PRICING   paper: [ h2 | text ]  three columns, the middle one black
-SETUP     sticky, 340svh: [ h2 | text, status ]  [ voice ~~~ | needle | static ///// ]
-          [ 1 | 2 | 3 | 4 ] each numeral tunes from thin to heavy as the needle passes it;
-          on step 4 the ground turns amber and the status reads Live. Phone: one step at a time.
+SETUP     paper, about one screen, still: [ label / h2 / text, centred ]
+          [ 1 Analyze | 2 Build | 3 Integrate | 4 Launch ] pill tabs
+          [ pictured card | pictured card ]  one on the lamp tint, one on stone, each with a small
+          still of the work (a call flow, a sorted list, a script, a voice, the tools, the numbers,
+          the four weeks, the live calls)
+          [ short card | short card | short card | short card ] ruled off by hairlines
+          Below 900px the pictured cards stack and the short cards are two to a row.
+          The client asked for this after telli.com's "How telli works": the structure is the same
+          kind (tabs over a ruled grid of cards); the words, pictures and palette are our own, and
+          every line on a card comes from a fact already published on the site.
 QUESTIONS [ sticky h2, link, tool marks (1-4) ] [ accordion (6-12) ]
 BOOKING   [ h2, text, facts (1-5) ] [ booking widget (7-12) ]
-FOOTER    amber: [ h2 | button ] [ dial ] [ four link columns hanging from it as stations ]
-          [ Glitchtune, as wide as the page, the signal drawn only inside its letters ]
+FOOTER    still, no motion, one screen on a desktop. Night ground:
+          [ h2 in serif italic, text, phone, email, button (1-4) ] [ Services | Resources | Company (6-12) ]
+          [ Glitchtune, heavy, about three quarters of the measure, centred ]
+          [ legal | back to the top ]
+          Below 900px the lead block stands above the three columns and the name takes the full
+          measure; below 560px the columns are two, the short groups stacked on the right.
 404       [ The number you dialed is not in service ]  [ static, never tunes ]
 ```
+
+## Footer: compact and still
+
+The client's brief, after five rejected footers (generic columns; a tuning scale; a field of signal
+lines; a spectrum of bars; two screens of poster type): no animation, one screen, no list of the
+home page's sections, and a reference picture to follow in spirit: a lead block on the left, three
+short columns of pages, the name large underneath, all on the night ground.
+
+- **No motion.** No driver, no canvas, no scroll reveal, no keyframes, no transitions. Hover and
+  focus change colour, at once. Do not add motion here without the client asking for it.
+- **One screen.** About 680px tall at 1340px wide. Anything added has to keep it there.
+- **The index lists pages only:** Services (five), Resources (FAQ and the two comparisons), Company
+  (Pricing, Blog) and one link to the voice demo. The home page's sections are not listed.
+- **Type:** the h2 is the system serif in italic (Georgia; no font file is loaded for it). The name
+  is Archivo at its normal width, weight 900, in the logo's own capitalisation. The wide capitals
+  the rest of the site uses for display are not used here: the client rejected them in the footer.
+- The name is fitted with container units (`100cqw` over its width in em, 5.24). If the name's
+  setting changes, measure it again and change the divisor.
+- Phone and email stand in the lead block with the button, not in a column of their own.
+- The codebase has no social links, so none are shown.
 
 ## Genericness test
 
@@ -119,8 +151,8 @@ progress bar became the dial's needle.
 - The hero scene's callers and lines are illustrative samples. Under reduced motion the scene plays in steps (nothing flies, shakes or turns) and has a pause button.
 - On `localhost` motion is always on, so previews on a machine with system animations off still move; `?motion=off` turns that off.
 - No full-screen menu: the nav is three stations (Services, Resources, Pricing). A mouse opens a band by resting on it, touch and keyboard by pressing; Escape closes it and returns focus.
-- Without motion the setup shows all four steps in tune and the bands open without animation.
-- Accessory removed in the last pass: fade-up reveals on supporting paragraphs. Only the hero reveals and the setup stage plays; everything else is on the page when it arrives.
+- Without motion the bands open without animation. The setup section is tabs and has no motion of its own.
+- Accessory removed in the last pass: fade-up reveals on supporting paragraphs. Only the hero reveals; everything else is on the page when it arrives.
 - Letters tune inside boxes of their final width, so the animation moves nothing around it (layout shift 0.003). On phones the headings below the fold tune word by word.
 - The ground changes through one fixed layer (`#ground`), a paint only. The ink variables switch in one step.
 - The 404 line is pinned to static (`data-fixed="0"`); the hero and inner-page lines are pinned in tune after the intro.

@@ -1,6 +1,7 @@
 import { CALLS } from '../motion/scene';
 import { lazy, memo, Suspense, useCallback, useState } from 'react';
 import Btn from '../components/Btn';
+import HowItWorks from '../components/HowItWorks';
 import { industries } from '../data/industries';
 
 const DemoBox = lazy(() => import('../components/DemoBox'));
@@ -67,13 +68,6 @@ const jobs = [
     text: 'It checks an unusual charge with the cardholder, freezes the card and opens the dispute. A person takes over when the caller asks for one.',
     link: { href: '/conversational-ai-services', label: 'See conversational AI' },
   },
-];
-
-const steps = [
-  { name: 'Analyze your workflow', line: 'We map your call flows and find what to automate.' },
-  { name: 'Build your agent', line: 'A custom voice trained on your brand, tone and protocols.' },
-  { name: 'Integrate your systems', line: 'It plugs into your CRM, calendar and telephony.' },
-  { name: 'Launch live calls', line: 'We go live with real-time monitoring and keep tuning.' },
 ];
 
 const plans = [
@@ -430,38 +424,17 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
         </div>
       </section>
 
-      {/* How it goes live: scrolling tunes the line step by step, from static on the left to a
-          voice across the whole width. On the fourth step the screen goes live. */}
-      <section className="sec setup" id="setup" data-setup data-theme="night" aria-labelledby="setup-h" tabIndex={-1}>
-        <div className="setup__stage">
-          <div className="setup__head w g">
+      {/* How it goes live: the four steps as tabs, each with its own cards. */}
+      <section className="sec how" id="setup" data-theme="paper" aria-labelledby="setup-h" tabIndex={-1}>
+        <div className="w">
+          <div className="how__head">
+            <p className="how__eyebrow data">How Glitchtune works</p>
             <h2 className="h-xl" id="setup-h" data-tune>
               Live on your line in four steps
             </h2>
-            <div>
-              <p className="muted">From conversation design to live deployment, we handle the entire workflow.</p>
-              <p className="setup__status data" aria-hidden="true">
-                <span data-setup-status>Step 1 of 4</span>
-              </p>
-            </div>
+            <p className="muted">From conversation design to live deployment, we handle the entire workflow.</p>
           </div>
-          <div className="setup__track">
-            <canvas className="signal setup__line" data-signal="setup" aria-hidden="true" />
-            <span className="setup__needle" data-setup-needle aria-hidden="true" />
-          </div>
-          <div className="w">
-            <ol className="setup__steps">
-              {steps.map((step, i) => (
-                <li key={step.name} data-setup-step>
-                  <span className="setup__n" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <h3>{step.name}</h3>
-                  <p>{step.line}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <HowItWorks />
         </div>
       </section>
 

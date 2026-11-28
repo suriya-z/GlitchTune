@@ -1,90 +1,92 @@
 import { memo } from 'react';
 import { useLocation } from 'react-router-dom';
-import Btn from './Btn';
-import { resourceLinks, serviceLinks, stations } from './SiteNav';
+import { ArrowRight, ArrowUp, Mail, Phone } from 'lucide-react';
+import { resourceLinks, serviceLinks } from './SiteNav';
+
+type Stop = { href: string; label: string; here?: boolean };
 
 /**
- * The last screen of every page, in tune. The links hang from a dial like stations, and the name
- * is set as wide as the page with the signal running inside its letters. The pointer breaks the
- * name up; it locks again when the pointer leaves.
+ * One compact screen, and still: who to reach on the left, three short columns of pages on the
+ * right, the name set large under them.
  */
 function Footer() {
   const { pathname } = useLocation();
   const home = pathname === '/' || pathname === '/index.html';
   const at = (id: string) => (home ? `#${id}` : `/#${id}`);
+  const page = (s: { path: string; label: string }): Stop => ({ href: s.path, label: s.label, here: pathname === s.path });
+  const blog = resourceLinks.filter((s) => s.path === '/blog');
+
+  const groups: { name: string; stops: Stop[] }[] = [
+    { name: 'Services', stops: serviceLinks.map(page) },
+    { name: 'Resources', stops: resourceLinks.filter((s) => s.path !== '/blog').map(page) },
+    { name: 'Company', stops: [{ path: '/pricing', label: 'Pricing' }, ...blog].map(page) },
+  ];
 
   return (
-    <footer className="foot s" id="contact" data-theme="amber">
-      <div className="foot__cta w g">
-        <h2 className="h-xl" data-tune>
-          Put an agent on your phone line
-        </h2>
-        <div>
-          <p>A free 30-minute introduction call. No contracts.</p>
-          <Btn href={at('booking')} label="Book an intro call" />
+    <footer className="foot s" id="contact" data-theme="night">
+      <div className="foot__top w">
+        <div className="foot__lead">
+          <h2 className="foot__head">Let&rsquo;s automate your voice.</h2>
+          <p className="foot__pitch">
+            AI voice agents that answer your calls, qualify leads and book appointments, around the clock.
+          </p>
+          <ul className="foot__reach">
+            <li>
+              <a href="tel:+12059641201">
+                <Phone aria-hidden="true" />
+                +1 (205) 964-1201
+              </a>
+            </li>
+            <li>
+              <a href="mailto:303suriya@gmail.com">
+                <Mail aria-hidden="true" />
+                303suriya@gmail.com
+              </a>
+            </li>
+          </ul>
+          <a className="foot__cta" href={at('booking')}>
+            Book an intro call
+            <ArrowRight aria-hidden="true" />
+          </a>
         </div>
+
+        <nav className="foot__index" aria-label="Site">
+          {groups.map((group) => (
+            <div className="foot__group" key={group.name}>
+              <h3 className="foot__group-name">{group.name}</h3>
+              <ul>
+                {group.stops.map((stop) => (
+                  <li key={stop.href}>
+                    <a className={`foot__lk${stop.here ? ' is-here' : ''}`} href={stop.href} aria-current={stop.here ? 'page' : undefined}>
+                      {stop.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {group.name === 'Company' && (
+                <a className="foot__demo" href={at('voice')}>
+                  <Phone aria-hidden="true" />
+                  Try the voice demo
+                </a>
+              )}
+            </div>
+          ))}
+        </nav>
       </div>
 
-      <div className="foot__dial w" aria-hidden="true">
-        <div className="dial" />
-      </div>
-      <div className="foot__cols w">
-        <nav className="foot__col" aria-label="Home page">
-          <h3>Home page</h3>
-          <ul>
-            {stations.map((s) => (
-              <li key={s.id}>
-                <a href={at(s.id)}>{s.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <nav className="foot__col" aria-label="Services">
-          <h3>Services</h3>
-          <ul>
-            {serviceLinks.map((item) => (
-              <li key={item.path}>
-                <a href={item.path}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <nav className="foot__col" aria-label="Resources">
-          <h3>Resources</h3>
-          <ul>
-            <li>
-              <a href="/pricing">Pricing</a>
-            </li>
-            {resourceLinks.map((item) => (
-              <li key={item.path}>
-                <a href={item.path}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="foot__col">
-          <h3>Contact</h3>
-          <ul>
-            <li>
-              <a href="tel:+12059641201">+1 (205) 964-1201</a>
-            </li>
-            <li>
-              <a href="mailto:303suriya@gmail.com">303suriya@gmail.com</a>
-            </li>
-          </ul>
-          <p className="foot__about">Glitchtune builds and runs AI voice agents for inbound and outbound business calls.</p>
-        </div>
-      </div>
-
-      <div className="foot__mark" aria-hidden="true">
-        <span data-tune data-tune-live>
+      <div className="foot__sign w">
+        <p className="foot__name" aria-hidden="true">
           Glitchtune
-        </span>
-        <canvas className="signal foot__wave" data-signal="mark" data-fixed="1" data-weight="3" />
-      </div>
-      <div className="foot__legal w">
-        <span>&copy; 2026 Glitchtune</span>
-        <span>Product names and logos are trademarks of their owners.</span>
+        </p>
+        <div className="foot__legal">
+          <p>
+            <span>&copy; 2026 Glitchtune. All rights reserved.</span>
+            <span>Product names and logos are trademarks of their owners.</span>
+          </p>
+          <a className="foot__up" href="#top" aria-label="Back to the top">
+            <ArrowUp aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </footer>
   );

@@ -2,7 +2,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { onPage, onScroll, prefersReducedMotion, setTransitionSignal } from '../engine';
-import { pinEdge, pinTune, releaseIntro, setJam, startSignal } from './signal';
+import { pinTune, releaseIntro, setJam, startSignal } from './signal';
 import { startScene } from './scene';
 
 export function setupMotion() {
@@ -98,47 +98,6 @@ export function setupMotion() {
         start: 'top top',
         end: 'bottom bottom',
         onUpdate: (self) => show(Math.min(steps.length - 1, Math.floor(self.progress * (steps.length + 0.4)))),
-      });
-    }
-
-    // The setup stage: scrolling tunes the line from left to right, one step at a time.
-    const setup = document.querySelector<HTMLElement>('[data-setup]');
-    if (setup) {
-      const stepEls = gsap.utils.toArray<HTMLElement>('[data-setup-step]', setup);
-      const mark = setup.querySelector<HTMLElement>('[data-setup-needle]');
-      const track = setup.querySelector<HTMLElement>('.setup__track');
-      const status = setup.querySelector<HTMLElement>('[data-setup-status]');
-      let at = -2;
-      pinEdge('setup', 0);
-      stepEls[0]?.classList.add('is-now');
-      ScrollTrigger.create({
-        trigger: setup,
-        start: 'top top',
-        end: 'bottom bottom',
-        onUpdate: (self) => {
-          const edge = Math.min(1, self.progress * 1.12);
-          pinEdge('setup', edge);
-          if (mark && track) mark.style.translate = `${(edge * track.clientWidth).toFixed(1)}px 0`;
-          const n = stepEls.length;
-          const idx = Math.min(n - 1, Math.floor(edge * n - 0.35));
-          const live = edge >= 0.999;
-          if (idx !== at) {
-            at = idx;
-            stepEls.forEach((el, i) => {
-              el.classList.toggle('is-on', i <= idx);
-              el.classList.toggle('is-now', i === Math.max(0, idx));
-            });
-          }
-          setup.classList.toggle('is-live', live);
-          if (status) {
-            const text = live ? 'Live' : `Step ${Math.max(1, idx + 1)} of ${n}`;
-            if (status.textContent !== text) status.textContent = text;
-          }
-          // the last step: everything in tune, the ground turns to the dial lamp
-          const theme = live ? 'amber' : 'night';
-          setup.dataset.theme = theme;
-          if (self.isActive && html.dataset.theme !== theme) html.dataset.theme = theme;
-        },
       });
     }
 
