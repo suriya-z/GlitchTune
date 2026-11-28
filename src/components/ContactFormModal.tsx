@@ -91,20 +91,20 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div data-lenis-prevent className="fixed inset-0 z-[60] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={handleClose} />
 
-      <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[#0d0d0d] border border-[#1a1a1a] rounded-2xl shadow-2xl">
-        <div className="sticky top-0 z-10 bg-[#0d0d0d] border-b border-[#1a1a1a] px-6 py-5 flex items-center justify-between">
+      <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-night-0 border border-line rounded-none shadow-2xl">
+        <div className="sticky top-0 z-10 bg-night-0 border-b border-line px-6 py-5 flex items-center justify-between">
           <div>
-            <h2 className="text-white text-xl font-semibold" style={{ fontFamily: "'Barlow', sans-serif" }}>
+            <h2 className="text-white text-xl font-semibold">
               Let's talk
             </h2>
-            <p className="text-[#808080] text-sm mt-0.5">Tell us about your project</p>
+            <p className="text-ink-2 text-sm mt-0.5">Tell us about your project</p>
           </div>
           <button
             onClick={handleClose}
-            className="w-9 h-9 rounded-full bg-[#111111] border border-[#222] flex items-center justify-center text-[#999] hover:text-white hover:border-[#555] transition-all"
+            className="w-9 h-9 rounded-full bg-night-1 border border-line flex items-center justify-center text-ink-2 hover:text-white hover:border-moon-dim transition-all"
           >
             <X size={16} />
           </button>
@@ -112,11 +112,11 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
 
         {formState === 'success' ? (
           <div className="px-6 py-16 flex flex-col items-center text-center">
-            <div className="w-16 h-16 rounded-full bg-[#ffb800]/10 border border-[#ffb800]/30 flex items-center justify-center mb-6">
-              <CheckCircle size={32} className="text-[#ffb800]" />
+            <div className="w-16 h-16 rounded-full bg-amber/10 border border-amber/30 flex items-center justify-center mb-6">
+              <CheckCircle size={32} className="text-amber" />
             </div>
             <h3 className="text-white text-xl font-semibold mb-2">We'll be in touch</h3>
-            <p className="text-[#999] text-sm max-w-sm leading-relaxed">
+            <p className="text-ink-2 text-sm max-w-sm leading-relaxed">
               Our team will review your details and reach out within 24 hours to discuss how GlitchTune can help.
             </p>
             <button
@@ -130,7 +130,7 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
           <form onSubmit={handleSubmit} className="px-6 py-6 space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[#ccc] text-xs font-medium mb-1.5 uppercase tracking-wider">
+                <label className="block text-ink-2 text-xs font-medium mb-1.5 uppercase tracking-wider">
                   Full Name *
                 </label>
                 <input
@@ -139,11 +139,11 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="John Smith"
-                  className="w-full bg-[#111111] border border-[#222] rounded-lg px-4 py-3 text-white text-sm placeholder-[#555] outline-none focus:border-[#ffb800] transition-colors"
+                  className="w-full bg-night-1 border border-line rounded-none px-4 py-3 text-white text-sm placeholder-ink-3 outline-none focus:border-amber transition-colors"
                 />
               </div>
               <div>
-                <label className="block text-[#ccc] text-xs font-medium mb-1.5 uppercase tracking-wider">
+                <label className="block text-ink-2 text-xs font-medium mb-1.5 uppercase tracking-wider">
                   Work Email *
                 </label>
                 <input
@@ -152,14 +152,14 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="john@company.com"
-                  className="w-full bg-[#111111] border border-[#222] rounded-lg px-4 py-3 text-white text-sm placeholder-[#555] outline-none focus:border-[#ffb800] transition-colors"
+                  className="w-full bg-night-1 border border-line rounded-none px-4 py-3 text-white text-sm placeholder-ink-3 outline-none focus:border-amber transition-colors"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[#ccc] text-xs font-medium mb-1.5 uppercase tracking-wider">
+                <label className="block text-ink-2 text-xs font-medium mb-1.5 uppercase tracking-wider">
                   Phone
                 </label>
                 <input
@@ -167,11 +167,11 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+1 (555) 000-0000"
-                  className="w-full bg-[#111111] border border-[#222] rounded-lg px-4 py-3 text-white text-sm placeholder-[#555] outline-none focus:border-[#ffb800] transition-colors"
+                  className="w-full bg-night-1 border border-line rounded-none px-4 py-3 text-white text-sm placeholder-ink-3 outline-none focus:border-amber transition-colors"
                 />
               </div>
               <div>
-                <label className="block text-[#ccc] text-xs font-medium mb-1.5 uppercase tracking-wider">
+                <label className="block text-ink-2 text-xs font-medium mb-1.5 uppercase tracking-wider">
                   Company *
                 </label>
                 <input
@@ -180,30 +180,30 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
                   placeholder="Acme Inc."
-                  className="w-full bg-[#111111] border border-[#222] rounded-lg px-4 py-3 text-white text-sm placeholder-[#555] outline-none focus:border-[#ffb800] transition-colors"
+                  className="w-full bg-night-1 border border-line rounded-none px-4 py-3 text-white text-sm placeholder-ink-3 outline-none focus:border-amber transition-colors"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[#ccc] text-xs font-medium mb-1.5 uppercase tracking-wider">
+              <label className="block text-ink-2 text-xs font-medium mb-1.5 uppercase tracking-wider">
                 Company Size
               </label>
               <select
                 value={companySize}
                 onChange={(e) => setCompanySize(e.target.value)}
-                className="w-full bg-[#111111] border border-[#222] rounded-lg px-4 py-3 text-white text-sm outline-none focus:border-[#ffb800] transition-colors appearance-none"
+                className="w-full bg-night-1 border border-line rounded-none px-4 py-3 text-white text-sm outline-none focus:border-amber transition-colors appearance-none"
                 style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center' }}
               >
-                <option value="" className="bg-[#111111]">Select size...</option>
+                <option value="" className="bg-night-1">Select size...</option>
                 {companySizes.map((size) => (
-                  <option key={size} value={size} className="bg-[#111111]">{size}</option>
+                  <option key={size} value={size} className="bg-night-1">{size}</option>
                 ))}
               </select>
             </div>
 
             <div>
-              <label className="block text-[#ccc] text-xs font-medium mb-2.5 uppercase tracking-wider">
+              <label className="block text-ink-2 text-xs font-medium mb-2.5 uppercase tracking-wider">
                 Use Case
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -215,13 +215,13 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
                       key={uc.value}
                       type="button"
                       onClick={() => setUseCase(isSelected ? '' : uc.value)}
-                      className={`flex items-center gap-2 px-3 py-2.5 rounded-lg border text-sm text-left transition-all ${
+                      className={`flex items-center gap-2 px-3 py-2.5 rounded-none border text-sm text-left transition-all ${
                         isSelected
-                          ? 'border-[#ffb800]/50 bg-[#ffb800]/8 text-white'
-                          : 'border-[#222] bg-[#111111] text-[#999] hover:border-[#555] hover:text-white'
+                          ? 'border-amber/50 bg-amber/8 text-white'
+                          : 'border-line bg-night-1 text-ink-2 hover:border-moon-dim hover:text-white'
                       }`}
                     >
-                      <Icon size={14} className={isSelected ? 'text-[#ffb800]' : 'text-[#666]'} />
+                      <Icon size={14} className={isSelected ? 'text-amber' : 'text-ink-3'} />
                       {uc.label}
                     </button>
                   );
@@ -230,7 +230,7 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
             </div>
 
             <div>
-              <label className="block text-[#ccc] text-xs font-medium mb-1.5 uppercase tracking-wider">
+              <label className="block text-ink-2 text-xs font-medium mb-1.5 uppercase tracking-wider">
                 Tell us more
               </label>
               <textarea
@@ -238,7 +238,7 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="What are you looking to build? Any specific requirements?"
                 rows={3}
-                className="w-full bg-[#111111] border border-[#222] rounded-lg px-4 py-3 text-white text-sm placeholder-[#555] outline-none focus:border-[#ffb800] transition-colors resize-none"
+                className="w-full bg-night-1 border border-line rounded-none px-4 py-3 text-white text-sm placeholder-ink-3 outline-none focus:border-amber transition-colors resize-none"
               />
             </div>
 

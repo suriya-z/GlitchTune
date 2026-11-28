@@ -17,12 +17,12 @@ export default function AICallAutomation({ onCtaClick }: Props) {
     >
       {/* Introduction */}
       <section className="mb-20">
-        <h2 className="text-white text-3xl md:text-4xl mb-6" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontStyle: 'italic' }}>
+        <h2 className="text-white text-3xl md:text-4xl mb-6" data-d="">
           Automate the calls that drain your team
         </h2>
-        <div className="text-[#bbb] text-base leading-relaxed space-y-4" style={{ fontFamily: "'Inter', sans-serif" }}>
+        <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            In most contact centers, 60-70% of calls follow predictable patterns: password resets, order status checks, appointment confirmations, account balance inquiries, and basic troubleshooting. These calls are necessary but repetitive — they consume agent time without requiring the creativity, empathy, or judgment that humans uniquely provide.
+            In most contact centers, 60-70% of calls follow predictable patterns: password resets, order status checks, appointment confirmations, account balance inquiries, and basic troubleshooting. These calls are necessary but repetitive, they consume agent time without requiring the creativity, empathy, or judgment that humans uniquely provide.
           </p>
           <p>
             AI call automation targets exactly these interactions. By identifying and automating repetitive workflows, you free human agents to focus on complex, high-value conversations while simultaneously reducing wait times, operating costs, and error rates across your entire call operation.
@@ -35,7 +35,7 @@ export default function AICallAutomation({ onCtaClick }: Props) {
 
       {/* What Gets Automated */}
       <section className="mb-20">
-        <h2 className="text-white text-3xl md:text-4xl mb-10" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontStyle: 'italic' }}>
+        <h2 className="text-white text-3xl md:text-4xl mb-10" data-d="">
           What you can automate today
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -45,13 +45,13 @@ export default function AICallAutomation({ onCtaClick }: Props) {
             { title: 'Scheduling & Reminders', items: ['Appointment booking and changes', 'Automated reminder sequences', 'Waitlist management', 'Recurring appointment setup'] },
             { title: 'Transactions', items: ['Payment processing and confirmations', 'Refund initiation and tracking', 'Balance inquiries', 'Invoice requests and delivery'] },
           ].map((block) => (
-            <div key={block.title} className="bg-[#0a0a0a] border border-[#1a1a1a] rounded-2xl p-6">
-              <h3 className="text-white text-lg font-semibold mb-4" style={{ fontFamily: "'Inter', sans-serif" }}>{block.title}</h3>
+            <div key={block.title} className="bg-night-1 border border-line rounded-none p-6">
+              <h3 className="text-white text-lg font-semibold mb-4">{block.title}</h3>
               <ul className="space-y-2">
                 {block.items.map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <CheckCircle size={14} className="text-[#ffb800] mt-0.5 shrink-0" />
-                    <span className="text-[#999] text-sm" style={{ fontFamily: "'Inter', sans-serif" }}>{item}</span>
+                    <CheckCircle size={14} className="text-amber mt-0.5 shrink-0" />
+                    <span className="text-ink-2 text-sm">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -62,7 +62,7 @@ export default function AICallAutomation({ onCtaClick }: Props) {
 
       {/* The Automation Stack */}
       <section className="mb-20">
-        <h2 className="text-white text-3xl md:text-4xl mb-10" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontStyle: 'italic' }}>
+        <h2 className="text-white text-3xl md:text-4xl mb-10" data-d="">
           The automation architecture
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -74,10 +74,10 @@ export default function AICallAutomation({ onCtaClick }: Props) {
             { icon: TrendingUp, title: 'Escalation Intelligence', desc: 'The AI knows when to handle and when to hand off. Sentiment detection, complexity scoring, and custom escalation rules ensure humans engage only when needed.' },
             { icon: BarChart3, title: 'Real-Time Dashboards', desc: 'Monitor automation rates, containment ratios, cost per call, and quality scores. Identify optimization opportunities before they become problems.' },
           ].map((item) => (
-            <div key={item.title} className="bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl p-5 hover:border-[#ffb800]/30 transition-colors">
-              <item.icon size={20} className="text-[#ffb800] mb-3" />
-              <h3 className="text-white text-sm font-semibold mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>{item.title}</h3>
-              <p className="text-[#777] text-xs leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>{item.desc}</p>
+            <div key={item.title} className="bg-night-1 border border-line rounded-none p-5 hover:border-amber/30 transition-colors">
+              <item.icon size={20} className="text-amber mb-3" />
+              <h3 className="text-white text-sm font-semibold mb-2">{item.title}</h3>
+              <p className="text-ink-3 text-xs leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -85,12 +85,12 @@ export default function AICallAutomation({ onCtaClick }: Props) {
 
       {/* ROI Calculator */}
       <section className="mb-20">
-        <h2 className="text-white text-3xl md:text-4xl mb-6" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontStyle: 'italic' }}>
+        <h2 className="text-white text-3xl md:text-4xl mb-6" data-d="">
           The economics of call automation
         </h2>
-        <div className="text-[#bbb] text-base leading-relaxed space-y-4 mb-10" style={{ fontFamily: "'Inter', sans-serif" }}>
+        <div className="text-ink-2 text-base leading-relaxed space-y-4 mb-10">
           <p>
-            The financial case for AI call automation is compelling at any scale. Consider a mid-size operation handling 5,000 calls per month at an average cost of $7 per call with human agents. Automating just 50% of those calls at $0.10 per automated interaction saves over $17,000 monthly — while improving the caller experience for both automated and human-handled calls.
+            The financial case for AI call automation is compelling at any scale. Consider a mid-size operation handling 5,000 calls per month at an average cost of $7 per call with human agents. Automating just 50% of those calls at $0.10 per automated interaction saves over $17,000 monthly, while improving the caller experience for both automated and human-handled calls.
           </p>
           <p>
             But cost reduction is only part of the equation. Automated calls are resolved in seconds rather than minutes, eliminating hold times entirely. Customer satisfaction scores typically increase 15-25% post-implementation because callers get instant resolution without waiting in queue. And human agents, freed from repetitive work, handle complex cases with more patience and creativity.
@@ -103,10 +103,10 @@ export default function AICallAutomation({ onCtaClick }: Props) {
             { icon: TrendingUp, metric: '70%', label: 'Containment rate' },
             { icon: BarChart3, metric: '23%', label: 'CSAT improvement' },
           ].map((item) => (
-            <div key={item.label} className="bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl p-5 text-center">
-              <item.icon size={18} className="text-[#ffb800] mx-auto mb-2" />
-              <span className="text-white text-2xl font-black block mb-1" style={{ fontFamily: "'Inter', sans-serif" }}>{item.metric}</span>
-              <span className="text-[#666] text-xs" style={{ fontFamily: "'Inter', sans-serif" }}>{item.label}</span>
+            <div key={item.label} className="bg-night-1 border border-line rounded-none p-5 text-center">
+              <item.icon size={18} className="text-amber mx-auto mb-2" />
+              <span className="text-white text-2xl font-black block mb-1">{item.metric}</span>
+              <span className="text-ink-3 text-xs">{item.label}</span>
             </div>
           ))}
         </div>
@@ -114,7 +114,7 @@ export default function AICallAutomation({ onCtaClick }: Props) {
 
       {/* Implementation Timeline */}
       <section className="mb-20">
-        <h2 className="text-white text-3xl md:text-4xl mb-10" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontStyle: 'italic' }}>
+        <h2 className="text-white text-3xl md:text-4xl mb-10" data-d="">
           Implementation timeline
         </h2>
         <div className="space-y-6">
@@ -125,39 +125,12 @@ export default function AICallAutomation({ onCtaClick }: Props) {
             { week: 'Week 4', title: 'Full Deployment', desc: 'Expand to full traffic with confidence. Ongoing optimization runs in the background, continuously improving automation rates and caller satisfaction.' },
           ].map((item) => (
             <div key={item.week} className="flex gap-6 items-start">
-              <span className="text-[#ffb800] text-sm font-bold shrink-0 w-16 pt-1" style={{ fontFamily: "'Inter', sans-serif" }}>{item.week}</span>
-              <div className="border-l border-[#222] pl-6 pb-2">
-                <h3 className="text-white text-lg font-semibold mb-1" style={{ fontFamily: "'Inter', sans-serif" }}>{item.title}</h3>
-                <p className="text-[#999] text-sm leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>{item.desc}</p>
+              <span className="text-amber text-sm font-bold shrink-0 w-16 pt-1">{item.week}</span>
+              <div className="border-l border-line pl-6 pb-2">
+                <h3 className="text-white text-lg font-semibold mb-1">{item.title}</h3>
+                <p className="text-ink-2 text-sm leading-relaxed">{item.desc}</p>
               </div>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Related */}
-      <section className="mb-10">
-        <h2 className="text-white text-2xl mb-6" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontStyle: 'italic' }}>
-          Related solutions
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {[
-            { title: 'AI Voice Agent Services', desc: 'Complete platform overview', path: '/ai-voice-agent-services' },
-            { title: 'AI Phone Agent', desc: 'Inbound & outbound automation', path: '/ai-phone-agent' },
-            { title: 'AI Receptionist', desc: '24/7 front-desk automation', path: '/ai-receptionist' },
-            { title: 'Conversational AI Services', desc: 'Multi-channel communication', path: '/conversational-ai-services' },
-          ].map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className="group bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl p-5 hover:border-[#ffb800]/30 transition-colors flex items-center justify-between"
-            >
-              <div>
-                <span className="text-white text-sm font-semibold block" style={{ fontFamily: "'Inter', sans-serif" }}>{item.title}</span>
-                <span className="text-[#666] text-xs" style={{ fontFamily: "'Inter', sans-serif" }}>{item.desc}</span>
-              </div>
-              <ArrowRight size={16} className="text-[#555] group-hover:text-[#ffb800] transition-colors" />
-            </Link>
           ))}
         </div>
       </section>

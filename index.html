@@ -12,18 +12,35 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://glitchtune.com" />
     <meta property="og:site_name" content="Glitchtune" />
-    <meta property="og:image" content="https://glitchtune.com/og-image.webp" />
+    <meta property="og:image" content="https://glitchtune.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="author" content="Glitchtune" />
     <meta name="publisher" content="Glitchtune" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="AI voice agents that answer instantly, qualify leads, and handle customer conversations before competitors do." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"></noscript>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <script>
+      // Motion is on unless the visitor's system asks for reduced motion. `?motion=on` overrides that in this browser,
+      // `?motion=off` puts it back. On localhost the full site always plays, so a preview on a machine with
+      // animations switched off still shows the motion.
+      (function () {
+        var d = document.documentElement, force = false;
+        try {
+          if (/[?&]motion=on/.test(location.search)) localStorage.setItem('motion', 'on');
+          if (/[?&]motion=off/.test(location.search)) localStorage.setItem('motion', 'off');
+          var v = localStorage.getItem('motion');
+          force = v === 'on' || (v !== 'off' && location.hostname === 'localhost');
+        } catch (e) {}
+        window.__MOTION__ = force;
+        d.classList.add('js');
+        if (force || !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
+      })();
+    </script>
+    <link rel="preload" href="/fonts/archivo-100_900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/index.css">
     <title>AI Voice Systems for Inbound & Outbound Customer Calls | Glitchtune</title>
     <link rel="canonical" href="https://glitchtune.com" />
     <script type="application/ld+json">

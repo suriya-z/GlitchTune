@@ -21,3 +21,9 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# QA screenshots and reports (awwwards / jury skills)
+.shots
+.shots-log.txt
+.shots2
+.shots2.log

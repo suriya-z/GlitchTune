@@ -9,10 +9,10 @@ interface ConsultationFormProps {
 }
 
 const inputClass =
-  'w-full bg-[#111111] border border-[#222] rounded-lg px-5 py-3.5 text-white text-base placeholder-[#555] outline-none focus:border-[#ffb800] transition-colors';
-const labelClass = 'block text-[#ccc] text-sm font-medium mb-2 uppercase tracking-wider';
+  'w-full bg-night-1 border border-line rounded-none px-5 py-3.5 text-white text-base placeholder-ink-3 outline-none focus:border-amber transition-colors';
+const labelClass = 'block text-ink-2 text-sm font-medium mb-2 uppercase tracking-wider';
 const textareaClass =
-  'w-full bg-[#111111] border border-[#222] rounded-lg px-5 py-3.5 text-white text-base placeholder-[#555] outline-none focus:border-[#ffb800] transition-colors resize-none';
+  'w-full bg-night-1 border border-line rounded-none px-5 py-3.5 text-white text-base placeholder-ink-3 outline-none focus:border-amber transition-colors resize-none';
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -105,11 +105,11 @@ export default function ConsultationForm({ selectedDate, selectedTime, onBack }:
   if (formState === 'success') {
     return (
       <div className="py-16 flex flex-col items-center text-center px-6">
-        <div className="w-16 h-16 rounded-full bg-[#ffb800]/10 border border-[#ffb800]/30 flex items-center justify-center mb-6">
-          <CheckCircle size={32} className="text-[#ffb800]" />
+        <div className="w-16 h-16 rounded-full bg-amber/10 border border-amber/30 flex items-center justify-center mb-6">
+          <CheckCircle size={32} className="text-amber" />
         </div>
         <h3 className="text-white text-xl font-semibold mb-2">You're all set!</h3>
-        <p className="text-[#999] text-sm max-w-sm leading-relaxed">
+        <p className="text-ink-2 text-sm max-w-sm leading-relaxed">
           Your consultation is booked for {dateLabel} at {selectedTime}. Our team will reach out to confirm the details.
         </p>
       </div>
@@ -121,7 +121,7 @@ export default function ConsultationForm({ selectedDate, selectedTime, onBack }:
       <button
         type="button"
         onClick={onBack}
-        className="flex items-center gap-1.5 text-[#999] hover:text-white text-sm mb-5 transition-colors"
+        className="flex items-center gap-1.5 text-ink-2 hover:text-white text-sm mb-5 transition-colors"
       >
         <ArrowLeft size={16} />
         Back
@@ -129,25 +129,25 @@ export default function ConsultationForm({ selectedDate, selectedTime, onBack }:
 
       <h3 className="text-white text-2xl font-semibold mb-2">Glitchtune - Introduction Call</h3>
 
-      <div className="border border-[#222] rounded-xl p-6 my-6 space-y-4">
-        <div className="flex items-center gap-3 text-[#999] text-base">
-          <Clock size={18} className="text-[#666] shrink-0" />
+      <div className="border border-line rounded-none p-6 my-6 space-y-4">
+        <div className="flex items-center gap-3 text-ink-2 text-base">
+          <Clock size={18} className="text-ink-3 shrink-0" />
           30 min
         </div>
-        <div className="flex items-center gap-3 text-[#999] text-base">
-          <Calendar size={18} className="text-[#666] shrink-0" />
+        <div className="flex items-center gap-3 text-ink-2 text-base">
+          <Calendar size={18} className="text-ink-3 shrink-0" />
           {selectedTime} - {endHour}, {dateLabel}
         </div>
-        <div className="flex items-center gap-3 text-[#999] text-base">
-          <Globe size={18} className="text-[#666] shrink-0" />
+        <div className="flex items-center gap-3 text-ink-2 text-base">
+          <Globe size={18} className="text-ink-3 shrink-0" />
           {timezone} ({gmtLabel})
         </div>
-        <div className="flex items-start gap-3 text-[#999] text-base">
-          <AlignLeft size={18} className="text-[#666] shrink-0 mt-0.5" />
+        <div className="flex items-start gap-3 text-ink-2 text-base">
+          <AlignLeft size={18} className="text-ink-3 shrink-0 mt-0.5" />
           <span>
-            <strong className="text-[#ccc]">For Businesses Who Want To Save Time & Make More Money By Automating Lead Nurturing With AI Agents.</strong>
+            <strong className="text-ink-2">For Businesses Who Want To Save Time & Make More Money By Automating Lead Nurturing With AI Agents.</strong>
             <br />
-            <span className="text-sm text-[#777]">This is just a quick introduction to see if you would be a good fit for our solution.</span>
+            <span className="text-sm text-ink-3">This is just a quick introduction to see if you would be a good fit for our solution.</span>
           </span>
         </div>
       </div>
@@ -227,13 +227,13 @@ export default function ConsultationForm({ selectedDate, selectedTime, onBack }:
           )}
         </button>
 
-        <p className="text-[#666] text-xs leading-relaxed text-center pt-3">
+        <p className="text-ink-3 text-xs leading-relaxed text-center pt-3">
           By submitting this form, you agree to receive text messages and phone calls from Glitchtune, which may include automated, pre-recorded, or AI voice communications for marketing purposes. You can opt out at any time by replying STOP to texts or requesting removal during calls.
         </p>
         <div className="flex items-center justify-center gap-3 text-[11px]">
-          <span className="text-[#555] hover:text-[#999] cursor-pointer transition-colors">Privacy Policy</span>
-          <span className="text-[#444]">|</span>
-          <span className="text-[#555] hover:text-[#999] cursor-pointer transition-colors">Terms of Service</span>
+          <span className="text-ink-3 hover:text-ink-2 cursor-pointer transition-colors">Privacy Policy</span>
+          <span className="text-moon-dim">|</span>
+          <span className="text-ink-3 hover:text-ink-2 cursor-pointer transition-colors">Terms of Service</span>
         </div>
       </form>
     </div>

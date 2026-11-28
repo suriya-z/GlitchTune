@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Phone, Mail, Zap, Check, ShieldCheck, Gauge, Sparkles } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
+import { ArrowRight, Zap, Check, ShieldCheck, Gauge, Sparkles } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 
-const HEADING_FONT = "'Playfair Display', serif";
-const BODY_FONT = "'Inter', sans-serif";
 
 interface PricingProps {
   onCtaClick: () => void;
@@ -120,7 +118,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
   };
 
   return (
-    <div className="pt-12 bg-[#0d0d0d] min-h-screen">
+    <div className="pt-12 bg-night-0 min-h-screen">
       <SEOHead
         title="AI Voice Agent Pricing & Plans | Glitchtune"
         description="Simple, predictable pricing for AI voice agents. Use the call volume calculator to find your perfect plan and lock in transparent monthly minutes with no surprise bills."
@@ -129,52 +127,29 @@ export default function Pricing({ onCtaClick }: PricingProps) {
         ogDescription="Tell us your volume. We tell you exactly how much money you\u2019re about to print."
       />
 
-      {/* Nav */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-[#1a1a1a]">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 text-white hover:text-[#ffb800] transition-colors">
-            <ArrowLeft size={16} />
-            <span className="text-sm font-medium" style={{ fontFamily: BODY_FONT }}>Glitchtune</span>
-          </Link>
-          <div className="hidden md:flex items-center gap-6">
-            <Link to="/ai-voice-agent-services" className="text-[#999] hover:text-white text-sm transition-colors" style={{ fontFamily: BODY_FONT }}>Services</Link>
-            <Link to="/pricing" className="text-[#ffb800] text-sm transition-colors" style={{ fontFamily: BODY_FONT }}>Pricing</Link>
-            <Link to="/faq" className="text-[#999] hover:text-white text-sm transition-colors" style={{ fontFamily: BODY_FONT }}>FAQ</Link>
-          </div>
-          <button
-            onClick={onCtaClick}
-            className="flex items-center gap-2 bg-[#ffb800] text-black px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-[#e5a600] transition-colors"
-            style={{ fontFamily: BODY_FONT }}
-          >
-            <Phone size={14} />
-            Get Started
-          </button>
-        </div>
-      </nav>
 
       {/* Hero */}
       <header className="relative pt-28 pb-14 px-6 md:px-12 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#ffb800]/5 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-amber/5 to-transparent pointer-events-none" />
         <div className="max-w-4xl mx-auto text-center relative">
-          <span className="inline-block text-[11px] tracking-[0.3em] uppercase text-[#ffb800] mb-6 font-semibold" style={{ fontFamily: BODY_FONT }}>
+          <span className="inline-block text-[11px] tracking-[0.3em] uppercase text-amber mb-6 font-semibold">
             Pricing
           </span>
-          <h1
+          <h1 data-tune="" data-intro=""
             className="text-white text-4xl md:text-5xl lg:text-6xl leading-[1.1] mb-6"
-            style={{ fontFamily: HEADING_FONT, fontWeight: 400, fontStyle: 'italic' }}
+            data-d=""
           >
             Glitch Your Call Costs Into Pure Profit
           </h1>
-          <p className="text-[#999] text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-4" style={{ fontFamily: BODY_FONT }}>
+          <p className="text-ink-2 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-4">
             Human-like AI voice agents that never sleep, never complain, and never inflate your budget.
           </p>
-          <p className="text-[#777] text-base leading-relaxed max-w-2xl mx-auto mb-10" style={{ fontFamily: BODY_FONT }}>
+          <p className="text-ink-3 text-base leading-relaxed max-w-2xl mx-auto mb-10">
             Tell us your volume. We tell you exactly how much money you&rsquo;re about to print.
           </p>
           <button
             onClick={scrollToCalculator}
-            className="inline-flex items-center justify-center gap-2 bg-[#ffb800] text-black px-8 py-4 rounded-full text-base font-semibold hover:bg-[#e5a600] transition-all hover:shadow-[0_0_30px_rgba(255,184,0,0.25)]"
-            style={{ fontFamily: BODY_FONT }}
+            className="inline-flex items-center justify-center gap-2 bg-amber text-black px-8 py-4 rounded-full text-base font-semibold hover:bg-amber-hot transition-all hover:shadow-[0_0_30px_rgba(255,184,0,0.25)]"
           >
             <Zap size={16} />
             Jump to the Calculator
@@ -186,18 +161,18 @@ export default function Pricing({ onCtaClick }: PricingProps) {
       <section id="calculator" className="px-6 md:px-12 pb-8">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8">
-            <h2 className="text-white text-3xl md:text-4xl mb-3" style={{ fontFamily: HEADING_FONT, fontWeight: 400, fontStyle: 'italic' }}>
-              Call Volume Calculator &mdash; Find Your Perfect Glitch
+            <h2 className="text-white text-3xl md:text-4xl mb-3" data-d="">
+              Call Volume Calculator: Find Your Perfect Glitch
             </h2>
-            <p className="text-[#999] text-base md:text-lg" style={{ fontFamily: BODY_FONT }}>
+            <p className="text-ink-2 text-base md:text-lg">
               Drag the slider. Watch the magic. No sales call required to know your number.
             </p>
           </div>
 
-          <div className="bg-[#0a0a0a] border border-[#1a1a1a] rounded-2xl p-6 md:p-10">
+          <div className="bg-night-1 border border-line rounded-none p-6 md:p-10">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
               <div className="md:col-span-2">
-                <label className="block text-[#ccc] text-sm mb-3 font-medium" style={{ fontFamily: BODY_FONT }}>
+                <label className="block text-ink-2 text-sm mb-3 font-medium">
                   Expected monthly call minutes
                 </label>
                 <input
@@ -207,16 +182,16 @@ export default function Pricing({ onCtaClick }: PricingProps) {
                   step={100}
                   value={minutes}
                   onChange={(e) => { setMinutes(Number(e.target.value)); setShowResult(false); }}
-                  className="w-full accent-[#ffb800] cursor-pointer"
+                  className="w-full accent-amber cursor-pointer"
                   aria-label="Expected monthly call minutes slider"
                 />
-                <div className="flex justify-between text-[#555] text-xs mt-2" style={{ fontFamily: BODY_FONT }}>
+                <div className="flex justify-between text-ink-3 text-xs mt-2">
                   <span>100</span>
                   <span>20,000+</span>
                 </div>
               </div>
               <div>
-                <label className="block text-[#ccc] text-sm mb-3 font-medium" style={{ fontFamily: BODY_FONT }}>
+                <label className="block text-ink-2 text-sm mb-3 font-medium">
                   Minutes
                 </label>
                 <input
@@ -224,22 +199,20 @@ export default function Pricing({ onCtaClick }: PricingProps) {
                   min={0}
                   value={minutes}
                   onChange={(e) => { setMinutes(Math.max(0, Number(e.target.value) || 0)); setShowResult(false); }}
-                  className="w-full bg-[#111] border border-[#2a2a2a] rounded-lg px-4 py-3 text-white text-lg focus:border-[#ffb800] focus:outline-none transition-colors"
-                  style={{ fontFamily: BODY_FONT }}
+                  className="w-full bg-night-1 border border-line rounded-none px-4 py-3 text-white text-lg focus:border-amber focus:outline-none transition-colors"
                   aria-label="Expected monthly call minutes"
                 />
               </div>
             </div>
 
             <div className="mb-8">
-              <label className="block text-[#ccc] text-sm mb-3 font-medium" style={{ fontFamily: BODY_FONT }}>
-                Industry <span className="text-[#555]">(optional)</span>
+              <label className="block text-ink-2 text-sm mb-3 font-medium">
+                Industry <span className="text-ink-3">(optional)</span>
               </label>
               <select
                 value={industry}
                 onChange={(e) => setIndustry(e.target.value as Industry)}
-                className="w-full md:w-1/2 bg-[#111] border border-[#2a2a2a] rounded-lg px-4 py-3 text-white focus:border-[#ffb800] focus:outline-none transition-colors"
-                style={{ fontFamily: BODY_FONT }}
+                className="w-full md:w-1/2 bg-night-1 border border-line rounded-none px-4 py-3 text-white focus:border-amber focus:outline-none transition-colors"
                 aria-label="Industry"
               >
                 {INDUSTRIES.map((i) => (
@@ -250,26 +223,25 @@ export default function Pricing({ onCtaClick }: PricingProps) {
 
             <button
               onClick={() => setShowResult(true)}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#ffb800] text-black px-8 py-4 rounded-full text-base font-bold hover:bg-[#e5a600] transition-all hover:shadow-[0_0_35px_rgba(255,184,0,0.35)]"
-              style={{ fontFamily: BODY_FONT }}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-amber text-black px-8 py-4 rounded-full text-base font-bold hover:bg-amber-hot transition-all hover:shadow-[0_0_35px_rgba(255,184,0,0.35)]"
             >
               <Zap size={18} />
               Glitch My Price
             </button>
 
             {showResult && (
-              <div className="mt-8 border-t border-[#1a1a1a] pt-8 animate-[fadeIn_0.4s_ease]">
-                <div className="bg-gradient-to-br from-[#ffb800]/10 to-transparent border border-[#ffb800]/30 rounded-xl p-6 md:p-8">
-                  <div className="text-[11px] tracking-[0.25em] uppercase text-[#ffb800] mb-2 font-semibold" style={{ fontFamily: BODY_FONT }}>
+              <div className="mt-8 border-t border-line pt-8 animate-[fadeIn_0.4s_ease]">
+                <div className="bg-gradient-to-br from-amber/10 to-transparent border border-amber/30 rounded-none p-6 md:p-8">
+                  <div className="text-[11px] tracking-[0.25em] uppercase text-amber mb-2 font-semibold">
                     Your Recommended Plan
                   </div>
-                  <div className="text-white text-3xl md:text-4xl mb-6" style={{ fontFamily: HEADING_FONT, fontWeight: 400, fontStyle: 'italic' }}>
+                  <div className="text-white text-3xl md:text-4xl mb-6" data-d="">
                     {result.plan.name}
                   </div>
 
                   {result.plan.id === 'empire-mode' ? (
-                    <p className="text-[#ccc] text-base mb-6" style={{ fontFamily: BODY_FONT }}>
-                      Your volume is off the charts. Empire Mode is fully custom &mdash; unlimited minutes,
+                    <p className="text-ink-2 text-base mb-6">
+                      Your volume is off the charts. Empire Mode is fully custom: unlimited minutes,
                       multi-language, multi-channel, white-label. Let&rsquo;s build your war machine.
                     </p>
                   ) : (
@@ -288,7 +260,6 @@ export default function Pricing({ onCtaClick }: PricingProps) {
                   <button
                     onClick={onCtaClick}
                     className="inline-flex items-center gap-2 bg-white text-black px-7 py-3.5 rounded-full text-sm font-bold hover:bg-[#f0f0f0] transition-colors"
-                    style={{ fontFamily: BODY_FONT }}
                   >
                     {result.plan.id === 'empire-mode'
                       ? 'Book Your Custom Build Call'
@@ -299,7 +270,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
               </div>
             )}
           </div>
-          <p className="text-center text-[#666] text-sm mt-4" style={{ fontFamily: BODY_FONT }}>
+          <p className="text-center text-ink-3 text-sm mt-4">
             &ldquo;Most businesses stay under their included minutes. We make damn sure of it.&rdquo;
           </p>
         </div>
@@ -309,10 +280,10 @@ export default function Pricing({ onCtaClick }: PricingProps) {
       <section className="px-6 md:px-12 py-16">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-4">
-            <h2 className="text-white text-3xl md:text-4xl mb-3" style={{ fontFamily: HEADING_FONT, fontWeight: 400, fontStyle: 'italic' }}>
+            <h2 className="text-white text-3xl md:text-4xl mb-3" data-d="">
               Choose Your Weapon of Mass Conversion
             </h2>
-            <p className="text-[#999] text-base md:text-lg" style={{ fontFamily: BODY_FONT }}>
+            <p className="text-ink-2 text-base md:text-lg">
               Three ways to glitch the system. One way to stay broke. Pick wisely.
             </p>
           </div>
@@ -321,21 +292,21 @@ export default function Pricing({ onCtaClick }: PricingProps) {
             {PLANS.map((plan) => (
               <div
                 key={plan.id}
-                className={`relative flex flex-col rounded-2xl p-6 border transition-all ${
+                className={`relative flex flex-col rounded-none p-6 border transition-all ${
                   plan.featured
-                    ? 'border-[#ffb800]/50 bg-gradient-to-b from-[#ffb800]/[0.07] to-[#0a0a0a] shadow-[0_0_40px_rgba(255,184,0,0.08)]'
-                    : 'border-[#1a1a1a] bg-[#0a0a0a] hover:border-[#333]'
+                    ? 'border-amber/50 bg-gradient-to-b from-amber/[0.07] to-night-1 shadow-[0_0_40px_rgba(255,184,0,0.08)]'
+                    : 'border-line bg-night-1 hover:border-line-2'
                 }`}
               >
                 {plan.featured && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#ffb800] text-black text-[10px] tracking-[0.15em] uppercase font-bold px-3 py-1 rounded-full" style={{ fontFamily: BODY_FONT }}>
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber text-black text-[10px] tracking-[0.15em] uppercase font-bold px-3 py-1 rounded-full">
                     Most Popular
                   </span>
                 )}
-                <h3 className="text-white text-2xl mb-1" style={{ fontFamily: HEADING_FONT, fontWeight: 400, fontStyle: 'italic' }}>
+                <h3 className="text-white text-2xl mb-1" data-d="">
                   {plan.name}
                 </h3>
-                <p className="text-[#888] text-xs italic mb-5 min-h-[32px]" style={{ fontFamily: BODY_FONT }}>
+                <p className="text-ink-2 text-xs italic mb-5 min-h-[32px]">
                   {plan.tagline}
                 </p>
 
@@ -343,41 +314,41 @@ export default function Pricing({ onCtaClick }: PricingProps) {
                   {plan.monthly !== null ? (
                     <>
                       <div className="flex items-baseline gap-1">
-                        <span className="text-white text-4xl" style={{ fontFamily: HEADING_FONT, fontWeight: 400, fontStyle: 'italic' }}>
+                        <span className="text-white text-4xl" data-d="">
                           {currency(plan.monthly)}
                         </span>
-                        <span className="text-[#666] text-sm" style={{ fontFamily: BODY_FONT }}>/mo</span>
+                        <span className="text-ink-3 text-sm">/mo</span>
                       </div>
-                      <div className="text-[#777] text-xs mt-1" style={{ fontFamily: BODY_FONT }}>
+                      <div className="text-ink-3 text-xs mt-1">
                         {currency(plan.setup!)} one-time setup
                       </div>
                     </>
                   ) : (
-                    <div className="text-white text-4xl" style={{ fontFamily: HEADING_FONT, fontWeight: 400, fontStyle: 'italic' }}>
+                    <div className="text-white text-4xl" data-d="">
                       Custom
                     </div>
                   )}
                 </div>
 
-                <ul className="space-y-2.5 mb-6 text-sm" style={{ fontFamily: BODY_FONT }}>
-                  <li className="flex items-start gap-2 text-[#ccc]">
-                    <Check size={15} className="text-[#ffb800] mt-0.5 shrink-0" />
+                <ul className="space-y-2.5 mb-6 text-sm">
+                  <li className="flex items-start gap-2 text-ink-2">
+                    <Check size={15} className="text-amber mt-0.5 shrink-0" />
                     <span>{plan.minutes !== null ? `${plan.minutes.toLocaleString()} included minutes` : 'Unlimited* minutes'}</span>
                   </li>
-                  <li className="flex items-start gap-2 text-[#ccc]">
-                    <Check size={15} className="text-[#ffb800] mt-0.5 shrink-0" />
+                  <li className="flex items-start gap-2 text-ink-2">
+                    <Check size={15} className="text-amber mt-0.5 shrink-0" />
                     <span>{plan.overage !== null ? `$${plan.overage.toFixed(2)}/min overage` : 'Custom overage'}</span>
                   </li>
-                  <li className="flex items-start gap-2 text-[#ccc]">
-                    <Check size={15} className="text-[#ffb800] mt-0.5 shrink-0" />
+                  <li className="flex items-start gap-2 text-ink-2">
+                    <Check size={15} className="text-amber mt-0.5 shrink-0" />
                     <span>{plan.gets}</span>
                   </li>
                 </ul>
 
-                <p className="text-[#888] text-xs mb-6 leading-relaxed" style={{ fontFamily: BODY_FONT }}>
+                <p className="text-ink-2 text-xs mb-6 leading-relaxed">
                   {plan.blurb}
                 </p>
-                <p className="text-[#666] text-[11px] mb-5" style={{ fontFamily: BODY_FONT }}>
+                <p className="text-ink-3 text-[11px] mb-5">
                   Best for: {plan.bestFor}
                 </p>
 
@@ -385,10 +356,9 @@ export default function Pricing({ onCtaClick }: PricingProps) {
                   onClick={onCtaClick}
                   className={`mt-auto w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold transition-colors ${
                     plan.featured
-                      ? 'bg-[#ffb800] text-black hover:bg-[#e5a600]'
-                      : 'border border-[#333] text-white hover:border-[#ffb800]'
+                      ? 'bg-amber text-black hover:bg-amber-hot'
+                      : 'border border-line-2 text-white hover:border-amber'
                   }`}
-                  style={{ fontFamily: BODY_FONT }}
                 >
                   {plan.monthly !== null ? `Start with ${currency(plan.setup!)} Setup` : 'Talk to Us'}
                   <ArrowRight size={14} />
@@ -398,16 +368,16 @@ export default function Pricing({ onCtaClick }: PricingProps) {
           </div>
 
           {/* Overage rate note */}
-          <p className="text-center text-[#666] text-xs mt-8" style={{ fontFamily: BODY_FONT }}>
+          <p className="text-center text-ink-3 text-xs mt-8">
             Overage rates: Static Fix $0.42/min &middot; Full Glitch $0.28/min &middot; System Overdrive $0.19/min &middot; Empire Mode custom.
           </p>
         </div>
       </section>
 
       {/* Why our pricing doesn't glitch */}
-      <section className="px-6 md:px-12 py-16 bg-[#080808] border-t border-[#1a1a1a]">
+      <section className="px-6 md:px-12 py-16 bg-night-0 border-t border-line">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-white text-2xl md:text-3xl mb-10 text-center" style={{ fontFamily: HEADING_FONT, fontWeight: 400, fontStyle: 'italic' }}>
+          <h2 className="text-white text-2xl md:text-3xl mb-10 text-center" data-d="">
             Why Our Pricing Doesn&rsquo;t Glitch
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -417,9 +387,9 @@ export default function Pricing({ onCtaClick }: PricingProps) {
               { icon: Gauge, text: 'Every agent is optimized like a Formula 1 car \u2014 shorter calls mean lower cost for you.' },
               { icon: Check, text: 'Setup fee is once. Results are forever.' },
             ].map((item, i) => (
-              <div key={i} className="flex items-start gap-4 bg-[#0d0d0d] border border-[#1a1a1a] rounded-xl p-5">
-                <item.icon size={20} className="text-[#ffb800] mt-0.5 shrink-0" />
-                <p className="text-[#ccc] text-sm leading-relaxed" style={{ fontFamily: BODY_FONT }}>{item.text}</p>
+              <div key={i} className="flex items-start gap-4 bg-night-0 border border-line rounded-none p-5">
+                <item.icon size={20} className="text-amber mt-0.5 shrink-0" />
+                <p className="text-ink-2 text-sm leading-relaxed">{item.text}</p>
               </div>
             ))}
           </div>
@@ -429,35 +399,33 @@ export default function Pricing({ onCtaClick }: PricingProps) {
       {/* The Glitch Guarantee */}
       <section className="px-6 md:px-12 py-16">
         <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 text-[11px] tracking-[0.25em] uppercase text-[#ffb800] mb-5 font-semibold" style={{ fontFamily: BODY_FONT }}>
+          <div className="inline-flex items-center gap-2 text-[11px] tracking-[0.25em] uppercase text-amber mb-5 font-semibold">
             <ShieldCheck size={16} /> The Glitch Guarantee
           </div>
-          <h2 className="text-white text-2xl md:text-3xl mb-5 leading-snug" style={{ fontFamily: HEADING_FONT, fontWeight: 400, fontStyle: 'italic' }}>
+          <h2 className="text-white text-2xl md:text-3xl mb-5 leading-snug" data-d="">
             If your agent doesn&rsquo;t start handling real conversations within 72 hours of kickoff, we work for free until it does.
           </h2>
-          <p className="text-[#999] text-lg" style={{ fontFamily: BODY_FONT }}>No excuses. No static.</p>
+          <p className="text-ink-2 text-lg">No excuses. No static.</p>
         </div>
       </section>
 
       {/* Bottom CTA */}
-      <section className="bg-[#060606] border-t border-[#1a1a1a] py-20 px-6">
+      <section className="bg-night-0 border-t border-line py-20 px-6">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-white text-3xl md:text-4xl mb-8" style={{ fontFamily: HEADING_FONT, fontWeight: 400, fontStyle: 'italic' }}>
+          <h2 className="text-white text-3xl md:text-4xl mb-8" data-d="">
             Ready to stop losing calls and start glitching profit?
           </h2>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <button
               onClick={onCtaClick}
-              className="inline-flex items-center gap-2 bg-[#ffb800] text-black px-8 py-4 rounded-full text-base font-semibold hover:bg-[#e5a600] transition-all"
-              style={{ fontFamily: BODY_FONT }}
+              className="inline-flex items-center gap-2 bg-amber text-black px-8 py-4 rounded-full text-base font-semibold hover:bg-amber-hot transition-all"
             >
               Book Your Free System Audit Call
               <ArrowRight size={16} />
             </button>
             <button
               onClick={scrollToCalculator}
-              className="inline-flex items-center gap-2 border border-[#333] text-white px-8 py-4 rounded-full text-base font-medium hover:border-[#ffb800] transition-colors"
-              style={{ fontFamily: BODY_FONT }}
+              className="inline-flex items-center gap-2 border border-line-2 text-white px-8 py-4 rounded-full text-base font-medium hover:border-amber transition-colors"
             >
               Jump to Pricing Calculator
             </button>
@@ -465,30 +433,6 @@ export default function Pricing({ onCtaClick }: PricingProps) {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-[#060606] border-t border-[#111] py-10 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
-            <span className="text-[#666] text-sm" style={{ fontFamily: BODY_FONT }}>Glitchtune</span>
-            <div className="flex gap-6 flex-wrap justify-center">
-              <Link to="/" className="text-[#888] hover:text-white text-sm transition-colors" style={{ fontFamily: BODY_FONT }}>Home</Link>
-              <Link to="/pricing" className="text-[#888] hover:text-white text-sm transition-colors" style={{ fontFamily: BODY_FONT }}>Pricing</Link>
-              <Link to="/ai-voice-agent-services" className="text-[#888] hover:text-white text-sm transition-colors" style={{ fontFamily: BODY_FONT }}>Services</Link>
-              <Link to="/faq" className="text-[#888] hover:text-white text-sm transition-colors" style={{ fontFamily: BODY_FONT }}>FAQ</Link>
-            </div>
-          </div>
-          <div className="border-t border-[#151515] pt-5 flex flex-col sm:flex-row items-center justify-center gap-6">
-            <a href="tel:+12059641201" className="flex items-center gap-2 text-[#888] hover:text-white text-sm transition-colors" style={{ fontFamily: BODY_FONT }}>
-              <Phone size={13} className="text-[#ffb800]" />
-              +1 (205) 964-1201
-            </a>
-            <a href="mailto:303suriya@gmail.com" className="flex items-center gap-2 text-[#888] hover:text-white text-sm transition-colors" style={{ fontFamily: BODY_FONT }}>
-              <Mail size={13} className="text-[#ffb800]" />
-              303suriya@gmail.com
-            </a>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
@@ -496,12 +440,12 @@ export default function Pricing({ onCtaClick }: PricingProps) {
 function Stat({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
   return (
     <div>
-      <div className="text-[#888] text-[11px] tracking-[0.15em] uppercase mb-1" style={{ fontFamily: BODY_FONT }}>
+      <div className="text-ink-2 text-[11px] tracking-[0.15em] uppercase mb-1">
         {label}
       </div>
       <div
-        className={`text-xl ${highlight ? 'text-[#ffb800]' : 'text-white'}`}
-        style={{ fontFamily: HEADING_FONT, fontWeight: 400, fontStyle: 'italic' }}
+        className={`text-xl ${highlight ? 'text-amber' : 'text-white'}`}
+        data-d=""
       >
         {value}
       </div>

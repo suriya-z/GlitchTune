@@ -73,8 +73,14 @@ async function prerender() {
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
   });
 
+  // the empty shell, before any route is written into it: the 404 page is built from it
+  const shell = readFileSync(join(distDir, 'index.html'), 'utf-8');
+
   for (const route of routes) {
     const page = await browser.newPage();
+    await page.evaluateOnNewDocument(() => {
+      window.__PRERENDER__ = true;
+    });
     const url = `http://localhost:${port}${route}`;
 
     await page.goto(url, { waitUntil: 'networkidle0', timeout: 30000 });
@@ -106,6 +112,25 @@ async function prerender() {
     writeFileSync(htmlPath, html);
     console.log(`Prerendered: ${route} (${(Buffer.byteLength(html) / 1024).toFixed(1)} KB)`);
 
+    await page.close();
+  }
+
+  // 404.html: static hosts serve it, with a 404 status, for any address that is not a page
+  {
+    const page = await browser.newPage();
+    await page.evaluateOnNewDocument(() => {
+      window.__PRERENDER__ = true;
+    });
+    await page.goto(`http://localhost:${port}/this-page-does-not-exist`, { waitUntil: 'networkidle0', timeout: 30000 });
+    await page.waitForSelector('#root .lost', { timeout: 10000 });
+    const content = await page.evaluate(() => document.getElementById('root').innerHTML);
+    const html = shell
+      .replace('<div id="root"></div>', `<div id="root">${content}</div>`)
+      .replace(/<title>[^<]*<\/title>/, '<title>Number not in service | Glitchtune</title>')
+      .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex" />')
+      .replace(/\s*<link rel="canonical"[^>]*>/, '');
+    writeFileSync(join(distDir, '404.html'), html);
+    console.log(`Prerendered: 404.html (${(Buffer.byteLength(html) / 1024).toFixed(1)} KB)`);
     await page.close();
   }
 

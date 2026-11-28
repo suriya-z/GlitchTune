@@ -1,0 +1,127 @@
+# Glitchtune: design
+
+## Brief
+
+- **Subject:** Glitchtune builds and runs AI voice agents that answer business phone calls.
+- **Audience:** owners and operations leads at clinics, restaurants, dealerships, real-estate teams, call centers.
+- **Job of the site:** get an intro call booked. Second: let a buyer hear the voice and see the price.
+- **Stack:** the existing project (Vite, React 18, React Router, Tailwind for inner pages and widgets) plus GSAP and Lenis. No WebGL: the signature is one 2D line, cheap on a phone.
+- **Assumptions:** the 340 ms pickup, 50+ languages, plan prices, sample calls and contact details are the client's own, taken from the live site. The timecodes in the sample call are illustrative.
+
+## Concept card
+
+```
+Idea:        Glitch, then tune: every screen arrives as static and locks into a clean signal,
+             the way the agent turns a call nobody answers into one that is answered.
+Metaphor:    A radio tuner. The phone line is a signal; the page is the dial.
+Signature:   The hero plays one call live, beside the headline: a line rings, the agent picks up,
+             the two voices take turns on a waveform while the conversation types out, the
+             calendar books the slot and the call lands in the CRM. Then the set glitches and
+             retunes to the next caller (three sample calls on a loop). The cards stand in depth
+             and turn with the pointer. Further down, scrolling the call stage plays one call
+             from the first ring (static) to the logged order (voice).
+Emotion:     Noise resolving. Relief: someone picked up.
+Motion verb: Lock in, like a tuner finding a station. Fast arrival, no bounce.
+Screenshot:  "Never miss a call" in black on the amber dial-lamp ground, the line crossing under it.
+```
+
+Anchor: the name. Glitch is the break in the signal, tune is the fix; the plans are already called
+Static Fix, Full Glitch and System Overdrive. Move the concept to another company and the name stops explaining it.
+
+Considered and dropped: "the whole site is one call with a running timer" (portable to any phone
+product) and "a switchboard with patch cables" (retro for its own sake). The call idea survives as one section.
+
+## System
+
+**Palette** (three grounds, one ink pair)
+
+| Role | Value | From |
+|---|---|---|
+| night (ground) | `#0a0a0a` | a dead line |
+| paper (ink on night, ground for the index and prices) | `#f1efe9` | the printed scale of a dial |
+| amber (accent on night, ground when tuned) | `#ffb800` | the client's brand colour, read as the dial lamp |
+| muted | `#a5a199` on night, `#55524c` on paper, `#3a2b00` on amber | AA on each ground |
+| line | ink at 18 to 26% | hairlines, dial ticks |
+| curtain | amber | the retune between pages |
+
+The ground and the ink are one pair of variables on `<html>`. The section crossing the middle of the
+screen sets them, so every text on screen changes with the ground. Without motion each section paints its own.
+
+**Type**
+
+- Archivo variable (width 62 to 125, weight 100 to 900), self-hosted. The width axis is the tuning dial:
+  wide and heavy is "in tune" (`wdth 118, wght 800` for the hero), narrow and light is "out of tune".
+- Martian Mono 400 for data only: timecodes, the call clock, the setup status.
+- Scale: mega 8.3vw, xl up to 5.25rem, l, m, body 16 to 18px. Display tracking -0.035 to -0.055em, leading 0.86 to 0.96.
+
+**Grid and rhythm:** 12 columns, page margin 4.4vw. Headings start on column 1, supporting text sits on
+columns 9 to 12. Rhythm: full-screen hero, split, sticky stage, full-bleed statement, index list, three
+columns, four columns on a line, sticky aside with a list, split with a widget, footer poster.
+
+**Shape:** controls are pills, surfaces are square. Rules are 1.5px in ink.
+
+**Motion language:** one ease (`expo.out`, CSS `cubic-bezier(0.16, 1, 0.3, 1)`). Entrances 0.9s, UI 0.4 to 0.55s.
+
+| Role | Treatment |
+|---|---|
+| Buttons | the fill sweeps across from the left like a dial; the label widens into tune; the arrow travels |
+| Nav and index links | the label widens; a station tick drops onto the dial, or a needle marks the row |
+| Text links | the underline withdraws, the arrow travels |
+| Headings | letters tune in (random width and weight to the set value) |
+| Signal line | static to voice with scroll, breaks up near the pointer, keeps speaking at rest |
+| Page change | amber bands sweep across from alternating sides and off again; the lines jam while covered |
+
+**Idle state:** the signal line never stops moving while it is on screen.
+
+**Reduced motion:** no smooth scroll, no tuning, no scrub. Each line is drawn once, in tune; the call stage
+lists the whole call; every section paints its own ground. `?motion=on` forces motion for a tab, for
+previewing on a machine whose system has animations switched off.
+
+## Composition
+
+```
+NAV       [ logo ]   [ Services v   Resources v   Pricing ]   [ Book an intro call ]
+          [ ' ' ' | ' ' ' | ' ' dial, the needle is the reader's place ' ' | ' ' ' ]
+          Services and Resources open an amber band under the dial: the pages as stations on a
+          scale. The needle swings to the station in hand. Phone: the stations are a second row.
+HERO      [ AI voice / agents that / answer every (amber) / business call ]  [ the live call scene ]
+          [ lead, two buttons (1-5) ]            [ phone card | calendar (paper) | CRM (6-12) ]
+          The scene is composed at 620 by 600 and scaled to its column (`src/motion/scene.ts`).
+          Phone: headline, lead, buttons, then the scene laid flat.
+          No figures here: the pickup time, languages and price live further down.
+VOICE     [ h2 (1-7)                              text + link (9-12)     ]
+          [ ~~~ line ~~~ ]  [ the live voice demo (2-11) ]
+CALL      sticky: [ h2 / clock / status marks (1-5) ] [ the call log (7-12) ]  [ ~~~ line ~~~ ]
+STATEMENT amber, full bleed: [ Never miss / a call ]  [ ~~~ line ~~~ ]  [ text (7-12) ]
+JOBS      paper: [ h2 (1-8) text (10-12) ]  index rows (1-7) | the row's sample call (9-12)
+PRICING   paper: [ h2 | text ]  three columns, the middle one black
+SETUP     sticky, 340svh: [ h2 | text, status ]  [ voice ~~~ | needle | static ///// ]
+          [ 1 | 2 | 3 | 4 ] each numeral tunes from thin to heavy as the needle passes it;
+          on step 4 the ground turns amber and the status reads Live. Phone: one step at a time.
+QUESTIONS [ sticky h2, link, tool marks (1-4) ] [ accordion (6-12) ]
+BOOKING   [ h2, text, facts (1-5) ] [ booking widget (7-12) ]
+FOOTER    amber: [ h2 | button ] [ dial ] [ four link columns hanging from it as stations ]
+          [ Glitchtune, as wide as the page, the signal drawn only inside its letters ]
+404       [ The number you dialed is not in service ]  [ static, never tunes ]
+```
+
+## Genericness test
+
+Changed after asking "would a generic model land here?": Geist replaced by Archivo used on its width
+axis; the dark page with one amber accent became three grounds with amber as a full field; three equal
+price cards became a ruled table with one black column; fade-up reveals became letter tuning; the
+progress bar became the dial's needle.
+
+## Decisions
+
+- No loader: a product page should be readable at once. The hero headline is real text from the first paint.
+- No WebGL and no cursor follower. The hero scene is DOM cards on one GSAP timeline; two earlier heroes (a field of lines, a WebGL glitch wall of type) were rejected by the client as "background animation".
+- The hero scene's callers and lines are illustrative samples. Under reduced motion the scene plays in steps (nothing flies, shakes or turns) and has a pause button.
+- On `localhost` motion is always on, so previews on a machine with system animations off still move; `?motion=off` turns that off.
+- No full-screen menu: the nav is three stations (Services, Resources, Pricing). A mouse opens a band by resting on it, touch and keyboard by pressing; Escape closes it and returns focus.
+- Without motion the setup shows all four steps in tune and the bands open without animation.
+- Accessory removed in the last pass: fade-up reveals on supporting paragraphs. Only the hero reveals and the setup stage plays; everything else is on the page when it arrives.
+- Letters tune inside boxes of their final width, so the animation moves nothing around it (layout shift 0.003). On phones the headings below the fold tune word by word.
+- The ground changes through one fixed layer (`#ground`), a paint only. The ink variables switch in one step.
+- The 404 line is pinned to static (`data-fixed="0"`); the hero and inner-page lines are pinned in tune after the intro.
+- The inner pages keep their Tailwind layouts; they take the new type, the tuner nav, the footer and the page transition.

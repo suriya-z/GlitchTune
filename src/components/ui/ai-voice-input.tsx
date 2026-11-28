@@ -88,7 +88,7 @@ export function AIVoiceInput({
       <div className="relative max-w-xl w-full mx-auto flex items-center flex-col gap-2">
         <button
           className={cn(
-            "group w-16 h-16 rounded-xl flex items-center justify-center transition-colors",
+            "group w-16 h-16 rounded-none flex items-center justify-center transition-colors",
             active
               ? "bg-none"
               : "bg-none hover:bg-black/10 dark:hover:bg-white/10"

@@ -51,9 +51,9 @@ export default function BookingCalendar({
   };
 
   return (
-    <Card className="gap-0 p-0 border-[#333] bg-[#2a2a2a]">
+    <Card className="gap-0 p-0 border-line-2 bg-night-1 rounded-none overflow-hidden">
       <CardContent className="relative p-0 md:pr-48">
-        <div className="p-5">
+        <div className="p-3 sm:p-5">
           <Calendar
             mode="single"
             selected={selectedDate ?? undefined}
@@ -69,7 +69,7 @@ export default function BookingCalendar({
             }}
           />
         </div>
-        <div className="no-scrollbar inset-y-0 right-0 flex max-h-60 w-full scroll-pb-4 flex-col gap-2 overflow-y-auto border-t border-[#333] p-4 md:absolute md:max-h-none md:w-48 md:border-t-0 md:border-l md:border-[#333]">
+        <div data-lenis-prevent className="no-scrollbar inset-y-0 right-0 flex max-h-60 w-full scroll-pb-4 flex-col gap-2 overflow-y-auto border-t border-line-2 p-4 md:absolute md:max-h-none md:w-48 md:border-t-0 md:border-l md:border-line-2">
           <div className="grid gap-1.5">
             {TIME_SLOTS.map((time) => (
               <Button
@@ -84,8 +84,8 @@ export default function BookingCalendar({
           </div>
         </div>
       </CardContent>
-      <CardFooter className="flex flex-col gap-3 border-t border-[#333] px-4 !py-4 md:flex-row">
-        <div className="text-sm text-[#999]">
+      <CardFooter className="flex flex-col gap-3 border-t border-line-2 px-4 !py-4 md:flex-row">
+        <div className="text-sm text-ink-2">
           {selectedDate && selectedTime ? (
             <>
               Your demo is booked for{" "}

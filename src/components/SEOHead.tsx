@@ -17,7 +17,7 @@ export default function SEOHead({
   ogTitle,
   ogDescription,
   ogType = 'website',
-  ogImage = 'https://glitchtune.com/og-image.webp',
+  ogImage = 'https://glitchtune.com/og.png',
 }: SEOHeadProps) {
   useEffect(() => {
     document.title = title;

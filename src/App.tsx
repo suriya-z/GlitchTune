@@ -1,109 +1,98 @@
-import { useState, lazy, Suspense } from 'react';
+import { useCallback, useState, lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
-import Hero from './components/Hero';
-import MetricsStrip from './components/MetricsStrip';
-import ScrollReveal from './components/ScrollReveal';
-import BackToTop from './components/BackToTop';
-import ClickBurst from './components/ClickBurst';
+import SiteNav from './components/SiteNav';
+import Footer from './components/Footer';
+import HomePage from './pages/HomePage';
+import { Engine, PageReady } from './engine/react';
+import { page } from './routes';
 
-function SectionSkeleton({ height = 'h-96' }: { height?: string }) {
-  return (
-    <div className={`${height} bg-[#0a0a0a] animate-pulse rounded-lg`} />
-  );
-}
-
-function PageSkeleton() {
-  return (
-    <div className="min-h-screen pt-20 px-6">
-      <div className="max-w-4xl mx-auto space-y-6">
-        <div className="h-8 w-48 bg-[#1a1a1a] animate-pulse rounded" />
-        <div className="h-12 w-full bg-[#111] animate-pulse rounded" />
-        <div className="h-64 w-full bg-[#0a0a0a] animate-pulse rounded-xl" />
-      </div>
-    </div>
-  );
-}
-
-const UseCaseCards = lazy(() => import('./components/UseCaseCards'));
-const BookingSection = lazy(() => import('./components/booking/BookingSection'));
-const DeploymentJourney = lazy(() => import('./components/DeploymentJourney'));
-const Footer = lazy(() => import('./components/Footer'));
 const ContactFormModal = lazy(() => import('./components/ContactFormModal'));
 
-const AIVoiceAgentServices = lazy(() => import('./pages/AIVoiceAgentServices'));
-const AIPhoneAgent = lazy(() => import('./pages/AIPhoneAgent'));
-const AIReceptionist = lazy(() => import('./pages/AIReceptionist'));
-const AICallAutomation = lazy(() => import('./pages/AICallAutomation'));
-const ConversationalAIServices = lazy(() => import('./pages/ConversationalAIServices'));
-const FAQ = lazy(() => import('./pages/FAQ'));
-const CompareVoiceAgentsVsCallCenters = lazy(() => import('./pages/CompareVoiceAgentsVsCallCenters'));
-const CompareReceptionistVsAnsweringService = lazy(() => import('./pages/CompareReceptionistVsAnsweringService'));
-const Blog = lazy(() => import('./pages/Blog'));
-const BlogMissedCalls = lazy(() => import('./pages/BlogMissedCalls'));
-const Pricing = lazy(() => import('./pages/Pricing'));
+const AIVoiceAgentServices = page('/ai-voice-agent-services', () => import('./pages/AIVoiceAgentServices'));
+const AIPhoneAgent = page('/ai-phone-agent', () => import('./pages/AIPhoneAgent'));
+const AIReceptionist = page('/ai-receptionist', () => import('./pages/AIReceptionist'));
+const AICallAutomation = page('/ai-call-automation', () => import('./pages/AICallAutomation'));
+const ConversationalAIServices = page('/conversational-ai-services', () => import('./pages/ConversationalAIServices'));
+const FAQ = page('/faq', () => import('./pages/FAQ'));
+const CompareVoiceAgentsVsCallCenters = page('/compare/ai-voice-agents-vs-call-centers', () => import('./pages/CompareVoiceAgentsVsCallCenters'));
+const CompareReceptionistVsAnsweringService = page('/compare/ai-receptionist-vs-answering-service', () => import('./pages/CompareReceptionistVsAnsweringService'));
+const Blog = page('/blog', () => import('./pages/Blog'));
+const BlogMissedCalls = page('/blog/why-businesses-still-lose-customers-after-missed-calls', () => import('./pages/BlogMissedCalls'));
+const Pricing = page('/pricing', () => import('./pages/Pricing'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
-function HomePage({ openContact }: { openContact: () => void }) {
+/** A page, its footer, and the signal to the motion engine that both are in the DOM. */
+function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="px-4">
-      <div className="border border-[#222] rounded-2xl overflow-hidden mt-20">
-        <Hero onOpenContact={openContact} />
-        <ScrollReveal>
-          <MetricsStrip />
-        </ScrollReveal>
-        <Suspense fallback={<SectionSkeleton height="h-[600px]" />}>
-          <ScrollReveal delay={100}>
-            <UseCaseCards onCtaClick={openContact} />
-          </ScrollReveal>
-        </Suspense>
-        <Suspense fallback={<SectionSkeleton height="h-[500px]" />}>
-          <ScrollReveal>
-            <BookingSection />
-          </ScrollReveal>
-        </Suspense>
-        <Suspense fallback={<SectionSkeleton height="h-[400px]" />}>
-          <ScrollReveal>
-            <DeploymentJourney />
-          </ScrollReveal>
-        </Suspense>
-        <Suspense fallback={<SectionSkeleton height="h-[300px]" />}>
-          <ScrollReveal delay={100}>
-            <Footer onCtaClick={openContact} />
-          </ScrollReveal>
-        </Suspense>
-      </div>
-    </div>
+    <>
+      {children}
+      <Footer />
+      <PageReady />
+    </>
+  );
+}
+
+/** An inner page: Tailwind markup, kept inside its own `.tw` island under the shared nav. */
+function Inner({ children }: { children: React.ReactNode }) {
+  return (
+    <Shell>
+      <main className="tw gt-inner" id="main" tabIndex={-1} data-theme="night">
+        {/* every inner page opens on the line tuning in */}
+        <canvas className="signal gt-inner__line" data-signal="inner" data-intro data-fixed="1" aria-hidden="true" />
+        {children}
+      </main>
+    </Shell>
   );
 }
 
 function App() {
   const [contactOpen, setContactOpen] = useState(false);
-  const openContact = () => setContactOpen(true);
+  const openContact = useCallback(() => setContactOpen(true), []);
+  const home = (
+    <Shell>
+      <HomePage />
+    </Shell>
+  );
 
   return (
-    <div className="min-h-screen bg-[#0d0d0d]">
-      <div className="noise-overlay" />
-      <ClickBurst />
-      <Suspense fallback={<PageSkeleton />}>
+    <>
+      <Engine />
+      {/* the ground: one fixed layer whose colour travels between chapters */}
+      <div id="ground" aria-hidden="true" />
+      <SiteNav />
+      <Suspense fallback={<div className="wait" />}>
         <Routes>
-          <Route path="/" element={<HomePage openContact={openContact} />} />
-          <Route path="/ai-voice-agent-services" element={<AIVoiceAgentServices onCtaClick={openContact} />} />
-          <Route path="/ai-phone-agent" element={<AIPhoneAgent onCtaClick={openContact} />} />
-          <Route path="/ai-receptionist" element={<AIReceptionist onCtaClick={openContact} />} />
-          <Route path="/ai-call-automation" element={<AICallAutomation onCtaClick={openContact} />} />
-          <Route path="/conversational-ai-services" element={<ConversationalAIServices onCtaClick={openContact} />} />
-          <Route path="/faq" element={<FAQ onCtaClick={openContact} />} />
-          <Route path="/pricing" element={<Pricing onCtaClick={openContact} />} />
-          <Route path="/compare/ai-voice-agents-vs-call-centers" element={<CompareVoiceAgentsVsCallCenters onCtaClick={openContact} />} />
-          <Route path="/compare/ai-receptionist-vs-answering-service" element={<CompareReceptionistVsAnsweringService onCtaClick={openContact} />} />
-          <Route path="/blog" element={<Blog onCtaClick={openContact} />} />
-          <Route path="/blog/why-businesses-still-lose-customers-after-missed-calls" element={<BlogMissedCalls onCtaClick={openContact} />} />
+          <Route path="/" element={home} />
+          {/* a static host may serve the home page under its file name */}
+          <Route path="/index.html" element={home} />
+          <Route path="/ai-voice-agent-services" element={<Inner><AIVoiceAgentServices onCtaClick={openContact} /></Inner>} />
+          <Route path="/ai-phone-agent" element={<Inner><AIPhoneAgent onCtaClick={openContact} /></Inner>} />
+          <Route path="/ai-receptionist" element={<Inner><AIReceptionist onCtaClick={openContact} /></Inner>} />
+          <Route path="/ai-call-automation" element={<Inner><AICallAutomation onCtaClick={openContact} /></Inner>} />
+          <Route path="/conversational-ai-services" element={<Inner><ConversationalAIServices onCtaClick={openContact} /></Inner>} />
+          <Route path="/faq" element={<Inner><FAQ onCtaClick={openContact} /></Inner>} />
+          <Route path="/pricing" element={<Inner><Pricing onCtaClick={openContact} /></Inner>} />
+          <Route path="/compare/ai-voice-agents-vs-call-centers" element={<Inner><CompareVoiceAgentsVsCallCenters onCtaClick={openContact} /></Inner>} />
+          <Route path="/compare/ai-receptionist-vs-answering-service" element={<Inner><CompareReceptionistVsAnsweringService onCtaClick={openContact} /></Inner>} />
+          <Route path="/blog" element={<Inner><Blog onCtaClick={openContact} /></Inner>} />
+          <Route path="/blog/why-businesses-still-lose-customers-after-missed-calls" element={<Inner><BlogMissedCalls onCtaClick={openContact} /></Inner>} />
+          <Route path="*" element={<Shell><NotFound /></Shell>} />
         </Routes>
       </Suspense>
-      <BackToTop />
-      <Suspense fallback={null}>
-        <ContactFormModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
-      </Suspense>
-    </div>
+      {/* the retune between pages */}
+      <div id="curtain" aria-hidden="true">
+        {Array.from({ length: 8 }, (_, i) => (
+          <div className="curtain__bar" key={i} />
+        ))}
+      </div>
+      {contactOpen && (
+        <Suspense fallback={null}>
+          <div className="tw">
+            <ContactFormModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
+          </div>
+        </Suspense>
+      )}
+    </>
   );
 }
 

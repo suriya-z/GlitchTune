@@ -17,12 +17,12 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
     >
       {/* What Are AI Voice Agents */}
       <section className="mb-20">
-        <h2 className="text-white text-3xl md:text-4xl mb-6" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontStyle: 'italic' }}>
+        <h2 className="text-white text-3xl md:text-4xl mb-6" data-d="">
           What are AI voice agents?
         </h2>
-        <div className="text-[#bbb] text-base leading-relaxed space-y-4" style={{ fontFamily: "'Inter', sans-serif" }}>
+        <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            AI voice agents are autonomous software systems that conduct natural, real-time phone conversations with customers without human intervention. Unlike traditional IVR systems that force callers through rigid menu trees, modern AI voice agents understand context, detect emotion, and adapt their responses in real time — creating experiences indistinguishable from speaking with a skilled human representative.
+            AI voice agents are autonomous software systems that conduct natural, real-time phone conversations with customers without human intervention. Unlike traditional IVR systems that force callers through rigid menu trees, modern AI voice agents understand context, detect emotion, and adapt their responses in real time, creating experiences indistinguishable from speaking with a skilled human representative.
           </p>
           <p>
             At Glitchtune, our AI voice agent platform processes speech with an industry-leading 340-millisecond latency, enabling the natural conversational rhythm that customers expect. Each agent is trained on your specific business protocols, brand voice, and knowledge base, ensuring every interaction reinforces your company's standards while operating at a scale no human team can match.
@@ -35,22 +35,22 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
 
       {/* Key Capabilities */}
       <section className="mb-20">
-        <h2 className="text-white text-3xl md:text-4xl mb-10" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontStyle: 'italic' }}>
+        <h2 className="text-white text-3xl md:text-4xl mb-10" data-d="">
           Enterprise capabilities that set us apart
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {[
             { icon: Zap, title: '340ms Response Latency', desc: 'Our voice agents respond faster than the average human pause in conversation, eliminating awkward silence and maintaining natural flow.' },
-            { icon: Globe, title: '50+ Languages Supported', desc: 'Deploy multilingual agents that seamlessly switch between languages mid-conversation, serving global customer bases from a single platform.' },
+            { icon: Globe, title: '50+ Languages Supported', desc: 'Deploy multilingual agents that switch between languages mid-conversation, serving global customer bases from a single platform.' },
             { icon: Clock, title: '24/7/365 Availability', desc: 'Never miss a call again. Our agents operate around the clock without fatigue, mood fluctuations, or scheduling constraints.' },
             { icon: BarChart3, title: 'Real-Time Analytics', desc: 'Monitor call quality, sentiment trends, resolution rates, and conversion metrics through a comprehensive dashboard updated in real time.' },
             { icon: Shield, title: 'Enterprise Security', desc: 'SOC 2 compliant infrastructure with end-to-end encryption, PII handling protocols, and configurable data retention policies.' },
             { icon: Users, title: 'Unlimited Concurrency', desc: 'Handle 10 or 10,000 simultaneous calls with identical quality. Scale instantly for seasonal peaks without provisioning or hiring.' },
           ].map((item) => (
-            <div key={item.title} className="bg-[#0a0a0a] border border-[#1a1a1a] rounded-2xl p-6 hover:border-[#ffb800]/30 transition-colors">
-              <item.icon size={24} className="text-[#ffb800] mb-4" />
-              <h3 className="text-white text-lg font-semibold mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>{item.title}</h3>
-              <p className="text-[#999] text-sm leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>{item.desc}</p>
+            <div key={item.title} className="bg-night-1 border border-line rounded-none p-6 hover:border-amber/30 transition-colors">
+              <item.icon size={24} className="text-amber mb-4" />
+              <h3 className="text-white text-lg font-semibold mb-2">{item.title}</h3>
+              <p className="text-ink-2 text-sm leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -58,7 +58,7 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
 
       {/* How It Works */}
       <section className="mb-20">
-        <h2 className="text-white text-3xl md:text-4xl mb-10" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontStyle: 'italic' }}>
+        <h2 className="text-white text-3xl md:text-4xl mb-10" data-d="">
           How Glitchtune voice agents work
         </h2>
         <div className="space-y-8">
@@ -69,10 +69,10 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
             { step: '04', title: 'Staged Deployment', desc: 'Launch with a controlled percentage of calls, monitor performance against your KPIs, and expand coverage as confidence builds. Most clients reach full deployment within 14 days of initial launch.' },
           ].map((item) => (
             <div key={item.step} className="flex gap-6 items-start">
-              <span className="text-[#ffb800] text-3xl font-black shrink-0 w-12" style={{ fontFamily: "'Inter', sans-serif" }}>{item.step}</span>
+              <span className="text-amber text-3xl font-black shrink-0 w-12">{item.step}</span>
               <div>
-                <h3 className="text-white text-xl font-semibold mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>{item.title}</h3>
-                <p className="text-[#999] text-base leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>{item.desc}</p>
+                <h3 className="text-white text-xl font-semibold mb-2">{item.title}</h3>
+                <p className="text-ink-2 text-base leading-relaxed">{item.desc}</p>
               </div>
             </div>
           ))}
@@ -81,10 +81,10 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
 
       {/* Industries */}
       <section className="mb-20">
-        <h2 className="text-white text-3xl md:text-4xl mb-4" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontStyle: 'italic' }}>
+        <h2 className="text-white text-3xl md:text-4xl mb-4" data-d="">
           Industries we serve
         </h2>
-        <p className="text-[#999] text-base mb-10" style={{ fontFamily: "'Inter', sans-serif" }}>
+        <p className="text-ink-2 text-base mb-10">
           Our AI voice agents are deployed across 12+ industries, each with purpose-built conversation models and compliance frameworks.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -96,11 +96,11 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
             { icon: Globe, name: 'Travel & Hospitality', metric: '90% faster resolution' },
             { icon: Shield, name: 'Financial Services', metric: '70% call containment' },
           ].map((item) => (
-            <div key={item.name} className="bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl p-5 flex items-start gap-4">
-              <item.icon size={20} className="text-[#ffb800] mt-0.5 shrink-0" />
+            <div key={item.name} className="bg-night-1 border border-line rounded-none p-5 flex items-start gap-4">
+              <item.icon size={20} className="text-amber mt-0.5 shrink-0" />
               <div>
-                <span className="text-white text-sm font-semibold block" style={{ fontFamily: "'Inter', sans-serif" }}>{item.name}</span>
-                <span className="text-[#666] text-xs" style={{ fontFamily: "'Inter', sans-serif" }}>{item.metric}</span>
+                <span className="text-white text-sm font-semibold block">{item.name}</span>
+                <span className="text-ink-3 text-xs">{item.metric}</span>
               </div>
             </div>
           ))}
@@ -109,10 +109,10 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
 
       {/* ROI Section */}
       <section className="mb-20">
-        <h2 className="text-white text-3xl md:text-4xl mb-6" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontStyle: 'italic' }}>
+        <h2 className="text-white text-3xl md:text-4xl mb-6" data-d="">
           The ROI of AI voice agents
         </h2>
-        <div className="text-[#bbb] text-base leading-relaxed space-y-4" style={{ fontFamily: "'Inter', sans-serif" }}>
+        <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
             Businesses deploying Glitchtune voice agents typically see a return on investment within the first 30 days. The economics are straightforward: an AI agent costs a fraction of a human agent per hour while handling calls with consistent quality regardless of volume, time of day, or complexity.
           </p>
@@ -127,17 +127,17 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
 
       {/* Comparison */}
       <section className="mb-20">
-        <h2 className="text-white text-3xl md:text-4xl mb-10" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontStyle: 'italic' }}>
+        <h2 className="text-white text-3xl md:text-4xl mb-10" data-d="">
           Glitchtune vs. traditional solutions
         </h2>
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse" style={{ fontFamily: "'Inter', sans-serif" }}>
+          <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#222]">
-                <th className="text-[#666] text-xs uppercase tracking-wider py-4 pr-4">Capability</th>
-                <th className="text-[#ffb800] text-xs uppercase tracking-wider py-4 px-4">Glitchtune AI</th>
-                <th className="text-[#666] text-xs uppercase tracking-wider py-4 px-4">Traditional IVR</th>
-                <th className="text-[#666] text-xs uppercase tracking-wider py-4 pl-4">Human Agents</th>
+              <tr className="border-b border-line">
+                <th className="text-ink-3 text-xs uppercase tracking-wider py-4 pr-4">Capability</th>
+                <th className="text-amber text-xs uppercase tracking-wider py-4 px-4">Glitchtune AI</th>
+                <th className="text-ink-3 text-xs uppercase tracking-wider py-4 px-4">Traditional IVR</th>
+                <th className="text-ink-3 text-xs uppercase tracking-wider py-4 pl-4">Human Agents</th>
               </tr>
             </thead>
             <tbody className="text-sm">
@@ -149,11 +149,11 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
                 ['Consistency', '100%', 'High (rigid)', 'Variable'],
                 ['Cost per call', '$0.03-0.15', '$0.05-0.10', '$3-12'],
               ].map(([cap, gt, ivr, human]) => (
-                <tr key={cap} className="border-b border-[#151515]">
-                  <td className="text-[#ccc] py-3 pr-4">{cap}</td>
+                <tr key={cap} className="border-b border-line">
+                  <td className="text-ink-2 py-3 pr-4">{cap}</td>
                   <td className="text-white font-medium py-3 px-4">{gt}</td>
-                  <td className="text-[#666] py-3 px-4">{ivr}</td>
-                  <td className="text-[#666] py-3 pl-4">{human}</td>
+                  <td className="text-ink-3 py-3 px-4">{ivr}</td>
+                  <td className="text-ink-3 py-3 pl-4">{human}</td>
                 </tr>
               ))}
             </tbody>
@@ -163,7 +163,7 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
 
       {/* Related Services */}
       <section className="mb-10">
-        <h2 className="text-white text-2xl mb-6" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontStyle: 'italic' }}>
+        <h2 className="text-white text-2xl mb-6" data-d="">
           Explore our specialized solutions
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -173,16 +173,16 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
             { title: 'AI Call Automation', desc: 'Operational efficiency at scale', path: '/ai-call-automation' },
             { title: 'Conversational AI', desc: 'Broader positioning and integrations', path: '/conversational-ai-services' },
           ].map((item) => (
-            <Link
+            <Link reloadDocument
               key={item.path}
               to={item.path}
-              className="group bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl p-5 hover:border-[#ffb800]/30 transition-colors flex items-center justify-between"
+              className="group bg-night-1 border border-line rounded-none p-5 hover:border-amber/30 transition-colors flex items-center justify-between"
             >
               <div>
-                <span className="text-white text-sm font-semibold block" style={{ fontFamily: "'Inter', sans-serif" }}>{item.title}</span>
-                <span className="text-[#666] text-xs" style={{ fontFamily: "'Inter', sans-serif" }}>{item.desc}</span>
+                <span className="text-white text-sm font-semibold block">{item.title}</span>
+                <span className="text-ink-3 text-xs">{item.desc}</span>
               </div>
-              <ArrowRight size={16} className="text-[#555] group-hover:text-[#ffb800] transition-colors" />
+              <ArrowRight size={16} className="text-ink-3 group-hover:text-amber transition-colors" />
             </Link>
           ))}
         </div>

@@ -133,11 +133,11 @@ function TypewriterTranscript({ text }: { text: string }) {
   return (
     <div className="w-full mt-6 call-fade-in">
       <div className="flex items-start gap-2.5 bg-white/[0.05] border border-white/[0.07] rounded-2xl px-4 py-3">
-        <Volume2 size={13} className="text-[#ffb800] flex-shrink-0 mt-[3px]" />
+        <Volume2 size={13} className="text-amber flex-shrink-0 mt-[3px]" />
         <p className="text-white/75 text-[13px] leading-relaxed text-left">
           {displayed}
           {typing && (
-            <span className="inline-block w-[2px] h-3 bg-[#ffb800] ml-0.5 animate-pulse align-middle" />
+            <span className="inline-block w-[2px] h-3 bg-amber ml-0.5 animate-pulse align-middle" />
           )}
         </p>
       </div>
@@ -165,7 +165,7 @@ function ActionButton({
     danger:
       "bg-red-500 text-white hover:bg-red-600 shadow-[0_0_24px_rgba(239,68,68,0.28)] hover:shadow-[0_0_32px_rgba(239,68,68,0.4)]",
     "gold-outline":
-      "bg-transparent text-[#ffb800] border border-[#ffb800]/35 hover:bg-[#ffb800]/10 hover:border-[#ffb800]/60",
+      "bg-transparent text-amber border border-amber/35 hover:bg-amber/10 hover:border-amber/60",
   }[variant];
 
   return (
@@ -173,7 +173,7 @@ function ActionButton({
       <button onClick={onClick} aria-label={ariaLabel ?? label} className={`${base} ${styles}`}>
         {icon}
       </button>
-      <span className="text-[10px] text-[#aaa] font-medium tracking-[0.14em] uppercase select-none">
+      <span className="text-[10px] text-ink-2 font-medium tracking-[0.14em] uppercase select-none">
         {label}
       </span>
     </div>
@@ -230,7 +230,7 @@ export default function CallOverlay({ onClose }: { onClose: () => void }) {
   const listening = state === "active" && !isMuted && !isAgentSpeaking;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div data-lenis-prevent className="fixed inset-0 z-[60] flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/85 backdrop-blur-sm call-overlay-in"
@@ -264,12 +264,12 @@ export default function CallOverlay({ onClose }: { onClose: () => void }) {
             }}
           >
             {/* Top hairline shimmer */}
-            <div className="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-[#ffb800]/40 to-transparent" />
+            <div className="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-amber/40 to-transparent" />
 
             {/* Encrypted chip */}
             <div className="flex justify-center pt-5">
-              <div className="flex items-center gap-1.5 text-[10px] tracking-[0.14em] uppercase text-[#aaa] select-none">
-                <Waves size={14} className="text-[#ffb800]" />
+              <div className="flex items-center gap-1.5 text-[10px] tracking-[0.14em] uppercase text-ink-2 select-none">
+                <Waves size={14} className="text-amber" />
                 GlitchTune · Voice experience
               </div>
             </div>
@@ -283,7 +283,7 @@ export default function CallOverlay({ onClose }: { onClose: () => void }) {
                     <div
                       key={i}
                       aria-hidden
-                      className="absolute inset-0 rounded-full border border-[#ffb800]/25"
+                      className="absolute inset-0 rounded-full border border-amber/25"
                       style={{ animation: `callRing 2.2s ease-out infinite ${i * 0.7}s` }}
                     />
                   ))}
@@ -307,7 +307,7 @@ export default function CallOverlay({ onClose }: { onClose: () => void }) {
                 {/* Breathing halo */}
                 <div
                   aria-hidden
-                  className="absolute -inset-[6px] rounded-full bg-[#ffb800]/10 transition-transform duration-150"
+                  className="absolute -inset-[6px] rounded-full bg-amber/10 transition-transform duration-150"
                   style={{
                     transform: `scale(${
                       state === "active" && isAgentSpeaking
@@ -319,11 +319,10 @@ export default function CallOverlay({ onClose }: { onClose: () => void }) {
                 />
 
                 {/* Ring + face */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#ffc233] via-[#ffb800] to-[#8f6600] p-[2.5px]">
+                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#ffc233] via-amber to-[#8f6600] p-[2.5px]">
                   <div className="w-full h-full rounded-full bg-[#0f0f11] flex items-center justify-center relative overflow-hidden">
                     <span
-                      className="text-[#ffb800] select-none"
-                      style={{ fontFamily: "'Inter', sans-serif" }}
+                      className="text-amber select-none"
                     >
                       <Waves size={36} strokeWidth={1.5} aria-hidden />
                     </span>
@@ -343,17 +342,17 @@ export default function CallOverlay({ onClose }: { onClose: () => void }) {
               </div>
 
               {/* Identity */}
-              <h3 className="text-white text-[32px] tracking-tight leading-[1.2] mb-2" style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", fontWeight: 400 }}>
+              <h3 className="text-white text-[32px] tracking-tight leading-[1.2] mb-2" style={{ fontStyle: "italic", fontWeight: 400 }}>
                 GlitchTune AI
               </h3>
-              <p className="text-[#aaa] text-[12px] font-mono tracking-[0.12em] mb-3">
+              <p className="text-ink-2 text-[12px] font-mono tracking-[0.12em] mb-3">
                 {AGENT_PHONE}
               </p>
 
               {/* Status line */}
               <div className="flex items-center gap-1.5 min-h-[18px] mb-5">
                 {state === "connecting" && (
-                  <span className="text-[#ffb800]/90 text-[11px] font-medium tracking-[0.2em] uppercase animate-pulse">
+                  <span className="text-amber/90 text-[11px] font-medium tracking-[0.2em] uppercase animate-pulse">
                     Connecting
                   </span>
                 )}
@@ -369,7 +368,7 @@ export default function CallOverlay({ onClose }: { onClose: () => void }) {
                   </>
                 )}
                 {state === "ended" && (
-                  <span className="text-[#aaa] text-[11px] font-medium tracking-[0.2em] uppercase">
+                  <span className="text-ink-2 text-[11px] font-medium tracking-[0.2em] uppercase">
                     Call ended
                   </span>
                 )}
@@ -398,7 +397,7 @@ export default function CallOverlay({ onClose }: { onClose: () => void }) {
               {state === "ended" && (
                 <div className="flex flex-col items-center call-fade-in">
                   <CheckCircle2 size={30} className="text-emerald-400/80 mb-3" strokeWidth={1.6} />
-                  <p className="text-[#aaa] text-[10px] uppercase tracking-[0.2em] mb-1">
+                  <p className="text-ink-2 text-[10px] uppercase tracking-[0.2em] mb-1">
                     Call duration
                   </p>
                   <p className="text-white text-[26px] font-light font-mono tabular-nums leading-none">

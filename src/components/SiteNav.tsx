@@ -1,0 +1,166 @@
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+
+export const serviceLinks = [
+  { path: '/ai-voice-agent-services', label: 'AI voice agents', line: 'Inbound and outbound calls' },
+  { path: '/ai-phone-agent', label: 'AI phone agents', line: 'Sales and support lines' },
+  { path: '/ai-receptionist', label: 'AI receptionist', line: 'Answers, books and routes' },
+  { path: '/ai-call-automation', label: 'AI call automation', line: 'Reminders and follow-ups' },
+  { path: '/conversational-ai-services', label: 'Conversational AI', line: 'Custom dialogue design' },
+];
+
+export const resourceLinks = [
+  { path: '/faq', label: 'FAQ', line: 'Setup, security, pricing' },
+  { path: '/blog', label: 'Blog', line: 'Notes on missed calls' },
+  { path: '/compare/ai-voice-agents-vs-call-centers', label: 'Agents vs call centers', line: 'Cost and coverage compared' },
+  { path: '/compare/ai-receptionist-vs-answering-service', label: 'AI vs answering service', line: 'What each one handles' },
+];
+
+/** The home page's sections, for the footer. */
+export const stations = [
+  { id: 'voice', label: 'Voice demo' },
+  { id: 'calls', label: 'A sample call' },
+  { id: 'jobs', label: 'What it does' },
+  { id: 'setup', label: 'Setup' },
+  { id: 'questions', label: 'Questions' },
+];
+
+const bands = [
+  { id: 'services', label: 'Services', links: serviceLinks },
+  { id: 'resources', label: 'Resources', links: resourceLinks },
+] as const;
+type BandId = (typeof bands)[number]['id'];
+
+export function Logo({ href }: { href: string }) {
+  return (
+    <a className="nav__logo" href={href} aria-label="Glitchtune, home">
+      <svg viewBox="0 0 28 24" fill="none" aria-hidden="true">
+        <path d="M2 12h4l3-7 4 14 3.5-9.5 2.5 5.5H26" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      Glitchtune
+    </a>
+  );
+}
+
+/**
+ * The tuner. Three stations sit on a dial: Services and Resources each open a band under the
+ * bar, Pricing is a page. The needle rests on the reader's place and swings to a station in hand.
+ */
+function SiteNav() {
+  const { pathname } = useLocation();
+  const home = pathname === '/' || pathname === '/index.html';
+  const [open, setOpen] = useState<BandId | null>(null);
+  const root = useRef<HTMLElement>(null);
+  const closing = useRef(0);
+
+  const close = useCallback(() => setOpen(null), []);
+  useEffect(() => close(), [pathname, close]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      const button = root.current?.querySelector<HTMLButtonElement>(`[aria-controls="band-${open}"]`);
+      setOpen(null);
+      button?.focus();
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(null);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onDown);
+    };
+  }, [open]);
+
+  // a mouse opens a band by resting on its station and closes it by leaving the bar
+  const enter = (id: BandId | null) => (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(closing.current);
+    setOpen(id);
+  };
+  const leave = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(closing.current);
+    closing.current = window.setTimeout(close, 180);
+  };
+
+  return (
+    <header
+      className={`nav s${open ? ' is-open' : ''}`}
+      ref={root}
+      onPointerLeave={leave}
+      onPointerEnter={() => clearTimeout(closing.current)}
+    >
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <div className="nav__bar w">
+        <Logo href={home ? '#top' : '/'} />
+        <nav className="nav__links" aria-label="Main">
+          {bands.map((band) => (
+            <button
+              key={band.id}
+              className="nav__link"
+              type="button"
+              aria-expanded={open === band.id}
+              aria-controls={`band-${band.id}`}
+              data-label={band.label}
+              data-station
+              onClick={() => setOpen(open === band.id ? null : band.id)}
+              onPointerEnter={enter(band.id)}
+            >
+              <span>{band.label}</span>
+              <i className="nav__caret" aria-hidden="true" />
+            </button>
+          ))}
+          <a
+            className="nav__link"
+            href="/pricing"
+            data-label="Pricing"
+            data-station
+            aria-current={pathname === '/pricing' ? 'page' : undefined}
+            onPointerEnter={enter(null)}
+          >
+            <span>Pricing</span>
+          </a>
+        </nav>
+        <div className="nav__actions">
+          <a className="btn btn--s nav__cta" href={home ? '#booking' : '/#booking'}>
+            <span className="btn__label" data-label="Book an intro call">
+              <span>
+                Book<span className="nav__cta-long"> an intro</span> call
+              </span>
+            </span>
+          </a>
+        </div>
+      </div>
+      <div className="dial" data-dial aria-hidden="true">
+        <span className="dial__needle" data-needle />
+      </div>
+      {bands.map((band) => {
+        const shown = open === band.id;
+        return (
+          <div key={band.id} className={`band${shown ? ' is-shown' : ''}`} id={`band-${band.id}`} {...(shown ? {} : { inert: '' })}>
+            <ul className="band__list w">
+              {band.links.map((item) => (
+                <li key={item.path}>
+                  <a href={item.path} aria-current={pathname === item.path ? 'page' : undefined}>
+                    <span className="band__name" data-label={item.label}>
+                      <span>{item.label}</span>
+                    </span>
+                    <span className="band__line">{item.line}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </header>
+  );
+}
+
+export default memo(SiteNav);
