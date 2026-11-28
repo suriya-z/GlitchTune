@@ -34,7 +34,7 @@ const faqData: FAQCategory[] = [
       },
       {
         question: 'Is Glitchtune suitable for small businesses?',
-        answer: 'Absolutely. Glitchtune scales from startups handling 50 calls per day to enterprises processing millions. Small businesses particularly benefit because they get enterprise-grade call handling without hiring a full reception or support team. Plans start with pay-per-minute pricing so you only pay for what you use.',
+        answer: 'Yes. The Starter plan is built for solo operators and clinics: one inbound agent with calendar booking and 1,000 minutes a month.',
       },
     ],
   },
@@ -43,7 +43,7 @@ const faqData: FAQCategory[] = [
     faqs: [
       {
         question: 'How much does Glitchtune cost?',
-        answer: 'Pricing is based on usage (minutes of conversation) and the features you need. We offer flexible plans starting from pay-as-you-go for small volumes to enterprise agreements for high-volume operations. Contact our team for a custom quote based on your call volume and requirements.',
+        answer: 'Plans start at $297 a month with 1,000 minutes included, plus a one-time setup from $997. Every price is on the pricing page.',
       },
       {
         question: 'Is there a free trial available?',
@@ -51,7 +51,7 @@ const faqData: FAQCategory[] = [
       },
       {
         question: 'What\'s included in the setup?',
-        answer: 'Every deployment includes custom agent design, integration with your existing systems (CRM, scheduling tools, databases), voice customization, testing and QA, and dedicated onboarding support. There are no hidden fees, setup, training, and ongoing optimization are included in your plan.',
+        answer: 'The one-time setup fee covers agent design, integration with your systems, voice setup, testing and onboarding. Ongoing tuning is part of your monthly plan.',
       },
     ],
   },

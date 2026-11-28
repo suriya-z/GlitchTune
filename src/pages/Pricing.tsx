@@ -27,51 +27,51 @@ interface Plan {
 const PLANS: Plan[] = [
   {
     id: 'static-fix',
-    name: 'Static Fix',
+    name: 'Starter',
     setup: 997,
     monthly: 297,
     minutes: 1000,
     overage: 0.42,
     bestFor: 'Solo operators, clinics, coaches',
     gets: 'Inbound-only agent + calendar booking + basic training',
-    tagline: 'For those who just need the human glitches fixed.',
+    tagline: 'One agent that answers your calls and books appointments.',
     blurb: 'Perfect first blood. Clean inbound. Calendar locked. Revenue starts flowing.',
   },
   {
     id: 'full-glitch',
-    name: 'Full Glitch',
+    name: 'Growth',
     setup: 2497,
     monthly: 697,
     minutes: 4000,
     overage: 0.28,
     bestFor: 'Growing businesses, ecom, real estate',
     gets: 'Inbound + Outbound + full sales agent + CRM sync + priority support',
-    tagline: 'The sweet spot where most empires begin.',
+    tagline: 'Answers calls, makes calls and keeps your CRM up to date.',
     blurb: 'Inbound. Outbound. Full sales flow. Your competitors will think you hired an entire team.',
     featured: true,
   },
   {
     id: 'system-overdrive',
-    name: 'System Overdrive',
+    name: 'Scale',
     setup: 4997,
     monthly: 1497,
     minutes: 10000,
     overage: 0.19,
     bestFor: 'Call centers, high-volume teams',
     gets: 'Multi-agent system + custom flows + white-glove optimization + dedicated success manager',
-    tagline: 'When call volume becomes a feature, not a bug.',
+    tagline: 'Several agents for a busy line, with a dedicated success manager.',
     blurb: 'We build a whole army of agents. You just watch the dashboard go green.',
   },
   {
     id: 'empire-mode',
-    name: 'Empire Mode',
+    name: 'Custom',
     setup: null,
     monthly: null,
     minutes: null,
     overage: null,
     bestFor: 'Big players who want world domination',
     gets: 'Full custom multi-language, multi-channel, white-label, unlimited everything',
-    tagline: 'You already know who you are.',
+    tagline: 'Multi-language, multi-channel or white-label, priced to your volume.',
     blurb: 'Custom everything. Unlimited scale. Let\u2019s rewrite the rules together.',
   },
 ];
@@ -241,8 +241,8 @@ export default function Pricing({ onCtaClick }: PricingProps) {
 
                   {result.plan.id === 'empire-mode' ? (
                     <p className="text-ink-2 text-base mb-6">
-                      Your volume is off the charts. Empire Mode is fully custom: unlimited minutes,
-                      multi-language, multi-channel, white-label. Let&rsquo;s build your war machine.
+                      Your volume is above the published plans. The Custom plan is priced to your volume, with
+                      multi-language, multi-channel or white-label options.
                     </p>
                   ) : (
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
@@ -369,7 +369,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
 
           {/* Overage rate note */}
           <p className="text-center text-ink-3 text-xs mt-8">
-            Overage rates: Static Fix $0.42/min &middot; Full Glitch $0.28/min &middot; System Overdrive $0.19/min &middot; Empire Mode custom.
+            Overage rates: Starter $0.42/min &middot; Growth $0.28/min &middot; Scale $0.19/min &middot; Custom priced to your volume.
           </p>
         </div>
       </section>
@@ -396,16 +396,16 @@ export default function Pricing({ onCtaClick }: PricingProps) {
         </div>
       </section>
 
-      {/* The Glitch Guarantee */}
+      {/* Before you pay: the free test agent */}
       <section className="px-6 md:px-12 py-16">
         <div className="max-w-3xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 text-[11px] tracking-[0.25em] uppercase text-amber mb-5 font-semibold">
-            <ShieldCheck size={16} /> The Glitch Guarantee
+            <ShieldCheck size={16} /> Before you pay
           </div>
           <h2 className="text-white text-2xl md:text-3xl mb-5 leading-snug" data-d="">
-            If your agent doesn&rsquo;t start handling real conversations within 72 hours of kickoff, we work for free until it does.
+            You test a free agent on real calls before you pay for setup or a plan.
           </h2>
-          <p className="text-ink-2 text-lg">No excuses. No static.</p>
+          <p className="text-ink-2 text-lg">Most agents are live in two to four weeks. Appointment booking alone can go live in under a week.</p>
         </div>
       </section>
 

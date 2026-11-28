@@ -110,7 +110,7 @@ export default function ConsultationForm({ selectedDate, selectedTime, onBack }:
         </div>
         <h3 className="text-white text-xl font-semibold mb-2">You're all set!</h3>
         <p className="text-ink-2 text-sm max-w-sm leading-relaxed">
-          Your consultation is booked for {dateLabel} at {selectedTime}. Our team will reach out to confirm the details.
+          Your demo is requested for {dateLabel} at {selectedTime}. We will email you within one business day to confirm.
         </p>
       </div>
     );
@@ -127,7 +127,7 @@ export default function ConsultationForm({ selectedDate, selectedTime, onBack }:
         Back
       </button>
 
-      <h3 className="text-white text-2xl font-semibold mb-2">Glitchtune - Introduction Call</h3>
+      <h3 className="text-white text-2xl font-semibold mb-2">Your demo</h3>
 
       <div className="border border-line rounded-none p-6 my-6 space-y-4">
         <div className="flex items-center gap-3 text-ink-2 text-base">
@@ -145,7 +145,7 @@ export default function ConsultationForm({ selectedDate, selectedTime, onBack }:
         <div className="flex items-start gap-3 text-ink-2 text-base">
           <AlignLeft size={18} className="text-ink-3 shrink-0 mt-0.5" />
           <span>
-            <strong className="text-ink-2">For Businesses Who Want To Save Time & Make More Money By Automating Lead Nurturing With AI Agents.</strong>
+            <strong className="text-ink-2">A 30-minute call about your phone line. No preparation needed.</strong>
             <br />
             <span className="text-sm text-ink-3">This is just a quick introduction to see if you would be a good fit for our solution.</span>
           </span>
@@ -222,7 +222,7 @@ export default function ConsultationForm({ selectedDate, selectedTime, onBack }:
           ) : (
             <>
               <Send size={14} />
-              Book a Demo
+              Confirm my demo
             </>
           )}
         </button>

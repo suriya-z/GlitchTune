@@ -18,15 +18,6 @@ const byLine = (slug: string) => industries.find((i) => i.slug === slug)!;
 // The sample calls were written with dashes; the page sets them with commas.
 const plain = (s: string) => s.replace(/\s*—\s*/g, ', ');
 
-// One sample call, played by the scroll: a guest ringing a hotel's front desk.
-const callLog = [
-  { t: '00:00.00', kind: 'is-event', who: 'Hotel line', text: 'Incoming call. The front desk is checking in a coach party.' },
-  { t: '00:00.34', kind: 'is-agent', who: 'Agent', text: 'Good evening, Mr. Park. Your room is ready, upgraded to ocean view.' },
-  { t: '00:06.20', kind: '', who: 'Caller', text: 'Wonderful. Can I get late checkout Sunday?' },
-  { t: '00:10.80', kind: 'is-agent', who: 'Agent', text: 'Done, checkout extended to 2 PM. Spa menu sent to your room tablet.' },
-  { t: '00:15.10', kind: 'is-event', who: 'Logged', text: 'Late checkout set for Sunday, 2 PM, on the booking.' },
-];
-
 const jobs = [
   {
     id: 'book',
@@ -60,19 +51,11 @@ const jobs = [
     text: 'The agent rings customers whose service is due, offers the open mornings and reserves the loaner car in the same call.',
     link: { href: '/ai-voice-agent-services', label: 'See AI voice agents' },
   },
-  {
-    id: 'fraud',
-    label: 'Stop card fraud',
-    call: byLine('finance'),
-    done: 'Card frozen and dispute opened. Replacement card ordered.',
-    text: 'It checks an unusual charge with the cardholder, freezes the card and opens the dispute. A person takes over when the caller asks for one.',
-    link: { href: '/conversational-ai-services', label: 'See conversational AI' },
-  },
 ];
 
 const plans = [
   {
-    name: 'Static Fix',
+    name: 'Starter',
     forWho: 'Solo operators, clinics and coaches',
     price: '$297',
     rows: [
@@ -84,7 +67,7 @@ const plans = [
     ],
   },
   {
-    name: 'Full Glitch',
+    name: 'Growth',
     featured: true,
     forWho: 'Growing businesses, e-commerce and real estate',
     price: '$697',
@@ -97,7 +80,7 @@ const plans = [
     ],
   },
   {
-    name: 'System Overdrive',
+    name: 'Scale',
     forWho: 'Call centers and high-volume teams',
     price: '$1,497',
     rows: [
@@ -165,8 +148,7 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
               appointment and logs the call in your CRM.
             </p>
             <div className="hero__actions" data-reveal data-intro data-delay="0.5">
-              <Btn href="#booking" label="Book an intro call" />
-              <Btn variant="ghost" label="Talk to the agent" onClick={onStartCall} arrow={false} />
+              <Btn label="CALL NOW" onClick={onStartCall} />
             </div>
           </div>
 
@@ -287,63 +269,11 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
         </div>
         <canvas className="signal voice__line" data-signal="voice" aria-hidden="true" />
         <div className="w g">
-          <div className="voice__box tw">
+          <div className="voice__box">
             <Suspense fallback={<div className="wait" />}>
               <DemoBox />
             </Suspense>
           </div>
-        </div>
-      </section>
-
-      {/* One call, played by the scroll: static while it rings, a voice once the agent answers. */}
-      <section className="sec call" id="calls" data-call data-theme="night" aria-labelledby="calls-h" tabIndex={-1}>
-        <div className="call__stage">
-          <div className="call__body w g">
-            <div className="call__meter">
-              <h2 className="h-xl" id="calls-h" data-tune>
-                One call, start to finish
-              </h2>
-              <p className="call__clock" data-call-clock aria-hidden="true">
-                00:15.10
-              </p>
-              <ol className="call__marks data">
-                <li data-call-mark="0">Ringing</li>
-                <li data-call-mark="1">Answered in 340&nbsp;ms</li>
-                <li data-call-mark="3">Request handled</li>
-                <li data-call-mark="4">Logged on the booking</li>
-              </ol>
-            </div>
-            <div className="call__side">
-              <p className="muted">A sample call on a hotel line. Scroll to play it.</p>
-              <ol className="call__log">
-                {callLog.map((row) => (
-                  <li key={row.t} className={row.kind} data-call-step data-t={row.t}>
-                    <time className="data">{row.t}</time>
-                    <p>
-                      <span className="who data">{row.who}</span>
-                      {row.text}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-          <canvas className="signal call__line" data-signal="call" aria-hidden="true" />
-        </div>
-      </section>
-
-      {/* The promise, in tune: the ground turns to the dial lamp. */}
-      <section className="sec say" id="rule" data-theme="amber" aria-labelledby="rule-h">
-        <h2 className="say__type w" id="rule-h" data-tune>
-          Never miss
-          <br /> a call
-        </h2>
-        <canvas className="signal say__line" data-signal="say" aria-hidden="true" />
-        <div className="w g">
-          <p className="lead say__sub">
-            The agent picks up on the first ring at 3 AM, during the lunch rush and on holidays. Nobody waits on hold
-            and nothing goes to voicemail.
-          </p>
         </div>
       </section>
 
@@ -387,10 +317,10 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
       <section className="sec plans" id="pricing" data-theme="paper" aria-labelledby="pricing-h" tabIndex={-1}>
         <div className="plans__head w g">
           <h2 className="h-xl" id="pricing-h" data-tune>
-            Pricing
+            Prices, published
           </h2>
           <div>
-            <p className="muted">Priced by minutes of conversation, billed monthly.</p>
+            <p className="muted">A monthly plan with minutes included, plus a one-time setup. You test a free agent before you pay either.</p>
             <a className="link" href="/pricing">
               Compare all plans
             </a>
@@ -432,7 +362,7 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
             <h2 className="h-xl" id="setup-h" data-tune>
               Live on your line in four steps
             </h2>
-            <p className="muted">From conversation design to live deployment, we handle the entire workflow.</p>
+            <p className="muted">We build it, connect it and test it with you. Most agents are live in two to four weeks.</p>
           </div>
           <HowItWorks />
         </div>
@@ -476,11 +406,11 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
         <div className="w g">
           <div className="book__side">
             <h2 className="h-xl" id="booking-h" data-tune>
-              Book a free intro call
+              Book a free 30-minute demo
             </h2>
             <p className="muted">
-              Thirty minutes to see whether a voice agent fits your phone line. Pick a weekday and a time; we confirm
-              by email.
+              Thirty minutes, free. We look at the calls you get and tell you which plan fits. If it suits you, we build
+              your free test agent next.
             </p>
             <dl className="book__facts">
               <div>

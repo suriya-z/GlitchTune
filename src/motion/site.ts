@@ -2,7 +2,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { onPage, onScroll, prefersReducedMotion, setTransitionSignal } from '../engine';
-import { pinTune, releaseIntro, setJam, startSignal } from './signal';
+import { releaseIntro, setJam, startSignal } from './signal';
 import { startScene } from './scene';
 
 export function setupMotion() {
@@ -70,37 +70,6 @@ export function setupMotion() {
         },
       });
     });
-    if (reduced) return offNav;
-
-    // The call stage: scrolling plays one call from the first ring to the logged order.
-    const call = document.querySelector<HTMLElement>('[data-call]');
-    if (call) {
-      const steps = gsap.utils.toArray<HTMLElement>('[data-call-step]', call);
-      const marks = gsap.utils.toArray<HTMLElement>('[data-call-mark]', call);
-      const clock = call.querySelector<HTMLElement>('[data-call-clock]');
-      gsap.set(steps, { autoAlpha: 0, y: 20 });
-      let shown = -2;
-      const show = (idx: number) => {
-        if (idx === shown) return;
-        shown = idx;
-        steps.forEach((el, i) => {
-          gsap.to(el, { autoAlpha: i <= idx ? 1 : 0, y: i <= idx ? 0 : 20, duration: 0.5, ease: 'expo.out', overwrite: true });
-        });
-        marks.forEach((el) => el.classList.toggle('is-on', idx >= Number(el.dataset.callMark)));
-        const at = steps[Math.max(0, idx)]?.dataset.t;
-        if (clock && at) clock.textContent = idx < 0 ? '00:00.00' : at;
-        call.classList.toggle('is-answered', idx >= 1);
-        pinTune('call', idx >= 1 ? 1 : 0);
-      };
-      show(0); // the phone is ringing when the stage arrives
-      ScrollTrigger.create({
-        trigger: call,
-        start: 'top top',
-        end: 'bottom bottom',
-        onUpdate: (self) => show(Math.min(steps.length - 1, Math.floor(self.progress * (steps.length + 0.4)))),
-      });
-    }
-
     return offNav;
   });
 

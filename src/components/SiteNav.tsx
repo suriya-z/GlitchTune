@@ -1,5 +1,6 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { industryLinks, useCaseLinks } from '../data/solutionLinks';
 
 export const serviceLinks = [
   { path: '/ai-voice-agent-services', label: 'AI voice agents', line: 'Inbound and outbound calls' },
@@ -16,16 +17,13 @@ export const resourceLinks = [
   { path: '/compare/ai-receptionist-vs-answering-service', label: 'AI vs answering service', line: 'What each one handles' },
 ];
 
-/** The home page's sections, for the footer. */
-export const stations = [
-  { id: 'voice', label: 'Voice demo' },
-  { id: 'calls', label: 'A sample call' },
-  { id: 'jobs', label: 'What it does' },
-  { id: 'setup', label: 'Setup' },
-  { id: 'questions', label: 'Questions' },
+// Solutions is too long for the big station names: it opens as two short lists.
+const solutionGroups = [
+  { name: 'Industries', links: industryLinks },
+  { name: 'Use cases', links: [...useCaseLinks, { path: '/solutions', name: 'All solutions' }] },
 ];
-
 const bands = [
+  { id: 'solutions', label: 'Solutions', groups: solutionGroups },
   { id: 'services', label: 'Services', links: serviceLinks },
   { id: 'resources', label: 'Resources', links: resourceLinks },
 ] as const;
@@ -43,8 +41,8 @@ export function Logo({ href }: { href: string }) {
 }
 
 /**
- * The tuner. Three stations sit on a dial: Services and Resources each open a band under the
- * bar, Pricing is a page. The needle rests on the reader's place and swings to a station in hand.
+ * The tuner. Four stations sit on a dial: Solutions, Services and Resources each open a band
+ * under the bar, Pricing is a page. The needle rests on the reader's place and swings to a station in hand.
  */
 function SiteNav() {
   const { pathname } = useLocation();
@@ -129,10 +127,8 @@ function SiteNav() {
         </nav>
         <div className="nav__actions">
           <a className="btn btn--s nav__cta" href={home ? '#booking' : '/#booking'}>
-            <span className="btn__label" data-label="Book an intro call">
-              <span>
-                Book<span className="nav__cta-long"> an intro</span> call
-              </span>
+            <span className="btn__label" data-label="Book a Demo">
+              <span>Book a Demo</span>
             </span>
           </a>
         </div>
@@ -143,19 +139,38 @@ function SiteNav() {
       {bands.map((band) => {
         const shown = open === band.id;
         return (
-          <div key={band.id} className={`band${shown ? ' is-shown' : ''}`} id={`band-${band.id}`} {...(shown ? {} : { inert: '' })}>
-            <ul className="band__list w">
-              {band.links.map((item) => (
-                <li key={item.path}>
-                  <a href={item.path} aria-current={pathname === item.path ? 'page' : undefined}>
-                    <span className="band__name" data-label={item.label}>
-                      <span>{item.label}</span>
-                    </span>
-                    <span className="band__line">{item.line}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <div key={band.id} className={`band${shown ? ' is-shown' : ''}`} id={`band-${band.id}`} data-lenis-prevent {...(shown ? {} : { inert: '' })}>
+            {'groups' in band ? (
+              <div className="band__groups w">
+                {band.groups.map((group) => (
+                  <div className="band__group" key={group.name}>
+                    <p className="band__title data">{group.name}</p>
+                    <ul className="band__mini">
+                      {group.links.map((item) => (
+                        <li key={item.path}>
+                          <a href={item.path} aria-current={pathname === item.path ? 'page' : undefined}>
+                            {item.name}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <ul className="band__list w">
+                {band.links.map((item) => (
+                  <li key={item.path}>
+                    <a href={item.path} aria-current={pathname === item.path ? 'page' : undefined}>
+                      <span className="band__name" data-label={item.label}>
+                        <span>{item.label}</span>
+                      </span>
+                      <span className="band__line">{item.line}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         );
       })}

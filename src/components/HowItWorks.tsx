@@ -239,8 +239,8 @@ const steps: Step[] = [
     small: [
       { icon: Zap, title: 'First ring, every time', text: 'At 3 AM, during the lunch rush and on holidays.' },
       { icon: User, title: 'Handoff to a person', text: 'The call transfers with the full conversation so far.' },
-      { icon: LifeBuoy, title: 'Priority support', text: 'Included from the Full Glitch plan.' },
-      { icon: Award, title: 'Success manager', text: 'A dedicated one on System Overdrive.' },
+      { icon: LifeBuoy, title: 'Priority support', text: 'Included from the Growth plan.' },
+      { icon: Award, title: 'Success manager', text: 'A dedicated one on the Scale plan.' },
     ],
   },
 ];

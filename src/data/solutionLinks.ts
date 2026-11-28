@@ -1,0 +1,38 @@
+// The solution pages by name: what the nav and the index need. The pages' own content is in
+// solutions.ts, which only the solution pages load.
+export type SolutionKind = 'industry' | 'use-case';
+export type SolutionLink = { kind: SolutionKind; slug: string; path: string; name: string; line: string };
+
+const link = (kind: SolutionKind, slug: string, name: string, line: string): SolutionLink => ({
+  kind,
+  slug,
+  path: `${kind === 'industry' ? '/solutions' : '/use-cases'}/${slug}`,
+  name,
+  line,
+});
+
+export const industryLinks = [
+  link('industry', 'healthcare', 'Healthcare', 'Visits booked, moved and reminded'),
+  link('industry', 'real-estate', 'Real estate', 'Enquiries qualified, viewings booked'),
+  link('industry', 'restaurants', 'Restaurants', 'Orders and tables, taken by phone'),
+  link('industry', 'automotive', 'Automotive', 'Service bays and test drives filled'),
+  link('industry', 'hospitality', 'Travel and hospitality', 'Reservations and guest requests'),
+  link('industry', 'financial-services', 'Financial services', 'Routine calls handled, the rest routed'),
+  link('industry', 'insurance', 'Insurance', 'Quotes started, claims logged'),
+  link('industry', 'retail', 'Retail and e-commerce', 'Order status, returns and stock'),
+  link('industry', 'home-services', 'Home services', 'Jobs booked, emergencies dispatched'),
+  link('industry', 'legal', 'Legal', 'Intake screened, consultations booked'),
+  link('industry', 'recruiting', 'Recruiting', 'Candidates screened and scheduled'),
+  link('industry', 'logistics', 'Logistics', 'Shipments tracked, deliveries rebooked'),
+];
+
+export const useCaseLinks = [
+  link('use-case', 'inbound-calls', 'Inbound calls', 'Every call answered on the first ring'),
+  link('use-case', 'outbound-calls', 'Outbound calls', 'Reminders, follow-ups and call-backs'),
+  link('use-case', 'appointment-scheduling', 'Appointment scheduling', 'Booked into your calendar on the call'),
+  link('use-case', 'lead-qualification', 'Lead qualification', 'Budget, need and timing, asked and noted'),
+  link('use-case', 'customer-support', 'Customer support', 'Routine calls solved, the rest handed over'),
+  link('use-case', 'after-hours', 'After-hours answering', 'Nights, weekends and holidays covered'),
+];
+
+export const solutionLinks = [...industryLinks, ...useCaseLinks];

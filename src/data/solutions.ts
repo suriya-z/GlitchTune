@@ -1,0 +1,526 @@
+// What each solution page says. Every page has the same parts: the calls on that line, one call
+// from start to finish with what it left in the client's systems, the hand-off rule and two
+// questions of its own. Capabilities named here are the ones the rest of the site already states
+// (FAQ, plans, service pages); nothing here is a measured result.
+import { solutionLinks, type SolutionLink } from './solutionLinks';
+
+type Detail = {
+  /** the page's h1 */
+  title: string;
+  lead: string;
+  /** heading over the four tiles */
+  callsTitle: string;
+  calls: [label: string, text: string][];
+  /** the name of the line the sample call comes in on */
+  desk: string;
+  talk: [who: 'agent' | 'caller', text: string][];
+  /** what the call left behind: the system, and what changed in it */
+  done: [system: string, change: string][];
+  handoff: string;
+  faq: [q: string, a: string][];
+};
+export type Solution = SolutionLink & Detail;
+
+const detail: Record<string, Detail> = {
+  healthcare: {
+    title: 'AI voice agents for healthcare',
+    lead: 'An agent that answers the clinic phone, books and moves visits, and reminds patients the day before. Every change lands in your calendar while the caller is still on the line.',
+    callsTitle: 'The calls a clinic gets',
+    calls: [
+      ['Book a visit', 'New and returning patients get a slot that fits the provider, the visit type and their week.'],
+      ['Reschedule or cancel', 'The agent moves the visit and frees the old slot for the next caller.'],
+      ['Reminders', 'It calls patients about tomorrow’s visit and moves the ones who cannot come.'],
+      ['Front desk questions', 'Hours, directions, parking, insurance accepted and how to prepare for a visit.'],
+    ],
+    desk: 'Clinic line',
+    talk: [
+      ['agent', 'Hi Sarah, this is a reminder about your appointment tomorrow at 2 PM with Dr. Chen.'],
+      ['caller', 'Oh right, can I reschedule to Thursday?'],
+      ['agent', 'Thursday at 3 PM is open. You are confirmed, and I have sent you a text with the details.'],
+    ],
+    done: [
+      ['Calendar', 'Visit moved to Thu, 3 PM'],
+      ['Text message', 'Confirmation sent'],
+      ['Old slot', 'Open for booking'],
+    ],
+    handoff: 'Clinical questions, symptoms and anything urgent go to your staff, with the conversation so far.',
+    faq: [
+      ['Is the agent HIPAA compliant?', 'Yes. For healthcare clients we offer HIPAA-compliant deployments with signed BAAs, encrypted handling of patient information, audit logging and access controls.'],
+      ['Does the agent give medical advice?', 'No. It books, moves and reminds, and answers front desk questions. Clinical questions go to your staff under the escalation rules you set.'],
+    ],
+  },
+  'real-estate': {
+    title: 'AI voice agents for real estate',
+    lead: 'An agent that picks up every property enquiry, asks about budget and area, and books the viewing. Your agents get a warm lead with the notes attached.',
+    callsTitle: 'The calls an agency gets',
+    calls: [
+      ['Property enquiries', 'Price, size, location and availability, answered from your listings.'],
+      ['Viewings', 'It offers the open times and books the viewing in the agent’s calendar.'],
+      ['Buyer qualification', 'Budget, area and timing are asked on the call and written into the lead.'],
+      ['Follow-up calls', 'The agent rings back people who enquired and never booked.'],
+    ],
+    desk: 'Agency line',
+    talk: [
+      ['agent', 'I have 4 listings matching your criteria in Westside under $800K.'],
+      ['caller', 'Any with a backyard and garage?'],
+      ['agent', 'Two match. I have scheduled both viewings for Saturday, and the details are in your email.'],
+    ],
+    done: [
+      ['Calendar', 'Two viewings, Saturday'],
+      ['CRM', 'Lead saved with notes'],
+      ['Email', 'Viewing details sent'],
+    ],
+    handoff: 'Offers, negotiations and contract questions go to the listing agent, with the notes from the call.',
+    faq: [
+      ['Where do the listing details come from?', 'From your own listings. If your listing system or CRM has an API, we connect the agent to it, so it answers from current data.'],
+      ['Can it call back old enquiries?', 'Yes. On plans with an outbound agent it rings people who enquired and never booked, and books the viewing if they are still looking.'],
+    ],
+  },
+  restaurants: {
+    title: 'AI voice agents for restaurants',
+    lead: 'An agent that takes phone orders and table bookings through the rush, so nobody leaves the pass to answer the phone.',
+    callsTitle: 'The calls a restaurant gets',
+    calls: [
+      ['Phone orders', 'Regulars get their usual, new callers get the menu, and the order goes to the kitchen.'],
+      ['Table bookings', 'Party size, time and special requests, booked while the caller is on the line.'],
+      ['Hours and menu', 'Opening times, allergens, parking and today’s specials.'],
+      ['Changes', 'Callers move a booking or add to an order without waiting on hold.'],
+    ],
+    desk: 'Restaurant line',
+    talk: [
+      ['agent', 'Welcome back! Your usual, spicy salmon roll with miso soup?'],
+      ['caller', 'Yes, and add the new truffle edamame.'],
+      ['agent', 'Great choice. Your order is placed and will be ready for pickup in 18 minutes.'],
+    ],
+    done: [
+      ['Kitchen', 'Order ticket sent'],
+      ['Pickup time', '18 minutes'],
+      ['Text message', 'Order confirmed'],
+    ],
+    handoff: 'Complaints, large events and anything off the menu go to the manager on shift.',
+    faq: [
+      ['How does the order reach the kitchen?', 'Through the ordering or point-of-sale system you already use. If it has an API, we connect the agent to it.'],
+      ['Can it handle the dinner rush?', 'Yes. The agent answers every call on the first ring, however many come in together, so callers do not wait on hold.'],
+    ],
+  },
+  automotive: {
+    title: 'AI voice agents for automotive',
+    lead: 'An agent for dealerships and workshops. It books service, reserves the loaner car and calls customers whose service is due.',
+    callsTitle: 'The calls a dealership gets',
+    calls: [
+      ['Service booking', 'It offers the open mornings and books the bay.'],
+      ['Service reminders', 'The agent rings customers whose service is due and books them in the same call.'],
+      ['Test drives', 'A model, a day and a time, booked with the right salesperson.'],
+      ['Status calls', 'Whether the car is ready, answered without pulling an advisor off the floor.'],
+    ],
+    desk: 'Service desk',
+    talk: [
+      ['agent', 'Your car’s service is due. I have openings Tuesday and Thursday morning.'],
+      ['caller', 'Thursday works. Is the loaner available?'],
+      ['agent', 'You are booked for Thursday at 8 AM with a loaner reserved. See you then.'],
+    ],
+    done: [
+      ['Workshop calendar', 'Thu, 8 AM booked'],
+      ['Loaner car', 'Reserved'],
+      ['Text message', 'Confirmation sent'],
+    ],
+    handoff: 'Repair quotes, warranty disputes and trade-in prices go to an advisor.',
+    faq: [
+      ['Can it call customers when service is due?', 'Yes. On plans with an outbound agent it works through your list, offers the open slots and books the visit.'],
+      ['Does it know my workshop’s schedule?', 'Yes, once it is connected. The agent reads availability from your calendar or dealer system and books into it.'],
+    ],
+  },
+  hospitality: {
+    title: 'AI voice agents for travel and hospitality',
+    lead: 'An agent for hotels, guesthouses and travel desks. It takes reservations, answers guest requests and handles changes at any hour.',
+    callsTitle: 'The calls a front desk gets',
+    calls: [
+      ['Reservations', 'Dates, room type and guests, booked on the call.'],
+      ['Guest requests', 'Late checkout, extra towels, a table for dinner.'],
+      ['Changes and cancellations', 'The agent moves the stay or the trip and confirms the new details.'],
+      ['Before arrival', 'Check-in times, parking, directions and what is included.'],
+    ],
+    desk: 'Front desk',
+    talk: [
+      ['agent', 'Good evening, Mr. Park. Your room is ready, upgraded to ocean view.'],
+      ['caller', 'Wonderful. Can I get late checkout Sunday?'],
+      ['agent', 'Done, checkout is extended to 2 PM.'],
+    ],
+    done: [
+      ['Reservation', 'Checkout moved to 2 PM'],
+      ['Housekeeping', 'Room schedule updated'],
+      ['Guest record', 'Request noted'],
+    ],
+    handoff: 'Complaints, refunds and group bookings go to the duty manager.',
+    faq: [
+      ['Does it work at night?', 'Yes. The agent answers at 3 AM, on weekends and on holidays, the same way it does at noon.'],
+      ['Does it connect to my booking system?', 'If your booking or property system has an API, we connect the agent to it, so it reads availability and writes reservations.'],
+    ],
+  },
+  'financial-services': {
+    title: 'AI voice agents for financial services',
+    lead: 'An agent for lenders, advisors and banks. It answers routine calls, books advisor meetings and hands sensitive requests to your team.',
+    callsTitle: 'The calls a finance team gets',
+    calls: [
+      ['Routine questions', 'Opening hours, fees and which documents to bring.'],
+      ['Application status', 'Where a loan or account application stands and what is still missing.'],
+      ['Advisor meetings', 'The agent books the meeting with the right advisor.'],
+      ['Payment reminders', 'A polite call before the due date, with the options you allow.'],
+    ],
+    desk: 'Service line',
+    talk: [
+      ['caller', 'I sent my loan documents last week. Has anything happened?'],
+      ['agent', 'Your application is in review, and one document is missing: last month’s pay slip. Shall I text you a link to upload it?'],
+      ['caller', 'Yes please.'],
+      ['agent', 'Sent. I have also noted this call on your application.'],
+    ],
+    done: [
+      ['Application', 'Call noted'],
+      ['Text message', 'Upload link sent'],
+      ['Task list', 'Missing pay slip flagged'],
+    ],
+    handoff: 'Advice, disputes and anything beyond the identity checks you allow go to a licensed person.',
+    faq: [
+      ['Is caller data secure?', 'Yes. Data is encrypted at rest and in transit, recordings and transcripts are stored in isolated environments with configurable retention, and your data is never used to train models for other customers.'],
+      ['Does the agent give financial advice?', 'No. It answers routine questions, books meetings and makes reminder calls. Advice goes to your team under the escalation rules you set.'],
+    ],
+  },
+  insurance: {
+    title: 'AI voice agents for insurance',
+    lead: 'An agent for brokers and insurers. It starts quotes, logs new claims and tells callers where their claim stands.',
+    callsTitle: 'The calls a broker gets',
+    calls: [
+      ['Quote requests', 'The agent collects the details a quote needs and passes them to a broker.'],
+      ['First notice of loss', 'What happened, when and where, logged while the caller remembers it.'],
+      ['Claim status', 'Where the claim stands and what is still needed.'],
+      ['Renewals', 'A call before the policy lapses, with a meeting booked if the client wants one.'],
+    ],
+    desk: 'Claims line',
+    talk: [
+      ['caller', 'Someone backed into my car this morning.'],
+      ['agent', 'I am sorry to hear that. Is everyone all right, and is the car safe to drive?'],
+      ['caller', 'Yes, it is only the bumper.'],
+      ['agent', 'Good. I have opened a claim with the time and place and passed it to an adjuster, who will call you back.'],
+    ],
+    done: [
+      ['Claims system', 'New claim opened'],
+      ['Adjuster', 'Call-back assigned'],
+      ['Text message', 'Claim number sent'],
+    ],
+    handoff: 'Coverage decisions, disputes and injuries go to a licensed person at once.',
+    faq: [
+      ['Can it log a claim outside office hours?', 'Yes. The agent answers at any hour, takes the details and opens the claim in your system, so your team starts the morning with it on file.'],
+      ['Does it sell policies?', 'No. It collects what a quote needs and books the call with a broker. Advice and binding cover stay with your licensed staff.'],
+    ],
+  },
+  retail: {
+    title: 'AI voice agents for retail and e-commerce',
+    lead: 'An agent that answers the questions that fill a support line: where is my order, can I return it, is it in stock.',
+    callsTitle: 'The calls a shop gets',
+    calls: [
+      ['Order status', 'Where the parcel is and when it arrives.'],
+      ['Returns and exchanges', 'The agent starts the return and sends the label.'],
+      ['Stock and products', 'Sizes, availability and store hours.'],
+      ['Delivery problems', 'A late or missing parcel is reshipped or passed to your team.'],
+    ],
+    desk: 'Support line',
+    talk: [
+      ['agent', 'Hi, I see your order 4821 was delayed. Let me fix that right now.'],
+      ['caller', 'Yes, it was supposed to arrive yesterday.'],
+      ['agent', 'Done. It is reshipped with priority and will reach you tomorrow by 9 AM.'],
+    ],
+    done: [
+      ['Order system', 'Order reshipped'],
+      ['Helpdesk', 'Ticket closed with notes'],
+      ['Email', 'New tracking sent'],
+    ],
+    handoff: 'Refunds above your limit, damaged goods and upset customers go to a person.',
+    faq: [
+      ['Does it see my orders?', 'Yes, once connected. The agent reads order and tracking data from your shop system through its API.'],
+      ['Can it take calls during a sale?', 'Yes. Call volume does not change how fast it answers, so a peak does not turn into a hold queue.'],
+    ],
+  },
+  'home-services': {
+    title: 'AI voice agents for home services',
+    lead: 'An agent for plumbers, electricians, HVAC and cleaning teams. It takes the job details, books the visit and sends emergencies to whoever is on call.',
+    callsTitle: 'The calls a service business gets',
+    calls: [
+      ['New jobs', 'What is wrong, where, and when someone can come.'],
+      ['Emergencies', 'A burst pipe at night reaches the technician on call.'],
+      ['Visit windows', 'Customers confirm, move or cancel a visit.'],
+      ['Estimates', 'The agent collects what you need to price the job.'],
+    ],
+    desk: 'Dispatch line',
+    talk: [
+      ['caller', 'My water heater is leaking all over the garage.'],
+      ['agent', 'I can help with that. Have you been able to turn the water off?'],
+      ['caller', 'Yes, I turned it off.'],
+      ['agent', 'Good. A technician can be with you between 2 and 4 PM today. It is booked, and the details are on your phone.'],
+    ],
+    done: [
+      ['Job board', 'New job, today 2 to 4 PM'],
+      ['Technician', 'Assigned with notes'],
+      ['Text message', 'Visit window sent'],
+    ],
+    handoff: 'Gas leaks, flooding and anything unsafe are transferred to the person on call at once.',
+    faq: [
+      ['What happens with a call at 2 AM?', 'The agent answers it. Routine jobs are booked for the next day, and the emergencies you define are transferred to the person on call.'],
+      ['Can it quote prices?', 'It can read out the fixed prices you give it. For anything else it collects the details and your team sends the estimate.'],
+    ],
+  },
+  legal: {
+    title: 'AI voice agents for law firms',
+    lead: 'An agent that answers new client calls, asks the intake questions and books the consultation with the right lawyer.',
+    callsTitle: 'The calls a law firm gets',
+    calls: [
+      ['New client intake', 'The matter, the parties and the deadline, asked in order and written down.'],
+      ['Consultations', 'Booked with the lawyer who handles that kind of matter.'],
+      ['Existing clients', 'Messages reach the right lawyer or paralegal with the details.'],
+      ['Front desk questions', 'Office hours, directions and which documents to bring.'],
+    ],
+    desk: 'Intake line',
+    talk: [
+      ['caller', 'I was let go last week and I do not think it was legal.'],
+      ['agent', 'I am sorry. I can book you a consultation with an employment lawyer. When did it happen, and do you have your contract?'],
+      ['caller', 'Last Friday, and yes.'],
+      ['agent', 'Thank you. You are booked for Wednesday at 10 AM. Please bring the contract and the termination letter.'],
+    ],
+    done: [
+      ['Intake form', 'Matter and dates recorded'],
+      ['Calendar', 'Consultation, Wed 10 AM'],
+      ['Email', 'Document list sent'],
+    ],
+    handoff: 'Legal questions, urgent deadlines and existing matters go to a lawyer or paralegal.',
+    faq: [
+      ['Does the agent give legal advice?', 'No. It asks the intake questions you write, books the consultation and takes messages. Advice stays with your lawyers.'],
+      ['Can it screen for the matters we take?', 'Yes. You decide which matters the firm takes, and the agent asks the questions that sort a call before it reaches a lawyer.'],
+    ],
+  },
+  recruiting: {
+    title: 'AI voice agents for recruiting',
+    lead: 'An agent that calls applicants, asks the screening questions and books the interviews, so recruiters spend their time on the shortlist.',
+    callsTitle: 'The calls a recruiter makes',
+    calls: [
+      ['Phone screens', 'Availability, experience and pay expectations, asked the same way every time.'],
+      ['Interview booking', 'The agent finds a time that suits the candidate and the hiring manager.'],
+      ['Reminders', 'A call before the interview, and a new time if the candidate cannot make it.'],
+      ['Candidate questions', 'Location, shifts, start date and the next step.'],
+    ],
+    desk: 'Hiring line',
+    talk: [
+      ['agent', 'Hi Maya, I am calling about your application for the warehouse supervisor role. Are you available for evening shifts?'],
+      ['caller', 'Evenings are fine. I can start in two weeks.'],
+      ['agent', 'Thank you. The next step is an interview. Does Tuesday at 11 AM suit you?'],
+      ['caller', 'Yes.'],
+    ],
+    done: [
+      ['Applicant tracking', 'Screening answers saved'],
+      ['Calendar', 'Interview, Tue 11 AM'],
+      ['Email', 'Invite sent to both sides'],
+    ],
+    handoff: 'Salary negotiation, offers and anything sensitive go to a recruiter.',
+    faq: [
+      ['Does it decide who gets hired?', 'No. It asks your screening questions, records the answers and books interviews for candidates who meet the criteria you set. Hiring decisions stay with your team.'],
+      ['Can it work through a long list?', 'Yes. An outbound agent calls through your applicant list and books interviews as it goes.'],
+    ],
+  },
+  logistics: {
+    title: 'AI voice agents for logistics',
+    lead: 'An agent for carriers and delivery teams. It tells callers where the shipment is, rebooks missed deliveries and confirms pickup slots.',
+    callsTitle: 'The calls a dispatcher gets',
+    calls: [
+      ['Shipment status', 'Where it is and when it arrives, read from your tracking.'],
+      ['Missed deliveries', 'A new day and time window, booked on the call.'],
+      ['Pickup slots', 'Drivers and customers confirm or move a pickup.'],
+      ['Delivery notices', 'The agent calls ahead when a delivery is on its way.'],
+    ],
+    desk: 'Dispatch line',
+    talk: [
+      ['agent', 'Great news: your shipment has cleared customs and is on its way to the distribution center.'],
+      ['caller', 'When will it get here?'],
+      ['agent', 'Delivery is expected within 2 business days. Would you like a text when it leaves the center?'],
+      ['caller', 'Yes please.'],
+    ],
+    done: [
+      ['Tracking', 'Status read to the caller'],
+      ['Text alert', 'Set for departure'],
+      ['Shipment record', 'Call noted'],
+    ],
+    handoff: 'Damaged freight, customs problems and claims go to a dispatcher.',
+    faq: [
+      ['Does it read live tracking?', 'Yes, once connected. If your tracking or transport system has an API, the agent reads status from it on the call.'],
+      ['Can it call customers before a delivery?', 'Yes. An outbound agent calls ahead with the time window and rebooks if nobody will be there.'],
+    ],
+  },
+
+  'inbound-calls': {
+    title: 'AI voice agents for inbound calls',
+    lead: 'An agent that picks up every call to your number on the first ring, works out what the caller needs and either handles it or hands it to the right person.',
+    callsTitle: 'What the agent does with a call',
+    calls: [
+      ['Answers', 'First ring, any hour, however many calls arrive together.'],
+      ['Understands', 'The caller says what they need in their own words. No menu, no keypad.'],
+      ['Handles', 'It books, answers, takes the order or logs the request in your systems.'],
+      ['Hands over', 'Calls that need a person are transferred with the conversation so far.'],
+    ],
+    desk: 'Main line',
+    talk: [
+      ['caller', 'Hi, I need to move my appointment, and is there parking?'],
+      ['agent', 'Of course. I can move it to Thursday at 3 PM, and parking is free behind the building.'],
+      ['caller', 'Perfect.'],
+      ['agent', 'Done. I have sent you a text with the new time.'],
+    ],
+    done: [
+      ['Calendar', 'Appointment moved'],
+      ['Text message', 'New time sent'],
+      ['Call log', 'Summary saved'],
+    ],
+    handoff: 'You set the rules and thresholds. Past them, the call goes to a person with everything said so far.',
+    faq: [
+      ['Does it replace my phone menu?', 'It can. Callers say what they need and the agent handles or routes the call, so nobody has to press 1 for sales.'],
+      ['What if many people call at once?', 'Each caller is answered on the first ring. Call volume does not change how fast the agent picks up.'],
+    ],
+  },
+  'outbound-calls': {
+    title: 'AI voice agents for outbound calls',
+    lead: 'An agent that makes the calls your team never gets to: reminders, follow-ups, call-backs and renewals. It works through the list and books what it can.',
+    callsTitle: 'The calls it makes',
+    calls: [
+      ['Reminders', 'Tomorrow’s appointment, a payment due, a service interval.'],
+      ['Follow-ups', 'People who enquired and went quiet get a call, and a booking if they are still interested.'],
+      ['Call-backs', 'Missed calls are returned so they do not pile up in voicemail.'],
+      ['Renewals', 'A call before a contract or policy runs out.'],
+    ],
+    desk: 'Outbound line',
+    talk: [
+      ['agent', 'Hi Daniel, you asked about our kitchen fitting last week. Are you still looking?'],
+      ['caller', 'Yes, I have just been busy.'],
+      ['agent', 'No problem. A designer can visit on Friday at 4 PM to measure up. Shall I book it?'],
+      ['caller', 'Go ahead.'],
+    ],
+    done: [
+      ['CRM', 'Lead marked as booked'],
+      ['Calendar', 'Visit, Fri 4 PM'],
+      ['Text message', 'Details sent'],
+    ],
+    handoff: 'If the person asks for someone or raises a complaint, the call goes to your team with the notes.',
+    faq: [
+      ['Which plans include outbound calls?', 'Outbound calling starts with the Growth plan. Starter is an inbound agent.'],
+      ['Where does the call list come from?', 'From your CRM or calendar, or a list you give us. The agent writes each result back, so your team sees who was reached and what was booked.'],
+    ],
+  },
+  'appointment-scheduling': {
+    title: 'AI voice agents for appointment scheduling',
+    lead: 'An agent that books, moves and cancels appointments on the phone and writes each change into your calendar before the call ends.',
+    callsTitle: 'What it does with your calendar',
+    calls: [
+      ['Books', 'It checks real availability and offers times that fit.'],
+      ['Moves', 'A caller who cannot come gets a new slot, and the old one opens up.'],
+      ['Reminds', 'A call the day before, with a new time for anyone who cannot make it.'],
+      ['Confirms', 'A text or email with the time goes out when the call ends.'],
+    ],
+    desk: 'Booking line',
+    talk: [
+      ['caller', 'I need a cleaning, some time next week.'],
+      ['agent', 'I have Tuesday at 10 AM or Thursday at 2 PM. Which suits you?'],
+      ['caller', 'Thursday afternoon.'],
+      ['agent', 'You are booked for Thursday at 2 PM with Dr. Martinez. A confirmation text is on its way.'],
+    ],
+    done: [
+      ['Calendar', 'Thu 2 PM, Dr. Martinez'],
+      ['Text message', 'Confirmation sent'],
+      ['Client record', 'Visit added'],
+    ],
+    handoff: 'Requests outside your booking rules, such as a double slot or a new kind of client, go to your staff.',
+    faq: [
+      ['Which calendars does it work with?', 'Calendars such as Google Calendar, Calendly and Acuity, and custom scheduling systems. If yours has an API, we can connect to it.'],
+      ['Does it respect my booking rules?', 'Yes. Provider availability, visit length, buffer times and multi-step appointments are supported. The agent follows the rules in your calendar.'],
+    ],
+  },
+  'lead-qualification': {
+    title: 'AI voice agents for lead qualification',
+    lead: 'An agent that calls or answers every new lead, asks the questions your sales team cares about and books the ones worth a meeting.',
+    callsTitle: 'What it does with a lead',
+    calls: [
+      ['Reaches them', 'New enquiries get a call while they still remember sending the form.'],
+      ['Asks', 'Budget, need, timing and who decides, in a normal conversation.'],
+      ['Sorts', 'Each lead is marked by the criteria you set.'],
+      ['Books', 'Good fits get a meeting with a salesperson, and the notes go with them.'],
+    ],
+    desk: 'Sales line',
+    talk: [
+      ['agent', 'Hi Priya, thanks for asking about our fleet tracking. How many vehicles do you run?'],
+      ['caller', 'About forty, across two depots.'],
+      ['agent', 'And are you hoping to start this quarter?'],
+      ['caller', 'Yes, if the price is right.'],
+      ['agent', 'Then a demo is worth your time. I can book you with Sam on Thursday at 11 AM.'],
+    ],
+    done: [
+      ['CRM', 'Lead qualified, notes saved'],
+      ['Calendar', 'Demo with Sam, Thu 11 AM'],
+      ['Email', 'Invite sent'],
+    ],
+    handoff: 'A caller who is ready to buy now, or asks for a person, is transferred to sales on the spot.',
+    faq: [
+      ['Who decides what a good lead is?', 'You do. We turn your criteria into the questions the agent asks and the way it marks each lead.'],
+      ['Does the lead reach my CRM?', 'Yes. Leads reach your team with the notes attached, in Salesforce, HubSpot or another CRM with an API.'],
+    ],
+  },
+  'customer-support': {
+    title: 'AI voice agents for customer support',
+    lead: 'An agent that solves the routine calls on your support line and hands the hard ones to your team with the story already written down.',
+    callsTitle: 'The calls it takes off your team',
+    calls: [
+      ['Status questions', 'Orders, bookings, tickets and deliveries.'],
+      ['How-to questions', 'Answered from your own help articles.'],
+      ['Simple changes', 'An address, a date or a plan, changed on the call.'],
+      ['Everything else', 'Logged as a ticket and transferred, with the conversation attached.'],
+    ],
+    desk: 'Support line',
+    talk: [
+      ['agent', 'I completely understand your concern about the delivery delay. Let me look into this right away.'],
+      ['caller', 'It was meant to come on Monday.'],
+      ['agent', 'I can see it is held at the depot. I have booked a new delivery for tomorrow morning and opened a ticket so your case is on file.'],
+    ],
+    done: [
+      ['Helpdesk', 'Ticket opened with notes'],
+      ['Delivery', 'Rebooked for tomorrow'],
+      ['Email', 'Update sent'],
+    ],
+    handoff: 'Angry callers, refunds past your limit and anything the agent is unsure about go to a person.',
+    faq: [
+      ['Where does it get its answers?', 'From your own knowledge base and the systems it is connected to. A question outside them goes to a person.'],
+      ['Does it work with my helpdesk?', 'Yes. It connects to the helpdesk your team already uses, such as Zendesk, and writes tickets with the call notes.'],
+    ],
+  },
+  'after-hours': {
+    title: 'AI voice agents for after-hours calls',
+    lead: 'An agent that answers when the office is closed: nights, weekends and holidays. Routine calls are handled, and urgent ones reach the person on call.',
+    callsTitle: 'What happens after closing time',
+    calls: [
+      ['It answers', 'The same greeting and the same care at 3 AM as at noon.'],
+      ['It books', 'Next-day appointments go into the calendar overnight.'],
+      ['It sorts urgency', 'The emergencies you define are transferred to the person on call.'],
+      ['It takes messages', 'Name, number, reason and urgency, waiting for your team in the morning.'],
+    ],
+    desk: 'Night line',
+    talk: [
+      ['caller', 'Sorry to call so late. I have cracked a tooth and I am not sure what to do.'],
+      ['agent', 'No need to be sorry. I can get you in first thing: 8 AM tomorrow with Dr. Martinez. Does that work?'],
+      ['caller', 'Yes, thank you.'],
+      ['agent', 'You are booked. If it gets worse tonight, call back and I will connect you to the dentist on call.'],
+    ],
+    done: [
+      ['Calendar', 'Tomorrow, 8 AM'],
+      ['Message', 'Left for the morning team'],
+      ['Text message', 'Confirmation sent'],
+    ],
+    handoff: 'You define what counts as an emergency. Those calls are connected to the person on call.',
+    faq: [
+      ['Can it cover only nights and weekends?', 'Yes. The agent can take every call or only the hours you choose, such as after closing and on holidays.'],
+      ['How does my team hear about the calls?', 'Messages are delivered by email, text or Slack, with the caller’s name, number, reason and urgency.'],
+    ],
+  },
+};
+
+export const solutions: Solution[] = solutionLinks.map((l) => ({ ...l, ...detail[l.slug] }));

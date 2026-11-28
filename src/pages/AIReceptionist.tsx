@@ -139,7 +139,7 @@ export default function AIReceptionist({ onCtaClick }: Props) {
             { q: 'Will callers know it\'s an AI?', a: 'Most callers cannot tell. Our voice synthesis uses natural breathing patterns, conversational fillers, and appropriate emotional inflection. In blind testing, 94% of callers rate the experience as "speaking with a real person."' },
             { q: 'Can it handle complex scheduling rules?', a: 'Yes, provider availability, service duration, buffer times, equipment requirements, insurance pre-authorization, and multi-step appointments are all supported. The AI respects every constraint in your calendar system.' },
             { q: 'What happens during a true emergency?', a: 'You define emergency protocols. The AI recognizes urgency keywords and situations, immediately connects to your on-call staff, or provides emergency instructions, whatever your business requires.' },
-            { q: 'How quickly can we go live?', a: 'Most practices are live within 3-5 business days. We configure your greeting, import your team roster, connect your calendar, and train the AI on your specific services and FAQ. No hardware installation required.' },
+            { q: 'How quickly can we go live?', a: 'Most agents are live in two to four weeks, and appointment booking alone can go live in under a week. We configure your greeting, import your team roster, connect your calendar, and train the AI on your specific services and FAQ. No hardware installation required.' },
           ].map((item) => (
             <div key={item.q} className="border-b border-line pb-5">
               <h3 className="text-white text-base font-semibold mb-2">{item.q}</h3>

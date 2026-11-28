@@ -66,7 +66,7 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
             { step: '01', title: 'Workflow Analysis', desc: 'We map your existing call flows, identify automation opportunities, and define success metrics. Our team analyzes call recordings, scripts, and escalation patterns to understand exactly how your agents operate today.' },
             { step: '02', title: 'Agent Training', desc: 'Your custom AI agent is built with your brand voice, product knowledge, compliance requirements, and conversation protocols. We train on thousands of real interactions to ensure natural handling of edge cases.' },
             { step: '03', title: 'System Integration', desc: 'Connect to your CRM, calendar, ticketing system, payment processor, and telephony infrastructure. Our platform integrates with Salesforce, HubSpot, Zendesk, Twilio, and 200+ other tools via native connectors or API.' },
-            { step: '04', title: 'Staged Deployment', desc: 'Launch with a controlled percentage of calls, monitor performance against your KPIs, and expand coverage as confidence builds. Most clients reach full deployment within 14 days of initial launch.' },
+            { step: '04', title: 'Staged Deployment', desc: 'Launch with a controlled percentage of calls, monitor performance against your KPIs, and expand coverage as confidence builds. Most agents are live in two to four weeks from kickoff.' },
           ].map((item) => (
             <div key={item.step} className="flex gap-6 items-start">
               <span className="text-amber text-3xl font-black shrink-0 w-12">{item.step}</span>

@@ -7,7 +7,7 @@ interface Props {
 const features = [
   { name: 'Availability', glitchtune: '24/7/365', competitor: 'Business hours or limited after-hours' },
   { name: 'Answer Speed', glitchtune: 'Instant (<1 second)', competitor: '3-6 rings average' },
-  { name: 'Cost per Month', glitchtune: 'Usage-based from $99', competitor: '$250-1,500+ flat fee' },
+  { name: 'Cost per Month', glitchtune: 'From $297 a month, 1,000 minutes included', competitor: '$250-1,500+ flat fee' },
   { name: 'Call Capacity', glitchtune: 'Unlimited simultaneous', competitor: '1-3 receptionists' },
   { name: 'Appointment Booking', glitchtune: 'Real-time calendar sync', competitor: 'Manual entry, delays' },
   { name: 'Caller Context', glitchtune: 'Instant CRM lookup', competitor: 'Script-only, no history' },
@@ -16,7 +16,6 @@ const features = [
   { name: 'Message Accuracy', glitchtune: '99%+ (AI transcription)', competitor: '~80% (human notes)' },
   { name: 'Missed Call Rate', glitchtune: '0%', competitor: '8-15% during peaks' },
   { name: 'Transfer with Context', glitchtune: 'Full conversation summary', competitor: '"Someone called about X"' },
-  { name: 'Setup Time', glitchtune: '3-5 days', competitor: '1-2 weeks' },
   { name: 'Holiday/Sick Coverage', glitchtune: 'Automatic, no gaps', competitor: 'Coverage gaps common' },
   { name: 'Intake Forms', glitchtune: 'Dynamic, adaptive questions', competitor: 'Static script' },
 ];

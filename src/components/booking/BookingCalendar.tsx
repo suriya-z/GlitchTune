@@ -88,7 +88,7 @@ export default function BookingCalendar({
         <div className="text-sm text-ink-2">
           {selectedDate && selectedTime ? (
             <>
-              Your demo is booked for{" "}
+              You picked{" "}
               <span className="font-medium text-white">
                 {selectedDate.toLocaleDateString("en-US", {
                   weekday: "long",
@@ -96,7 +96,7 @@ export default function BookingCalendar({
                   month: "long",
                 })}
               </span>{" "}
-              at <span className="font-medium text-white">{selectedTime}</span>.
+              at <span className="font-medium text-white">{selectedTime}</span>, your local time. Add your details to confirm.
             </>
           ) : (
             <>Select a date and time for your demo.</>

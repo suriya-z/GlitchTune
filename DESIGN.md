@@ -25,8 +25,9 @@ Motion verb: Lock in, like a tuner finding a station. Fast arrival, no bounce.
 Screenshot:  "Never miss a call" in black on the amber dial-lamp ground, the line crossing under it.
 ```
 
-Anchor: the name. Glitch is the break in the signal, tune is the fix; the plans are already called
-Static Fix, Full Glitch and System Overdrive. Move the concept to another company and the name stops explaining it.
+Anchor: the name. Glitch is the break in the signal, tune is the fix; the plans were first called
+Static Fix, Full Glitch and System Overdrive (renamed Starter, Growth, Scale and Custom at the
+client's request, for clarity). Move the concept to another company and the name stops explaining it.
 
 Considered and dropped: "the whole site is one call with a running timer" (portable to any phone
 product) and "a switchboard with patch cables" (retro for its own sake). The call idea survives as one section.
@@ -68,7 +69,7 @@ columns, four columns on a line, sticky aside with a list, split with a widget, 
 | Nav and index links | the label widens; a station tick drops onto the dial, or a needle marks the row |
 | Text links | the underline withdraws, the arrow travels |
 | Headings | letters tune in (random width and weight to the set value) |
-| Signal line | static to voice with scroll, breaks up near the pointer, keeps speaking at rest |
+| Signal line | swells from a flat line to a calm voice as it scrolls in, keeps speaking at rest. Static only on the 404 and under the page change; the client found static on scroll and near the pointer too jittery |
 | Footer | none: the footer is still. Hover and focus change colour only |
 | Page change | amber bands sweep across from alternating sides and off again; the lines jam while covered |
 
@@ -91,9 +92,9 @@ HERO      [ AI voice / agents that / answer every (amber) / business call ]  [ t
           Phone: headline, lead, buttons, then the scene laid flat.
           No figures here: the pickup time, languages and price live further down.
 VOICE     [ h2 (1-7)                              text + link (9-12)     ]
-          [ ~~~ line ~~~ ]  [ the live voice demo (2-11) ]
-CALL      sticky: [ h2 / clock / status marks (1-5) ] [ the call log (7-12) ]  [ ~~~ line ~~~ ]
-STATEMENT amber, full bleed: [ Never miss / a call ]  [ ~~~ line ~~~ ]  [ text (7-12) ]
+          [ ~~~ line ~~~ ]  [ five voices as ruled rows (1-5) | the line on a paper sheet, play disc (6-12) ]
+          The demo shows plain words: the engine's emotion markup is sent with the line, never shown.
+          Phone: the voices become a row of pills over the sheet.
 JOBS      paper: [ h2 (1-8) text (10-12) ]  index rows (1-7) | the row's sample call (9-12)
 PRICING   paper: [ h2 | text ]  three columns, the middle one black
 SETUP     paper, about one screen, still: [ label / h2 / text, centred ]
@@ -136,6 +137,32 @@ short columns of pages, the name large underneath, all on the night ground.
   setting changes, measure it again and change the divisor.
 - Phone and email stand in the lead block with the button, not in a column of their own.
 - The codebase has no social links, so none are shown.
+
+## Solutions: one template, eighteen pages
+
+- `/solutions` is the index; `/solutions/<industry>` (12) and `/use-cases/<use case>` (6) share
+  one page (`src/pages/Solution.tsx`), written in the site's own system, not the Tailwind island.
+  Names and one-liners are in `src/data/solutionLinks.ts` (the nav and index load these), the
+  pages' content in `src/data/solutions.ts`.
+- A page: hero (night) with the line's voiceprint and what one call left behind; four tiles of the
+  calls on that line (paper); one call as a conversation with the hand-off rule (night); questions
+  (paper); three more solutions (night).
+- The image of every solution is its voiceprint (`src/components/Voiceprint.tsx`): rings pressed
+  out by a voice, worked out from the page's name, so each page has its own and it is a still.
+  No photographs or generated images: none were supplied.
+- Copy states only what the rest of the site states (FAQ, plans, service pages). No measured
+  results are quoted on these pages.
+- Nav: Solutions is a fourth station; its band is two short lists (industries, use cases).
+- A new page needs an entry in both data files, in `scripts/generate-routes.js`,
+  `scripts/prerender.js` and `public/sitemap.xml` (the host serves a 404 for a route with no file).
+
+## Removed at the client's request
+
+- The scroll-played sample call ("One call, start to finish") and the amber statement ("Never miss
+  a call"): the client found both useless. The voice demo now runs straight into the jobs index.
+- The "Stop card fraud" row of the jobs index.
+- The hero has one button, "CALL NOW", which starts the live call with the agent. The nav button
+  reads "Book a Demo" and goes to the booking section.
 
 ## Genericness test
 

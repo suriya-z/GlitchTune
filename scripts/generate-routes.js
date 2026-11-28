@@ -61,6 +61,101 @@ const routes = [
     title: 'Why Businesses Still Lose Customers After the First Missed Call | Glitchtune',
     description: "Most businesses never realize how many opportunities disappear between 'we missed your call' and the customer moving on. Here's what's actually happening.",
   },
+  {
+    path: '/solutions',
+    title: "AI voice agent solutions | Glitchtune",
+    description: "AI voice agents by industry and by kind of call. Each page shows the calls the agent takes, one call from start to finish and what it leaves in your systems.",
+  },
+  {
+    path: '/solutions/healthcare',
+    title: "AI voice agents for healthcare | Glitchtune",
+    description: "An agent that answers the clinic phone, books and moves visits, and reminds patients the day before. Every change lands in your calendar while the caller is still on the line.",
+  },
+  {
+    path: '/solutions/real-estate',
+    title: "AI voice agents for real estate | Glitchtune",
+    description: "An agent that picks up every property enquiry, asks about budget and area, and books the viewing. Your agents get a warm lead with the notes attached.",
+  },
+  {
+    path: '/solutions/restaurants',
+    title: "AI voice agents for restaurants | Glitchtune",
+    description: "An agent that takes phone orders and table bookings through the rush, so nobody leaves the pass to answer the phone.",
+  },
+  {
+    path: '/solutions/automotive',
+    title: "AI voice agents for automotive | Glitchtune",
+    description: "An agent for dealerships and workshops. It books service, reserves the loaner car and calls customers whose service is due.",
+  },
+  {
+    path: '/solutions/hospitality',
+    title: "AI voice agents for travel and hospitality | Glitchtune",
+    description: "An agent for hotels, guesthouses and travel desks. It takes reservations, answers guest requests and handles changes at any hour.",
+  },
+  {
+    path: '/solutions/financial-services',
+    title: "AI voice agents for financial services | Glitchtune",
+    description: "An agent for lenders, advisors and banks. It answers routine calls, books advisor meetings and hands sensitive requests to your team.",
+  },
+  {
+    path: '/solutions/insurance',
+    title: "AI voice agents for insurance | Glitchtune",
+    description: "An agent for brokers and insurers. It starts quotes, logs new claims and tells callers where their claim stands.",
+  },
+  {
+    path: '/solutions/retail',
+    title: "AI voice agents for retail and e-commerce | Glitchtune",
+    description: "An agent that answers the questions that fill a support line: where is my order, can I return it, is it in stock.",
+  },
+  {
+    path: '/solutions/home-services',
+    title: "AI voice agents for home services | Glitchtune",
+    description: "An agent for plumbers, electricians, HVAC and cleaning teams. It takes the job details, books the visit and sends emergencies to whoever is on call.",
+  },
+  {
+    path: '/solutions/legal',
+    title: "AI voice agents for law firms | Glitchtune",
+    description: "An agent that answers new client calls, asks the intake questions and books the consultation with the right lawyer.",
+  },
+  {
+    path: '/solutions/recruiting',
+    title: "AI voice agents for recruiting | Glitchtune",
+    description: "An agent that calls applicants, asks the screening questions and books the interviews, so recruiters spend their time on the shortlist.",
+  },
+  {
+    path: '/solutions/logistics',
+    title: "AI voice agents for logistics | Glitchtune",
+    description: "An agent for carriers and delivery teams. It tells callers where the shipment is, rebooks missed deliveries and confirms pickup slots.",
+  },
+  {
+    path: '/use-cases/inbound-calls',
+    title: "AI voice agents for inbound calls | Glitchtune",
+    description: "An agent that picks up every call to your number on the first ring, works out what the caller needs and either handles it or hands it to the right person.",
+  },
+  {
+    path: '/use-cases/outbound-calls',
+    title: "AI voice agents for outbound calls | Glitchtune",
+    description: "An agent that makes the calls your team never gets to: reminders, follow-ups, call-backs and renewals. It works through the list and books what it can.",
+  },
+  {
+    path: '/use-cases/appointment-scheduling',
+    title: "AI voice agents for appointment scheduling | Glitchtune",
+    description: "An agent that books, moves and cancels appointments on the phone and writes each change into your calendar before the call ends.",
+  },
+  {
+    path: '/use-cases/lead-qualification',
+    title: "AI voice agents for lead qualification | Glitchtune",
+    description: "An agent that calls or answers every new lead, asks the questions your sales team cares about and books the ones worth a meeting.",
+  },
+  {
+    path: '/use-cases/customer-support',
+    title: "AI voice agents for customer support | Glitchtune",
+    description: "An agent that solves the routine calls on your support line and hands the hard ones to your team with the story already written down.",
+  },
+  {
+    path: '/use-cases/after-hours',
+    title: "AI voice agents for after-hours calls | Glitchtune",
+    description: "An agent that answers when the office is closed: nights, weekends and holidays. Routine calls are handled, and urgent ones reach the person on call.",
+  },
 ];
 
 const baseHtml = readFileSync(join(distDir, 'index.html'), 'utf-8');

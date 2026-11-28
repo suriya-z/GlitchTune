@@ -19,7 +19,7 @@ function Footer() {
   const groups: { name: string; stops: Stop[] }[] = [
     { name: 'Services', stops: serviceLinks.map(page) },
     { name: 'Resources', stops: resourceLinks.filter((s) => s.path !== '/blog').map(page) },
-    { name: 'Company', stops: [{ path: '/pricing', label: 'Pricing' }, ...blog].map(page) },
+    { name: 'Company', stops: [{ path: '/solutions', label: 'Solutions' }, { path: '/pricing', label: 'Pricing' }, ...blog].map(page) },
   ];
 
   return (

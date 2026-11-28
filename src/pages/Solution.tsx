@@ -1,0 +1,195 @@
+import { useLocation } from 'react-router-dom';
+import { Check, Phone, Rocket, User, Zap } from 'lucide-react';
+import Btn from '../components/Btn';
+import SEOHead from '../components/SEOHead';
+import SolutionCard from '../components/SolutionCard';
+import Voiceprint from '../components/Voiceprint';
+import { solutions } from '../data/solutions';
+import NotFound from './NotFound';
+
+// The same on every solution page: what holds for any line the agent answers.
+const always = [
+  { icon: Zap, title: 'First ring, every time', text: 'At 3 AM, during the lunch rush and on holidays.' },
+  { icon: Rocket, title: 'Live in two to four weeks', text: 'From kickoff to live calls, tested on real calls first.' },
+  { icon: Phone, title: 'On your own numbers', text: 'Number porting, SIP trunking or direct carrier integration.' },
+  { icon: User, title: 'A person when it matters', text: 'The call transfers with the full conversation so far.' },
+];
+const shared: [string, string][] = [
+  ['How long until the agent is live?', 'Two to four weeks from kickoff to live calls. Appointment booking alone can go live in under a week.'],
+  ['What does the agent connect to?', 'CRMs, calendars, helpdesks and telephony, including Salesforce, HubSpot, Calendly, Zendesk and Twilio. If your system has an API, we can connect to it.'],
+  ['Is there a free trial of the agent?', 'Yes. After a free consultation we build a proof-of-concept agent for your use case, and you test it on real calls before committing.'],
+];
+
+/** One solution: an industry or a use case, found by the address of the page. */
+export default function Solution() {
+  const path = useLocation().pathname.replace(/\/+$/, '');
+  const at = solutions.findIndex((s) => s.path === path);
+  if (at < 0) return <NotFound />;
+  const s = solutions[at];
+  const url = `https://glitchtune.com${s.path}`;
+  // three more of the same kind, in order after this one
+  const kin = solutions.filter((x) => x.kind === s.kind);
+  const here = kin.indexOf(s);
+  const more = [1, 2, 3].map((n) => kin[(here + n) % kin.length]);
+  const crumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glitchtune.com' },
+      { '@type': 'ListItem', position: 2, name: 'Solutions', item: 'https://glitchtune.com/solutions' },
+      { '@type': 'ListItem', position: 3, name: s.name, item: url },
+    ],
+  };
+
+  return (
+    <main id="main" className="s" tabIndex={-1}>
+      <SEOHead title={`${s.title} | Glitchtune`} description={s.lead} canonical={url} ogTitle={s.title} ogDescription={s.lead} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
+
+      {/* The first screen: what it is for, and beside it this line's voiceprint with what one call left behind. */}
+      <section className="sol-hero" data-theme="night" aria-labelledby="sol-h">
+        <div className="sol-hero__in w g">
+          <div className="sol-hero__copy">
+            <p className="sol__crumb data">
+              <a href="/solutions">Solutions</a>
+              <span aria-hidden="true">/</span>
+              {s.kind === 'industry' ? 'Industry' : 'Use case'}
+            </p>
+            <h1 className="sol-hero__title" id="sol-h" data-tune data-intro>
+              {s.title}
+            </h1>
+            <p className="lead">{s.lead}</p>
+            <div className="sol-hero__actions">
+              <Btn href="/#booking" label="Book a Demo" />
+              <a className="link" href="/#voice">
+                Hear the voice
+              </a>
+            </div>
+          </div>
+          <div className="sol-hero__art" aria-hidden="true">
+            <Voiceprint name={s.slug} />
+            <div className="how-ui sol-ticket">
+              <p className="how-ui__label data">
+                <i className="how-dot" />
+                {s.desk}, call ended
+              </p>
+              <ul className="how-ui__rows">
+                {s.done.map(([system, change]) => (
+                  <li key={system}>
+                    {system}
+                    <span className="how-tag">{change}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* The calls on this line, as four tiles, and under them what holds for every line. */}
+      <section className="sec sol-calls" data-theme="paper" aria-labelledby="sol-calls-h">
+        <div className="w">
+          <h2 className="h-xl" id="sol-calls-h" data-tune>
+            {s.callsTitle}
+          </h2>
+          <ol className="sol-calls__grid">
+            {s.calls.map(([label, text], i) => (
+              <li className="sol-call" key={label}>
+                <span className="data" aria-hidden="true">{`0${i + 1}`}</span>
+                <h3>{label}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+          <ul className="how__small">
+            {always.map((item) => (
+              <li key={item.title}>
+                <item.icon aria-hidden="true" />
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* One call from start to finish: what was said, what it left behind, and when a person takes over. */}
+      <section className="sec sol-talk" data-theme="night" aria-labelledby="sol-talk-h">
+        <div className="w g">
+          <div className="sol-talk__side">
+            <h2 className="h-xl" id="sol-talk-h" data-tune>
+              One call on the {s.desk.toLowerCase()}
+            </h2>
+            <div className="sol-talk__rule">
+              <p className="data">Goes to a person</p>
+              <p>{s.handoff}</p>
+            </div>
+          </div>
+          <div className="sol-talk__log">
+            <ol>
+              {s.talk.map(([who, text], i) => (
+                <li className={`sol-say sol-say--${who}`} key={i}>
+                  <span className="data">{who === 'agent' ? 'Agent' : 'Caller'}</span>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="sol-done">
+              <p className="data">Done before the call ended</p>
+              <ul>
+                {s.done.map(([system, change]) => (
+                  <li key={system}>
+                    <Check aria-hidden="true" />
+                    <span>{system}</span>
+                    <span>{change}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec faq" data-theme="paper" aria-labelledby="sol-faq-h">
+        <div className="w g">
+          <div className="faq__side">
+            <h2 className="h-xl" id="sol-faq-h" data-tune>
+              Questions
+            </h2>
+            <p className="muted">Thirty minutes is enough to see whether an agent fits your line.</p>
+            <Btn href="/#booking" label="Book a Demo" />
+          </div>
+          <div className="faq__list">
+            {[...s.faq, ...shared].map(([q, a], i) => (
+              <details className="faq__item" key={q} name="questions" open={i === 0}>
+                <summary>
+                  <h3>{q}</h3>
+                  <span className="faq__mark" aria-hidden="true" />
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec sol-more" data-theme="night" aria-labelledby="sol-more-h">
+        <div className="w">
+          <div className="sol-more__head">
+            <h2 className="h-xl" id="sol-more-h" data-tune>
+              {s.kind === 'industry' ? 'More industries' : 'More use cases'}
+            </h2>
+            <a className="link" href="/solutions">
+              See all solutions
+            </a>
+          </div>
+          <ul className="sol-grid sol-grid--3">
+            {more.map((item) => (
+              <SolutionCard key={item.path} item={item} />
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
+  );
+}

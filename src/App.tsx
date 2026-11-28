@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import { Engine, PageReady } from './engine/react';
 import { page } from './routes';
+import { solutionLinks } from './data/solutionLinks';
 
 const ContactFormModal = lazy(() => import('./components/ContactFormModal'));
 
@@ -19,6 +20,9 @@ const CompareReceptionistVsAnsweringService = page('/compare/ai-receptionist-vs-
 const Blog = page('/blog', () => import('./pages/Blog'));
 const BlogMissedCalls = page('/blog/why-businesses-still-lose-customers-after-missed-calls', () => import('./pages/BlogMissedCalls'));
 const Pricing = page('/pricing', () => import('./pages/Pricing'));
+const Solutions = page('/solutions', () => import('./pages/Solutions'));
+// every solution is the same page, found by its address
+const solutionPages = solutionLinks.map((s) => ({ path: s.path, Page: page(s.path, () => import('./pages/Solution')) }));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 /** A page, its footer, and the signal to the motion engine that both are in the DOM. */
@@ -76,6 +80,10 @@ function App() {
           <Route path="/compare/ai-receptionist-vs-answering-service" element={<Inner><CompareReceptionistVsAnsweringService onCtaClick={openContact} /></Inner>} />
           <Route path="/blog" element={<Inner><Blog onCtaClick={openContact} /></Inner>} />
           <Route path="/blog/why-businesses-still-lose-customers-after-missed-calls" element={<Inner><BlogMissedCalls onCtaClick={openContact} /></Inner>} />
+          <Route path="/solutions" element={<Shell><Solutions onCtaClick={openContact} /></Shell>} />
+          {solutionPages.map(({ path, Page }) => (
+            <Route key={path} path={path} element={<Shell><Page onCtaClick={openContact} /></Shell>} />
+          ))}
           <Route path="*" element={<Shell><NotFound /></Shell>} />
         </Routes>
       </Suspense>
