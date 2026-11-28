@@ -23,16 +23,14 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0a0a0a" />
     <script>
-      // Motion is on unless the visitor's system asks for reduced motion. `?motion=on` overrides that in this browser,
-      // `?motion=off` puts it back. On localhost the full site always plays, so a preview on a machine with
-      // animations switched off still shows the motion.
+      // Motion always plays, whatever the device's reduced-motion setting. `?motion=off` hands control back to the
+      // device setting in this browser, `?motion=on` restores always-on.
       (function () {
-        var d = document.documentElement, force = false;
+        var d = document.documentElement, force = true;
         try {
           if (/[?&]motion=on/.test(location.search)) localStorage.setItem('motion', 'on');
           if (/[?&]motion=off/.test(location.search)) localStorage.setItem('motion', 'off');
-          var v = localStorage.getItem('motion');
-          force = v === 'on' || (v !== 'off' && location.hostname === 'localhost');
+          force = localStorage.getItem('motion') !== 'off';
         } catch (e) {}
         window.__MOTION__ = force;
         d.classList.add('js');

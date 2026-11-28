@@ -520,9 +520,6 @@ export default function CallOverlay({ onClose }: { onClose: () => void }) {
         .call-overlay-in { animation: callOverlayIn 0.35s ease-out both; }
         .call-card-in { animation: callCardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
         .call-fade-in { animation: callFadeIn 0.4s ease-out both; }
-        @media (prefers-reduced-motion: reduce) {
-          .call-overlay-in, .call-card-in, .call-fade-in { animation: none; }
-        }
       `}</style>
     </div>
   );
