@@ -25,8 +25,8 @@ function tune(el: HTMLElement, delay: number, light = false) {
   const wght = axis(set, 'wght', 700);
   // on a phone the headings below the fold tune word by word: a fifth of the boxes to re-shape each frame
   const split = light
-    ? SplitText.create(el, { type: 'words', wordsClass: 'tune-char' })
-    : SplitText.create(el, { type: 'words,chars', wordsClass: 'tune-word', charsClass: 'tune-char' });
+    ? SplitText.create(el, { type: 'words', tag: 'span', wordsClass: 'tune-char' })
+    : SplitText.create(el, { type: 'words,chars', tag: 'span', wordsClass: 'tune-word', charsClass: 'tune-char' });
   const chars = (light ? split.words : split.chars) as HTMLElement[];
   // each letter keeps the box of its tuned shape, so tuning never moves its neighbours (no layout shift)
   const widths = chars.map((c) => c.getBoundingClientRect().width);

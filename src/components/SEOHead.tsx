@@ -56,11 +56,11 @@ export default function SEOHead({
     setMeta('publisher', 'Glitchtune');
 
     return () => {
-      document.title = 'AI Voice Systems for Inbound & Outbound Customer Calls | Glitchtune';
-      setMeta('description', 'AI voice agents that answer instantly, qualify leads, and handle customer conversations before competitors do.');
+      document.title = 'Done-for-You AI Voice Agents, from $297 a Month | Glitchtune';
+      setMeta('description', 'Done-for-you AI voice agents that answer, book and follow up on every business call. From $297 a month, and you test a free agent on real calls first.');
       setLink('canonical', 'https://glitchtune.com');
-      setMeta('og:title', 'AI Voice Systems for Inbound & Outbound Customer Calls | Glitchtune', 'property');
-      setMeta('og:description', 'AI voice agents that answer instantly, qualify leads, and handle customer conversations before competitors do.', 'property');
+      setMeta('og:title', 'Done-for-You AI Voice Agents, from $297 a Month | Glitchtune', 'property');
+      setMeta('og:description', 'Done-for-you AI voice agents that answer, book and follow up on every business call. From $297 a month, and you test a free agent on real calls first.', 'property');
       setMeta('og:url', 'https://glitchtune.com', 'property');
     };
   }, [title, description, canonical, ogTitle, ogDescription, ogType, ogImage]);

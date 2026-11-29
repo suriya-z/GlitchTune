@@ -234,7 +234,7 @@ export default function FAQ({ onCtaClick }: Props) {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2 rounded-none text-sm transition-all ${
+              className={`px-4 py-2 min-h-11 rounded-none text-sm transition-all ${
                 activeCategory === cat
                   ? 'bg-amber text-black font-semibold'
                   : 'bg-night-1 border border-line text-ink-2 hover:text-white hover:border-line-2'

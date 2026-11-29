@@ -182,7 +182,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
                   step={100}
                   value={minutes}
                   onChange={(e) => { setMinutes(Number(e.target.value)); setShowResult(false); }}
-                  className="w-full accent-amber cursor-pointer"
+                  className="w-full h-11 accent-amber cursor-pointer"
                   aria-label="Expected monthly call minutes slider"
                 />
                 <div className="flex justify-between text-ink-3 text-xs mt-2">

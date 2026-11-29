@@ -48,22 +48,34 @@ function SiteNav() {
   const { pathname } = useLocation();
   const home = pathname === '/' || pathname === '/index.html';
   const [open, setOpen] = useState<BandId | null>(null);
+  const [menu, setMenu] = useState(false);
   const root = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const closing = useRef(0);
 
   const close = useCallback(() => setOpen(null), []);
-  useEffect(() => close(), [pathname, close]);
+  useEffect(() => {
+    setOpen(null);
+    setMenu(false);
+  }, [pathname]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open && !menu) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      const button = root.current?.querySelector<HTMLButtonElement>(`[aria-controls="band-${open}"]`);
-      setOpen(null);
-      button?.focus();
+      if (open) {
+        const button = root.current?.querySelector<HTMLButtonElement>(`[aria-controls="band-${open}"]`);
+        setOpen(null);
+        button?.focus();
+        return;
+      }
+      setMenu(false);
+      menuButton.current?.focus();
     };
     const onDown = (e: PointerEvent) => {
-      if (!root.current?.contains(e.target as Node)) setOpen(null);
+      if (root.current?.contains(e.target as Node)) return;
+      setOpen(null);
+      setMenu(false);
     };
     document.addEventListener('keydown', onKey);
     document.addEventListener('pointerdown', onDown);
@@ -71,7 +83,7 @@ function SiteNav() {
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('pointerdown', onDown);
     };
-  }, [open]);
+  }, [open, menu]);
 
   // a mouse opens a band by resting on its station and closes it by leaving the bar
   const enter = (id: BandId | null) => (e: React.PointerEvent) => {
@@ -87,7 +99,7 @@ function SiteNav() {
 
   return (
     <header
-      className={`nav s${open ? ' is-open' : ''}`}
+      className={`nav s${open ? ' is-open' : ''}${menu ? ' is-menu' : ''}`}
       ref={root}
       onPointerLeave={leave}
       onPointerEnter={() => clearTimeout(closing.current)}
@@ -97,7 +109,7 @@ function SiteNav() {
       </a>
       <div className="nav__bar w">
         <Logo href={home ? '#top' : '/'} />
-        <nav className="nav__links" aria-label="Main">
+        <nav className="nav__links" id="nav-links" aria-label="Main">
           {bands.map((band) => (
             <button
               key={band.id}
@@ -131,6 +143,20 @@ function SiteNav() {
               <span>Book a Demo</span>
             </span>
           </a>
+          <button
+            ref={menuButton}
+            className="nav__menu"
+            type="button"
+            aria-expanded={menu}
+            aria-controls="nav-links"
+            onClick={() => {
+              setMenu(!menu);
+              setOpen(null);
+            }}
+          >
+            <span className="nav__burger" aria-hidden="true" />
+            <span>{menu ? 'Close' : 'Menu'}</span>
+          </button>
         </div>
       </div>
       <div className="dial" data-dial aria-hidden="true">
