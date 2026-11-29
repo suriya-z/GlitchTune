@@ -44,7 +44,7 @@ export default function ServicePageLayout({
     provider: {
       '@type': 'Organization',
       name: 'Glitchtune',
-      url: 'https://glitchtune.com',
+      url: 'https://glitchtune.com/',
     },
     url: canonicalUrl,
     serviceType: heroKeyword,
@@ -60,7 +60,7 @@ export default function ServicePageLayout({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glitchtune.com' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glitchtune.com/' },
       { '@type': 'ListItem', position: 2, name: heroKeyword, item: canonicalUrl },
     ],
   };

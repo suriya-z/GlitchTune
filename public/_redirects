@@ -1,12 +1,13 @@
 /sitemap.xml    /sitemap.xml    200
 /robots.txt     /robots.txt     200
 /llms.txt       /llms.txt       200
-/               /index.html     200
+/index.html     /               301!
 /ai-call-automation    /ai-call-automation/index.html    200
 /ai-phone-agent    /ai-phone-agent/index.html    200
 /ai-receptionist    /ai-receptionist/index.html    200
 /ai-voice-agent-services    /ai-voice-agent-services/index.html    200
 /blog    /blog/index.html    200
+/blog/ai-phone-agent-for-small-business    /blog/ai-phone-agent-for-small-business/index.html    200
 /blog/why-businesses-still-lose-customers-after-missed-calls    /blog/why-businesses-still-lose-customers-after-missed-calls/index.html    200
 /compare/ai-receptionist-vs-answering-service    /compare/ai-receptionist-vs-answering-service/index.html    200
 /compare/ai-voice-agents-vs-call-centers    /compare/ai-voice-agents-vs-call-centers/index.html    200
@@ -15,6 +16,7 @@
 /pricing    /pricing/index.html    200
 /solutions    /solutions/index.html    200
 /solutions/automotive    /solutions/automotive/index.html    200
+/solutions/dental    /solutions/dental/index.html    200
 /solutions/financial-services    /solutions/financial-services/index.html    200
 /solutions/healthcare    /solutions/healthcare/index.html    200
 /solutions/home-services    /solutions/home-services/index.html    200

@@ -383,9 +383,9 @@ export default function Pricing({ onCtaClick }: PricingProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {[
               { icon: ShieldCheck, text: 'Transparent minutes. No \u201csurprise\u201d bills.' },
-              { icon: Sparkles, text: 'We get paid more when you succeed \u2014 retainers plus overage only when you grow.' },
-              { icon: Gauge, text: 'Every agent is optimized like a Formula 1 car \u2014 shorter calls mean lower cost for you.' },
-              { icon: Check, text: 'Setup fee is once. Results are forever.' },
+              { icon: Sparkles, text: 'We get paid more when you succeed: a monthly plan, plus overage only when you grow.' },
+              { icon: Gauge, text: 'Every agent is tuned like a Formula 1 car. Shorter calls mean lower cost for you.' },
+              { icon: Check, text: 'The setup fee is paid once. Ongoing tuning is part of your monthly plan.' },
             ].map((item, i) => (
               <div key={i} className="flex items-start gap-4 bg-night-0 border border-line rounded-none p-5">
                 <item.icon size={20} className="text-amber mt-0.5 shrink-0" />
@@ -393,6 +393,45 @@ export default function Pricing({ onCtaClick }: PricingProps) {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* What the setup fee pays for, and how billing works */}
+      <section id="setup-fee" className="px-6 md:px-12 py-16 border-t border-line">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-white text-2xl md:text-3xl mb-4 text-center" data-d="">
+            What the setup fee covers
+          </h2>
+          <p className="text-ink-2 text-base leading-relaxed text-center max-w-2xl mx-auto mb-10">
+            The one-time setup fee pays for building your agent and getting it live. You only pay it after you have tested a free agent on real calls.
+          </p>
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-line border border-line">
+            {[
+              ['Agent design', 'Your call flows, questions, answers and hand-off rules.'],
+              ['Integration', 'Connecting the agent to your calendar, CRM and phone line.'],
+              ['Voice setup', 'The voice, greeting and way of speaking that fit your business.'],
+              ['Testing', 'Real test calls before any customer hears the agent.'],
+              ['Onboarding', 'Showing your team the transcripts, hand-offs and how to ask for changes.'],
+            ].map(([title, text], i) => (
+              <li key={title} className="bg-night-1 p-5">
+                <span className="text-amber text-xs font-semibold tabular-nums" aria-hidden="true">{`0${i + 1}`}</span>
+                <h3 className="text-white text-base font-semibold mt-3 mb-2">{title}</h3>
+                <p className="text-ink-2 text-sm leading-relaxed">{text}</p>
+              </li>
+            ))}
+          </ol>
+          <dl className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+            {[
+              ['When you pay it', 'Once, when you go ahead after testing the free agent. It is not charged again each month.'],
+              ['What the monthly plan covers', 'Your included minutes, hosting of the agent and ongoing tuning as your business changes.'],
+              ['Busy months', `Minutes above your plan are billed at your plan\u2019s overage rate. The calculator above shows the estimate.`],
+            ].map(([term, text]) => (
+              <div key={term} className="border-l-2 border-amber/60 pl-4">
+                <dt className="text-white text-sm font-semibold mb-1">{term}</dt>
+                <dd className="text-ink-2 text-sm leading-relaxed">{text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

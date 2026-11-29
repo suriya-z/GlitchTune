@@ -6,7 +6,7 @@ Every plan works in English. Additional languages are available on the Custom pl
 
 ## Pricing
 
-- [Pricing](https://glitchtune.com/pricing): Plans, included minutes and a call volume calculator.
+- [Pricing](https://glitchtune.com/pricing): Plans, included minutes, what the one-time setup fee covers and a call volume calculator.
 - Starter: $297 a month plus $997 one-time setup. 1,000 minutes included, $0.42 per extra minute. One inbound agent with calendar booking and basic training. For solo operators, clinics and coaches.
 - Growth: $697 a month plus $2,497 one-time setup. 4,000 minutes included, $0.28 per extra minute. Inbound and outbound agent, full sales agent, CRM sync and priority support. For growing businesses, e-commerce and real estate.
 - Scale: $1,497 a month plus $4,997 one-time setup. 10,000 minutes included, $0.19 per extra minute. Multi-agent system, custom call flows and a dedicated success manager. For call centers and high-volume teams.
@@ -24,6 +24,7 @@ Every plan works in English. Additional languages are available on the Custom pl
 
 - [All solutions](https://glitchtune.com/solutions): Every industry and kind of call, each with a sample call and what it leaves in your systems.
 - [Healthcare](https://glitchtune.com/solutions/healthcare): Books and moves visits, reminds patients the day before and answers front desk questions. Clinical questions go to your staff.
+- [Dental practices](https://glitchtune.com/solutions/dental): Books cleanings and new-patient exams, calls patients due for recall and sends dental emergencies to your team. Explains what connecting to Open Dental, Dentrix or Eaglesoft really takes.
 - [Real estate](https://glitchtune.com/solutions/real-estate): Picks up property enquiries, asks about budget and area, and books viewings.
 - [Restaurants](https://glitchtune.com/solutions/restaurants): Takes phone orders and table bookings through the rush.
 - [Automotive](https://glitchtune.com/solutions/automotive): Books service, reserves loaner cars and calls customers whose service is due.
@@ -48,13 +49,14 @@ Every plan works in English. Additional languages are available on the Custom pl
 ## Comparisons
 
 - [AI voice agents vs call centers](https://glitchtune.com/compare/ai-voice-agents-vs-call-centers): Coverage, hold times, go-live time and per-minute pricing compared with a staffed call center.
-- [AI receptionist vs answering service](https://glitchtune.com/compare/ai-receptionist-vs-answering-service): Booking, call capacity, transcripts and per-minute pricing compared with a traditional answering service.
+- [AI receptionist vs answering service](https://glitchtune.com/compare/ai-receptionist-vs-answering-service): Booking, call capacity, transcripts and pricing compared with a traditional answering service, and when a human answering service is the better fit.
 
 ## Resources
 
 - [FAQ](https://glitchtune.com/faq): Setup time, languages, integrations, data security, HIPAA and GDPR, and what happens when the agent cannot handle a call.
 - [Blog](https://glitchtune.com/blog): Articles on phone operations and AI voice agents.
 - [Why businesses still lose customers after the first missed call](https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls): What happens to callers who reach voicemail, and how an agent that answers every call changes it.
+- [AI phone agent for small business: a buyer's guide](https://glitchtune.com/blog/ai-phone-agent-for-small-business): What an AI phone agent does, what it costs, what to check before you buy and when it is not the right fit.
 
 ## Contact
 

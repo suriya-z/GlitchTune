@@ -50,7 +50,7 @@ export default function ComparisonPageLayout({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glitchtune.com' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glitchtune.com/' },
       { '@type': 'ListItem', position: 2, name: heroKeyword, item: canonicalUrl },
     ],
   };

@@ -35,7 +35,7 @@ export default function Solution() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glitchtune.com' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glitchtune.com/' },
       { '@type': 'ListItem', position: 2, name: 'Solutions', item: 'https://glitchtune.com/solutions' },
       { '@type': 'ListItem', position: 3, name: s.name, item: url },
     ],
@@ -149,6 +149,27 @@ export default function Solution() {
           </div>
         </div>
       </section>
+
+      {s.systems && (
+        <section className="sec sol-calls" data-theme="paper" aria-labelledby="sol-sys-h">
+          <div className="w">
+            <h2 className="h-xl" id="sol-sys-h" data-tune>
+              {s.systems.title}
+            </h2>
+            <p className="lead sol-sys__lead">{s.systems.lead}</p>
+            <ol className="sol-calls__grid sol-sys__grid">
+              {s.systems.items.map(([name, how], i) => (
+                <li className="sol-call" key={name}>
+                  <span className="data" aria-hidden="true">{`0${i + 1}`}</span>
+                  <h3>{name}</h3>
+                  <p>{how}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="sol-sys__note">{s.systems.note}</p>
+          </div>
+        </section>
+      )}
 
       <section className="sec faq" data-theme="paper" aria-labelledby="sol-faq-h">
         <div className="w g">

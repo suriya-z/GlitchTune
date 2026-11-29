@@ -20,7 +20,7 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glitchtune.com' },
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glitchtune.com/' },
             { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://glitchtune.com/blog' },
             { '@type': 'ListItem', position: 3, name: 'Why Businesses Still Lose Customers After Missed Calls', item: 'https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls' },
           ],

@@ -19,6 +19,7 @@ const CompareVoiceAgentsVsCallCenters = page('/compare/ai-voice-agents-vs-call-c
 const CompareReceptionistVsAnsweringService = page('/compare/ai-receptionist-vs-answering-service', () => import('./pages/CompareReceptionistVsAnsweringService'));
 const Blog = page('/blog', () => import('./pages/Blog'));
 const BlogMissedCalls = page('/blog/why-businesses-still-lose-customers-after-missed-calls', () => import('./pages/BlogMissedCalls'));
+const BlogSmallBusinessGuide = page('/blog/ai-phone-agent-for-small-business', () => import('./pages/BlogSmallBusinessGuide'));
 const Pricing = page('/pricing', () => import('./pages/Pricing'));
 const Solutions = page('/solutions', () => import('./pages/Solutions'));
 // every solution is the same page, found by its address
@@ -80,6 +81,7 @@ function App() {
           <Route path="/compare/ai-receptionist-vs-answering-service" element={<Inner><CompareReceptionistVsAnsweringService onCtaClick={openContact} /></Inner>} />
           <Route path="/blog" element={<Inner><Blog onCtaClick={openContact} /></Inner>} />
           <Route path="/blog/why-businesses-still-lose-customers-after-missed-calls" element={<Inner><BlogMissedCalls onCtaClick={openContact} /></Inner>} />
+          <Route path="/blog/ai-phone-agent-for-small-business" element={<Inner><BlogSmallBusinessGuide onCtaClick={openContact} /></Inner>} />
           <Route path="/solutions" element={<Shell><Solutions onCtaClick={openContact} /></Shell>} />
           {solutionPages.map(({ path, Page }) => (
             <Route key={path} path={path} element={<Shell><Page onCtaClick={openContact} /></Shell>} />

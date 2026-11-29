@@ -1,4 +1,5 @@
 const TARGET_SAMPLE_RATE = 44100;
+// Must match BUFFER_SIZE in public/pcm-processor.js.
 const BUFFER_SIZE = 4096;
 
 export function createAudioPlayer(sampleRate = TARGET_SAMPLE_RATE) {
@@ -105,37 +106,6 @@ function float32ToInt16Base64(float32: Float32Array): string {
   return btoa(binary);
 }
 
-const WORKLET_PROCESSOR_CODE = `
-class PCMProcessor extends AudioWorkletProcessor {
-  constructor() {
-    super();
-    this._buffer = new Float32Array(0);
-    this._bufferSize = ${BUFFER_SIZE};
-  }
-
-  process(inputs) {
-    const input = inputs[0];
-    if (!input || !input[0] || input[0].length === 0) return true;
-
-    const channelData = input[0];
-
-    const newBuffer = new Float32Array(this._buffer.length + channelData.length);
-    newBuffer.set(this._buffer);
-    newBuffer.set(channelData, this._buffer.length);
-    this._buffer = newBuffer;
-
-    while (this._buffer.length >= this._bufferSize) {
-      const chunk = this._buffer.slice(0, this._bufferSize);
-      this._buffer = this._buffer.slice(this._bufferSize);
-      this.port.postMessage({ audioData: chunk });
-    }
-
-    return true;
-  }
-}
-
-registerProcessor('pcm-processor', PCMProcessor);
-`;
 
 export async function createMicCapture(
   onAudioData: (base64: string) => void
@@ -157,12 +127,8 @@ export async function createMicCapture(
   let useWorklet = true;
 
   try {
-    const blob = new Blob([WORKLET_PROCESSOR_CODE], {
-      type: "application/javascript",
-    });
-    const url = URL.createObjectURL(blob);
-    await audioContext.audioWorklet.addModule(url);
-    URL.revokeObjectURL(url);
+    // served as a file so the CSP's script-src 'self' covers it (blob: URLs would need their own allowance)
+    await audioContext.audioWorklet.addModule('/pcm-processor.js');
 
     sourceNode = audioContext.createMediaStreamSource(stream);
     workletNode = new AudioWorkletNode(audioContext, "pcm-processor");

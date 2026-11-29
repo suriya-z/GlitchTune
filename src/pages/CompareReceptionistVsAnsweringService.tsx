@@ -6,36 +6,36 @@ interface Props {
 
 const features = [
   { name: 'Availability', glitchtune: '24/7/365', competitor: 'Business hours or limited after-hours' },
-  { name: 'Answer Speed', glitchtune: 'Instant (<1 second)', competitor: '3-6 rings average' },
-  { name: 'Cost per Month', glitchtune: 'From $297 a month, 1,000 minutes included', competitor: '$250-1,500+ flat fee' },
-  { name: 'Call Capacity', glitchtune: 'Unlimited simultaneous', competitor: '1-3 receptionists' },
+  { name: 'Answer Speed', glitchtune: 'First ring', competitor: 'Depends on how busy the operators are' },
+  { name: 'Cost per Month', glitchtune: 'From $297 a month, 1,000 minutes included', competitor: 'Varies; usually per minute or per message' },
+  { name: 'Call Capacity', glitchtune: 'Many calls at once', competitor: 'Limited by operators on shift' },
   { name: 'Appointment Booking', glitchtune: 'Real-time calendar sync', competitor: 'Manual entry, delays' },
   { name: 'Caller Context', glitchtune: 'Instant CRM lookup', competitor: 'Script-only, no history' },
   { name: 'Language Support', glitchtune: 'English; more on the Custom plan', competitor: 'English + 1 (if available)' },
-  { name: 'Customization', glitchtune: 'Fully branded voice & logic', competitor: 'Generic script' },
-  { name: 'Message Capture', glitchtune: 'Word-for-word transcript', competitor: 'Paraphrased human notes' },
-  { name: 'Missed Call Rate', glitchtune: '0%', competitor: '8-15% during peaks' },
-  { name: 'Transfer with Context', glitchtune: 'Full conversation summary', competitor: '"Someone called about X"' },
-  { name: 'Holiday/Sick Coverage', glitchtune: 'Automatic, no gaps', competitor: 'Coverage gaps common' },
+  { name: 'Customization', glitchtune: 'Fully branded voice & logic', competitor: 'Your script, read by an operator' },
+  { name: 'Message Capture', glitchtune: 'Word-for-word transcript', competitor: 'Operator notes' },
+  { name: 'Empathy and judgement', glitchtune: 'Follows the rules you set, then hands off', competitor: 'A real person on every call' },
+  { name: 'Transfer with Context', glitchtune: 'Full conversation summary', competitor: 'Message or warm transfer' },
+  { name: 'Holiday/Sick Coverage', glitchtune: 'Automatic, no gaps', competitor: 'Depends on the service’s staffing' },
   { name: 'Intake Forms', glitchtune: 'Dynamic, adaptive questions', competitor: 'Static script' },
 ];
 
 const advantages = [
-  'Never miss a single call, 0% missed rate vs answering services that drop 8-15% during busy periods',
-  'Instant pickup eliminates the 3-6 ring wait that makes callers hang up before anyone answers',
+  'Answers on the first ring, however many calls come in together, so busy periods do not turn into a hold queue',
+  'No wait for a free operator before the caller is helped',
   'Real-time calendar sync means appointments are booked live, not relayed via message hours later',
-  'Unlimited simultaneous calls, no busy signals during peak hours like multi-line answering services',
+  'Many calls at once, so callers do not get a busy signal at peak times',
   'Full CRM integration provides caller history and context that generic operators never have',
   'Additional languages on the Custom plan, without paying for a separate bilingual service',
-  'Every call transcribed word for word, not paraphrased through human interpretation',
-  'Scales from 10 calls/day to 10,000 without contract renegotiation or service degradation',
+  'Every call transcribed word for word, so you read exactly what the caller said',
+  'Grows with your call volume on the same plan, with a published per-minute rate above the included minutes',
 ];
 
 export default function CompareReceptionistVsAnsweringService({ onCtaClick }: Props) {
   return (
     <ComparisonPageLayout
-      title="AI Receptionist vs Answering Service: Why Businesses Are Switching"
-      subtitle="Answering services miss calls, relay garbled messages, and charge premium rates for basic coverage. An AI receptionist answers every call instantly, books appointments in real-time, and costs a fraction of the price."
+      title="AI Receptionist vs Answering Service: Which Fits Your Business"
+      subtitle="What an AI receptionist does better, where a human answering service is still the better fit, and how the costs compare."
       heroKeyword="Comparison"
       competitorName="Answering Service"
       features={features}
@@ -44,17 +44,17 @@ export default function CompareReceptionistVsAnsweringService({ onCtaClick }: Pr
     >
       <section className="mb-20">
         <h2 className="text-white text-3xl md:text-4xl mb-6" data-d="">
-          The answering service problem
+          What changes when the phone is answered by software
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            Answering services were a reasonable solution 20 years ago. A real person answers your phone, takes a message, and relays it to you. Simple. But the reality in 2026 is far less appealing: shared operators juggling dozens of clients, generic scripts that frustrate callers, messages that arrive hours late, and coverage gaps that cost you business.
+            An answering service puts a real person on your line. They answer with your greeting, follow the script you give them and pass the message on. For many businesses that works well. The limits show up when calls need action rather than a message: a booking that has to land in the calendar, a reschedule, a question the script does not cover.
           </p>
           <p>
-            The typical answering service operator handles 60-80 clients simultaneously. When your caller reaches them, they're reading from a one-size-fits-all script with no knowledge of your business, your client's history, or the context of the call. The result is a robotic, impersonal experience that often leaves callers feeling worse than voicemail would have.
+            Operators usually answer for many businesses, so how much they know about yours depends on the script and the notes you keep up to date. How fast they pick up depends on how many calls are coming in at that moment.
           </p>
           <p>
-            An AI receptionist from Glitchtune knows your business inside out. It accesses your calendar in real-time, pulls up caller history from your CRM, asks intelligent follow-up questions based on the reason for calling, and resolves most inquiries without any human involvement. Callers get a personalized, competent experience, not a script reader who says "I'll pass that along."
+            An AI receptionist from Glitchtune works from your own business information. It reads your calendar, can look up callers in your CRM, asks follow-up questions based on the reason for the call and handles routine requests on the spot. What it cannot do is use human judgement outside the rules you set, which is why it hands those calls to a person.
           </p>
         </div>
       </section>
@@ -65,7 +65,7 @@ export default function CompareReceptionistVsAnsweringService({ onCtaClick }: Pr
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            Traditional answering services take messages. That's their ceiling. When a patient calls to reschedule, the service writes it down and hopes someone reads it before the original appointment time. When a prospect calls asking about pricing, they get "someone will call you back", by which point they've already called your competitor.
+            Many answering services take messages, and some can book into a calendar for you. When the service only relays, a patient who calls to reschedule waits until someone reads the message, and a prospect asking about pricing waits for a call back.
           </p>
           <p>
             Glitchtune's AI receptionist doesn't just relay, it resolves. It checks your live calendar and rebooks the patient on the spot. It answers pricing questions from your approved knowledge base. It qualifies the lead with intelligent questions and books a meeting directly on your sales team's calendar. The caller hangs up satisfied, with their need met.
@@ -73,7 +73,7 @@ export default function CompareReceptionistVsAnsweringService({ onCtaClick }: Pr
         </div>
 
         <div className="mt-8 bg-night-1 border border-line rounded-none p-6">
-          <h3 className="text-white text-lg font-semibold mb-4">What Glitchtune resolves that answering services can't</h3>
+          <h3 className="text-white text-lg font-semibold mb-4">What Glitchtune does during the call</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {[
               'Book, reschedule, and cancel appointments in real-time',
@@ -82,7 +82,7 @@ export default function CompareReceptionistVsAnsweringService({ onCtaClick }: Pr
               'Route calls intelligently based on urgency and department',
               'Send confirmation texts and emails automatically',
               'Process intake forms with adaptive questioning',
-              'Provide after-hours emergency triage',
+              'Send after-hours emergencies to the person on call',
               'Capture detailed notes with a full transcript of every call',
             ].map((item) => (
               <div key={item} className="flex items-start gap-2">
@@ -96,19 +96,46 @@ export default function CompareReceptionistVsAnsweringService({ onCtaClick }: Pr
 
       <section className="mb-20">
         <h2 className="text-white text-3xl md:text-4xl mb-6" data-d="">
-          The cost comparison that ends the debate
+          How the costs compare
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            A mid-tier answering service charges $300-800 per month for 100-200 minutes. Go over? Expect $1.50-2.50 per additional minute. Need after-hours? Add $200+. Need bilingual? Add another $150. Need appointment booking? Many services charge extra or simply can't do it.
+            Answering services price in different ways: per minute, per call or per message, sometimes with extra charges for after-hours, other languages or booking. Prices vary a lot between services, so compare quotes for your own call volume.
           </p>
           <p>
-            Glitchtune's AI receptionist starts at $297 a month with 1,000 minutes included. Extra minutes cost $0.42 on Starter, $0.28 on Growth and $0.19 on Scale, a fraction of a typical answering service's overage rate. After-hours coverage and appointment booking come with every plan, CRM sync comes with Growth and above, and additional languages are available on the Custom plan.
+            Glitchtune's AI receptionist starts at $297 a month with 1,000 minutes included, plus a one-time setup fee. Extra minutes cost $0.42 on Starter, $0.28 on Growth and $0.19 on Scale. After-hours coverage and appointment booking come with every plan, CRM sync comes with Growth and above, and additional languages are available on the Custom plan.
           </p>
           <p>
-            More importantly, consider the revenue impact. An answering service that misses 10% of calls and delays action on the rest is costing you leads and appointments every single day. An AI receptionist that answers instantly, books immediately, and never misses a call converts that lost revenue into captured business.
+            The price is only half of it. Count what happens to the calls themselves: how many get booked on the spot, how many wait for a call back, and how many callers hang up while they wait.
           </p>
         </div>
+      </section>
+
+      <section className="mb-20">
+        <h2 className="text-white text-3xl md:text-4xl mb-6" data-d="">
+          When a human answering service is the better fit
+        </h2>
+        <p className="text-ink-2 text-base leading-relaxed mb-8">
+          An AI receptionist is not the right answer for every phone line. A person on the other end is often the better choice when:
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {[
+            { title: 'Callers are upset or in distress', desc: 'Crisis lines, funeral homes, bereavement calls and other calls where warmth and patience matter more than speed.' },
+            { title: 'Most calls need judgement', desc: 'When nearly every call is an exception that cannot be written down as rules, a trained person handles it better.' },
+            { title: 'You get very few calls', desc: 'If the phone rings a few times a week, a service that charges per call or per message may cost less than any monthly plan.' },
+            { title: 'Your callers expect a person', desc: 'Some client bases would hang up on any automated voice. If that is yours, start with a person.' },
+            { title: 'A rule requires a live person', desc: 'Some industries, contracts or regulators require certain calls to be answered by a human. Check yours first.' },
+            { title: 'Nothing to connect to', desc: 'If you only need messages passed on and have no calendar or CRM to book into, much of what an AI receptionist adds goes unused.' },
+          ].map((item) => (
+            <div key={item.title} className="bg-night-1 border border-line rounded-none p-5">
+              <h3 className="text-white text-sm font-semibold mb-2">{item.title}</h3>
+              <p className="text-ink-2 text-sm leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-ink-2 text-base leading-relaxed mt-8">
+          Plenty of businesses use both: the AI receptionist for bookings, routine questions and the overflow, and people for the calls that need them. If you are unsure, test a free agent on your own calls before you decide.
+        </p>
       </section>
 
       <section className="mb-20">

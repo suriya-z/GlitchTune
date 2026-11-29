@@ -2783,6 +2783,22 @@ html:not(.motion) .band:not(.is-shown) {
   letter-spacing: -0.035em;
   font-variation-settings: 'wdth' 104, 'wght' 720;
 }
+.sol-sys__lead {
+  max-width: 60ch;
+  margin-top: 1rem;
+}
+.sol-sys__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.sol-sys__grid .sol-call p {
+  max-width: 42ch;
+}
+.sol-sys__note {
+  max-width: 62ch;
+  margin-top: 1.5rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}
 .sol-call p {
   max-width: 30ch;
   margin-top: 0.6rem;

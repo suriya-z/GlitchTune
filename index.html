@@ -10,7 +10,7 @@
     <meta property="og:title" content="Done-for-You AI Voice Agents, from $297 a Month | Glitchtune" />
     <meta property="og:description" content="Done-for-you AI voice agents that answer, book and follow up on every business call. From $297 a month, and you test a free agent on real calls first." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://glitchtune.com" />
+    <meta property="og:url" content="https://glitchtune.com/" />
     <meta property="og:site_name" content="Glitchtune" />
     <meta property="og:image" content="https://glitchtune.com/og.png" />
     <meta property="og:image:width" content="1200" />
@@ -22,25 +22,11 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0a0a0a" />
-    <script>
-      // Motion always plays, whatever the device's reduced-motion setting. `?motion=off` hands control back to the
-      // device setting in this browser, `?motion=on` restores always-on.
-      (function () {
-        var d = document.documentElement, force = true;
-        try {
-          if (/[?&]motion=on/.test(location.search)) localStorage.setItem('motion', 'on');
-          if (/[?&]motion=off/.test(location.search)) localStorage.setItem('motion', 'off');
-          force = localStorage.getItem('motion') !== 'off';
-        } catch (e) {}
-        window.__MOTION__ = force;
-        d.classList.add('js');
-        if (force || !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
-      })();
-    </script>
+    <script src="/motion.js"></script>
     <link rel="preload" href="/fonts/archivo-100_900-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/src/index.css">
     <title>Done-for-You AI Voice Agents, from $297 a Month | Glitchtune</title>
-    <link rel="canonical" href="https://glitchtune.com" />
+    <link rel="canonical" href="https://glitchtune.com/" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -100,6 +86,6 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script>setTimeout(function(){var s=document.createElement('script');s.src='https://r2.leadsy.ai/tag.js';s.dataset.pid='lMx1Z6LfHqCEZeqi';s.dataset.version='062024';document.head.appendChild(s)},3000)</script>
+    <script src="/leadsy.js" defer></script>
   </body>
 </html>

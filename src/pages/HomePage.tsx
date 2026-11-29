@@ -11,7 +11,7 @@ const CallOverlay = lazy(() => import('../components/CallOverlay'));
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glitchtune.com' }],
+  itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glitchtune.com/' }],
 };
 
 const byLine = (slug: string) => industries.find((i) => i.slug === slug)!;

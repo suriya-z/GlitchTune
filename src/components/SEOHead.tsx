@@ -58,10 +58,10 @@ export default function SEOHead({
     return () => {
       document.title = 'Done-for-You AI Voice Agents, from $297 a Month | Glitchtune';
       setMeta('description', 'Done-for-you AI voice agents that answer, book and follow up on every business call. From $297 a month, and you test a free agent on real calls first.');
-      setLink('canonical', 'https://glitchtune.com');
+      setLink('canonical', 'https://glitchtune.com/');
       setMeta('og:title', 'Done-for-You AI Voice Agents, from $297 a Month | Glitchtune', 'property');
       setMeta('og:description', 'Done-for-you AI voice agents that answer, book and follow up on every business call. From $297 a month, and you test a free agent on real calls first.', 'property');
-      setMeta('og:url', 'https://glitchtune.com', 'property');
+      setMeta('og:url', 'https://glitchtune.com/', 'property');
     };
   }, [title, description, canonical, ogTitle, ogDescription, ogType, ogImage]);
 

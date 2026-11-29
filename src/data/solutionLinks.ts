@@ -13,6 +13,7 @@ const link = (kind: SolutionKind, slug: string, name: string, line: string): Sol
 
 export const industryLinks = [
   link('industry', 'healthcare', 'Healthcare', 'Visits booked, moved and reminded'),
+  link('industry', 'dental', 'Dental practices', 'Cleanings, recalls and emergencies'),
   link('industry', 'real-estate', 'Real estate', 'Enquiries qualified, viewings booked'),
   link('industry', 'restaurants', 'Restaurants', 'Orders and tables, taken by phone'),
   link('industry', 'automotive', 'Automotive', 'Service bays and test drives filled'),

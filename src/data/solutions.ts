@@ -18,6 +18,8 @@ type Detail = {
   done: [system: string, change: string][];
   handoff: string;
   faq: [q: string, a: string][];
+  /** practice software the page names: what connecting to it really takes */
+  systems?: { title: string; lead: string; items: [name: string, how: string][]; note: string };
 };
 export type Solution = SolutionLink & Detail;
 
@@ -48,6 +50,43 @@ const detail: Record<string, Detail> = {
       ['Is the agent HIPAA compliant?', 'That depends on how the deployment is set up and on the agreements in place. Before launch we review your HIPAA requirements with you, including whether you need a Business Associate Agreement. Patient information is encrypted at rest and in transit.'],
       ['Does the agent give medical advice?', 'No. It books, moves and reminds, and answers front desk questions. Clinical questions go to your staff under the escalation rules you set.'],
     ],
+  },
+  dental: {
+    title: 'AI voice agents for dental practices',
+    lead: 'An agent that answers the practice phone, books cleanings and new-patient exams, calls patients who are due for recall and gets dental emergencies to a person fast.',
+    callsTitle: 'The calls a dental practice gets',
+    calls: [
+      ['New patients', 'Name, contact details, insurance carrier and the reason for the visit, then the first open exam slot.'],
+      ['Cleanings and recalls', 'It calls patients who are due and books them while they are on the line.'],
+      ['Moves and cancellations', 'The visit moves to a time that suits the patient and the old chair time opens up again.'],
+      ['Front desk questions', 'Hours, location, parking, the insurance plans you accept and what to bring.'],
+    ],
+    desk: 'Practice line',
+    talk: [
+      ['agent', 'Hi Daniel, this is Bright Smile Dental. You are due for your six-month cleaning. Can I find you a time?'],
+      ['caller', 'Sure. Anything early next week?'],
+      ['agent', 'Tuesday at 9 AM with Maria is open. You are booked, and I have texted you the details.'],
+    ],
+    done: [
+      ['Schedule', 'Cleaning, Tue 9 AM'],
+      ['Recall list', 'Marked as booked'],
+      ['Text message', 'Confirmation sent'],
+    ],
+    handoff: 'Pain, swelling, bleeding, a knocked-out tooth and any clinical question go straight to your team or the dentist on call.',
+    faq: [
+      ['Does it work with Dentrix, Open Dental or Eaglesoft?', 'It depends on the system and your setup. Open Dental has a documented API. Dentrix connects through Henry Schein One’s partner programs. Eaglesoft has no public API. We check your own system before you sign anything, and if a direct link is not possible the agent sends booking requests to your front desk to confirm.'],
+      ['Can it answer insurance questions?', 'It can tell callers which plans you accept and take down their carrier and member details. Coverage and cost questions for a specific treatment go to your team.'],
+    ],
+    systems: {
+      title: 'Your practice software',
+      lead: 'What connecting the agent to each system really takes. We only call a system connected once it works with your own practice’s schedule.',
+      items: [
+        ['Open Dental', 'Open Dental publishes an API for approved developers. Once your office turns on API access, the agent can read open slots and book appointments into your schedule.'],
+        ['Dentrix', 'Henry Schein One opens Dentrix to outside software through its partner programs: the Dentrix Developer Program for Dentrix, and API Exchange for Dentrix Ascend. What the agent can do depends on your edition and on approval, so we confirm it with you first.'],
+        ['Eaglesoft', 'Patterson does not publish an open API for Eaglesoft. Whether the agent can write to your schedule depends on your version and how it is hosted. We check that before we quote.'],
+      ],
+      note: 'If a direct connection is not possible, the agent takes the booking request with the patient’s preferred times and sends it to your front desk, and tells the patient the practice will confirm.',
+    },
   },
   'real-estate': {
     title: 'AI voice agents for real estate',

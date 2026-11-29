@@ -58,8 +58,8 @@ const routes = [
   {
     path: '/compare/ai-receptionist-vs-answering-service',
     lastmod: '2026-11-29',
-    title: 'AI Receptionist vs Answering Service — Why Businesses Are Switching | Glitchtune',
-    description: 'Compare Glitchtune vs Answering Service: Answering services miss calls, relay garbled messages, and charge premium rates. An AI receptionist answers every call instantly.',
+    title: 'AI Receptionist vs Answering Service: Which Fits Your Business | Glitchtune',
+    description: 'Compare Glitchtune vs Answering Service: What an AI receptionist does better, where a human answering service is still the better fit, and how the costs compare.',
   },
   {
     path: '/blog',
@@ -73,6 +73,12 @@ const routes = [
     description: "Most businesses never realize how many opportunities disappear between 'we missed your call' and the customer moving on. Here's what's actually happening.",
   },
   {
+    path: '/blog/ai-phone-agent-for-small-business',
+    lastmod: '2026-11-29',
+    title: 'AI Phone Agent for Small Business: A Buyer’s Guide | Glitchtune',
+    description: 'What an AI phone agent does for a small business, what it costs, what to check before you buy, and when it is not the right fit.',
+  },
+  {
     path: '/solutions',
     lastmod: '2026-11-28',
     title: "AI voice agent solutions | Glitchtune",
@@ -83,6 +89,12 @@ const routes = [
     lastmod: '2026-11-29',
     title: "AI voice agents for healthcare | Glitchtune",
     description: "An agent that answers the clinic phone, books and moves visits, and reminds patients the day before. Every change lands in your calendar while the caller is still on the line.",
+  },
+  {
+    path: '/solutions/dental',
+    lastmod: '2026-11-29',
+    title: "AI voice agents for dental practices | Glitchtune",
+    description: "An agent that answers the practice phone, books cleanings and new-patient exams, calls patients who are due for recall and gets dental emergencies to a person fast.",
   },
   {
     path: '/solutions/real-estate',

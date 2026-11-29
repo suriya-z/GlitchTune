@@ -9,10 +9,18 @@ interface Props {
 
 const posts = [
   {
+    slug: '/blog/ai-phone-agent-for-small-business',
+    title: 'AI Phone Agent for Small Business: A Buyer\u2019s Guide',
+    excerpt: 'What an AI phone agent does for a small business, what it costs, what to check before you buy, and when it is not the right fit.',
+    date: '2026-11-29',
+    readTime: '8 min read',
+    category: 'Buyer\u2019s Guide',
+  },
+  {
     slug: '/blog/why-businesses-still-lose-customers-after-missed-calls',
     title: 'Why Businesses Still Lose Customers After the First Missed Call',
     excerpt: "Most businesses never realize how many opportunities disappear between 'we missed your call' and the customer moving on.",
-    date: '2025-11-15',
+    date: '2026-05-19',
     readTime: '7 min read',
     category: 'Customer Experience',
   },
@@ -32,7 +40,7 @@ export default function Blog({ onCtaClick }: Props) {
     publisher: {
       '@type': 'Organization',
       name: 'Glitchtune',
-      url: 'https://glitchtune.com',
+      url: 'https://glitchtune.com/',
     },
   };
 
@@ -40,7 +48,7 @@ export default function Blog({ onCtaClick }: Props) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glitchtune.com' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glitchtune.com/' },
       { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://glitchtune.com/blog' },
     ],
   };
