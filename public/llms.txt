@@ -1,27 +1,63 @@
 # Glitchtune
 
-> AI voice agents that handle inbound and outbound customer calls like real humans. Built for businesses that need 24/7 coverage without hiring more staff.
+> Glitchtune builds and runs AI voice agents that answer and make phone calls for businesses: booking appointments, qualifying leads, answering routine questions and handing harder calls to a person with the conversation so far. Agents work around the clock and are usually live two to four weeks after kickoff; appointment booking alone can go live in under a week.
+
+Every plan works in English. Additional languages are available on the Custom plan. Prices are in US dollars.
+
+## Pricing
+
+- [Pricing](https://glitchtune.com/pricing): Plans, included minutes and a call volume calculator.
+- Starter: $297 a month plus $997 one-time setup. 1,000 minutes included, $0.42 per extra minute. One inbound agent with calendar booking and basic training. For solo operators, clinics and coaches.
+- Growth: $697 a month plus $2,497 one-time setup. 4,000 minutes included, $0.28 per extra minute. Inbound and outbound agent, full sales agent, CRM sync and priority support. For growing businesses, e-commerce and real estate.
+- Scale: $1,497 a month plus $4,997 one-time setup. 10,000 minutes included, $0.19 per extra minute. Multi-agent system, custom call flows and a dedicated success manager. For call centers and high-volume teams.
+- Custom: Quoted to your volume. Multi-language, multi-channel or white-label.
 
 ## Services
 
-- [AI Voice Agent Services](https://glitchtune.com/ai-voice-agent-services): Conversational AI that answers instantly, qualifies leads, and handles thousands of concurrent calls. Built for teams that need scale without sacrificing quality.
-- [AI Phone Agent](https://glitchtune.com/ai-phone-agent): An AI phone agent that picks up, qualifies, books, and follows up — inbound and outbound, around the clock, without scripts or hold music.
-- [AI Receptionist](https://glitchtune.com/ai-receptionist): An AI receptionist that answers every call instantly, books appointments, routes inquiries, and never takes a break.
-- [AI Call Automation](https://glitchtune.com/ai-call-automation): AI call automation that handles routing, follow-ups, and workflows so your team focuses on calls that actually need a human.
-- [Conversational AI Services](https://glitchtune.com/conversational-ai-services): Beyond chatbots and IVR menus. Conversational AI that understands context, remembers the thread, and resolves issues across voice and text.
+- [AI Voice Agent Services](https://glitchtune.com/ai-voice-agent-services): How Glitchtune designs, connects, tests and launches a voice agent for inbound and outbound calls.
+- [AI Phone Agent](https://glitchtune.com/ai-phone-agent): An agent that picks up, qualifies, books and follows up on your business line, inbound and outbound.
+- [AI Receptionist](https://glitchtune.com/ai-receptionist): An agent that answers every call, books appointments into your calendar, takes messages and routes urgent calls.
+- [AI Call Automation](https://glitchtune.com/ai-call-automation): Automating repetitive calls such as order status, account changes, scheduling and payments, so your team handles the calls that need a person.
+- [Conversational AI Services](https://glitchtune.com/conversational-ai-services): Conversational AI that keeps context across a call and answers from your own business data, across voice and text.
+
+## Solutions by industry
+
+- [All solutions](https://glitchtune.com/solutions): Every industry and kind of call, each with a sample call and what it leaves in your systems.
+- [Healthcare](https://glitchtune.com/solutions/healthcare): Books and moves visits, reminds patients the day before and answers front desk questions. Clinical questions go to your staff.
+- [Real estate](https://glitchtune.com/solutions/real-estate): Picks up property enquiries, asks about budget and area, and books viewings.
+- [Restaurants](https://glitchtune.com/solutions/restaurants): Takes phone orders and table bookings through the rush.
+- [Automotive](https://glitchtune.com/solutions/automotive): Books service, reserves loaner cars and calls customers whose service is due.
+- [Travel and hospitality](https://glitchtune.com/solutions/hospitality): Takes reservations, answers guest requests and handles changes at any hour.
+- [Financial services](https://glitchtune.com/solutions/financial-services): Answers routine calls, gives application status and books advisor meetings. Advice goes to your team.
+- [Insurance](https://glitchtune.com/solutions/insurance): Starts quotes, logs new claims and tells callers where their claim stands.
+- [Retail and e-commerce](https://glitchtune.com/solutions/retail): Order status, returns, stock questions and delivery problems.
+- [Home services](https://glitchtune.com/solutions/home-services): Takes job details, books visits and sends emergencies to whoever is on call.
+- [Law firms](https://glitchtune.com/solutions/legal): Answers new client calls, asks your intake questions and books consultations. Advice stays with your lawyers.
+- [Recruiting](https://glitchtune.com/solutions/recruiting): Calls applicants, asks screening questions and books interviews.
+- [Logistics](https://glitchtune.com/solutions/logistics): Shipment status, missed delivery rebooking and pickup slot confirmation.
+
+## Use cases
+
+- [Inbound calls](https://glitchtune.com/use-cases/inbound-calls): Picks up every call, works out what the caller needs and handles it or hands it to the right person.
+- [Outbound calls](https://glitchtune.com/use-cases/outbound-calls): Reminders, follow-ups, call-backs and renewals, worked through from your list.
+- [Appointment scheduling](https://glitchtune.com/use-cases/appointment-scheduling): Books, moves and cancels appointments and writes each change into your calendar during the call.
+- [Lead qualification](https://glitchtune.com/use-cases/lead-qualification): Asks the questions your sales team cares about and books the leads worth a meeting.
+- [Customer support](https://glitchtune.com/use-cases/customer-support): Solves routine support calls and hands the hard ones to your team with notes.
+- [After-hours calls](https://glitchtune.com/use-cases/after-hours): Answers nights, weekends and holidays, and sends urgent calls to the person on call.
 
 ## Comparisons
 
-- [AI Voice Agents vs Call Centers](https://glitchtune.com/compare/ai-voice-agents-vs-call-centers): Traditional call centers are expensive and inconsistent. AI voice agents deliver 24/7 coverage with zero hold times, on a monthly plan priced by the minute.
-- [AI Receptionist vs Answering Service](https://glitchtune.com/compare/ai-receptionist-vs-answering-service): Answering services miss calls and charge premium rates. An AI receptionist answers every call instantly at a predictable monthly cost.
+- [AI voice agents vs call centers](https://glitchtune.com/compare/ai-voice-agents-vs-call-centers): Coverage, hold times, go-live time and per-minute pricing compared with a staffed call center.
+- [AI receptionist vs answering service](https://glitchtune.com/compare/ai-receptionist-vs-answering-service): Booking, call capacity, transcripts and per-minute pricing compared with a traditional answering service.
 
 ## Resources
 
-- [FAQ](https://glitchtune.com/faq): Pricing, setup time, integrations, compliance, and what happens when the AI gets stuck.
-- [Blog: Why Businesses Lose Customers After Missed Calls](https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls): Many callers who reach voicemail never call back. Here's what's actually happening.
+- [FAQ](https://glitchtune.com/faq): Setup time, languages, integrations, data security, HIPAA and GDPR, and what happens when the agent cannot handle a call.
+- [Blog](https://glitchtune.com/blog): Articles on phone operations and AI voice agents.
+- [Why businesses still lose customers after the first missed call](https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls): What happens to callers who reach voicemail, and how an agent that answers every call changes it.
 
 ## Contact
 
 - Email: 303suriya@gmail.com
 - Phone: +1 (205) 964-1201
-- Website: https://glitchtune.com
+- Website: https://glitchtune.com/

@@ -252,3 +252,11 @@ writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`
 );
 console.log(`Generated sitemap.xml with ${entries.length} URLs.`);
+
+const known = new Set(['/', ...routes.map((r) => r.path)]);
+const llms = readFileSync(join(distDir, 'llms.txt'), 'utf-8');
+const llmsLinks = [...llms.matchAll(/\]\(https:\/\/glitchtune\.com([^)]*)\)/g)].map((m) => m[1] || '/');
+const broken = llmsLinks.filter((p) => !known.has(p));
+if (broken.length) throw new Error(`llms.txt links to pages that do not exist: ${broken.join(', ')}`);
+if (llms.includes('\u2014')) throw new Error('llms.txt contains an em dash');
+console.log(`Checked ${llmsLinks.length} llms.txt links.`);
