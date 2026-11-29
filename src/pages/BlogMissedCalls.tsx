@@ -279,7 +279,7 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
               headline: 'Why Businesses Still Lose Customers After the First Missed Call',
               description: 'Most businesses never realize how many opportunities disappear between "we missed your call" and the customer moving on.',
               author: { '@type': 'Organization', name: 'Glitchtune' },
-              publisher: { '@type': 'Organization', name: 'Glitchtune', logo: { '@type': 'ImageObject', url: 'https://glitchtune.com/favicon.svg' } },
+              publisher: { '@type': 'Organization', name: 'Glitchtune', logo: { '@type': 'ImageObject', url: 'https://glitchtune.com/apple-touch-icon.png', width: 180, height: 180 } },
               datePublished: '2026-05-19',
               dateModified: '2026-05-19',
               mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls' },

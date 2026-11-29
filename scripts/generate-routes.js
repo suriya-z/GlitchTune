@@ -193,6 +193,15 @@ for (const route of routes) {
     `<meta property="og:url" content="https://glitchtune.com${route.path}"`
   );
 
+  const pageUrl = `https://glitchtune.com${route.path}`;
+  const pageName = route.title.replace(/ \| Glitchtune$/, '').replace(/"/g, '\\"');
+  const webPage = /\{"@type": "WebPage", "@id": "[^"]*", "url": "[^"]*", "name": "[^"]*",/;
+  if (!webPage.test(html)) throw new Error('WebPage node not found in index.html structured data');
+  html = html.replace(
+    webPage,
+    `{"@type": "WebPage", "@id": "${pageUrl}#webpage", "url": "${pageUrl}", "name": "${pageName}",`
+  );
+
   const outDir = join(distDir, route.path);
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, 'index.html'), html);

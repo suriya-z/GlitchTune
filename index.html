@@ -44,12 +44,15 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
+      "@graph": [
+    {
       "@type": "ProfessionalService",
+      "@id": "https://glitchtune.com/#organization",
       "name": "Glitchtune",
       "description": "Glitchtune builds and deploys human-like AI voice agents that automate inbound and outbound calls for businesses across 12+ industries.",
-      "url": "https://glitchtune.com",
-      "logo": "https://glitchtune.com/favicon.svg",
-      "foundingDate": "2025-01-01",
+      "url": "https://glitchtune.com/",
+      "logo": {"@type": "ImageObject", "url": "https://glitchtune.com/apple-touch-icon.png", "width": 180, "height": 180},
+      "image": "https://glitchtune.com/og.png",
       "areaServed": [
         {"@type": "Country", "name": "United States"},
         {"@type": "Country", "name": "Canada"},
@@ -74,31 +77,23 @@
         "contactType": "sales"
       },
       "knowsAbout": ["Voice AI", "Conversational AI", "Call Center Automation", "AI Voice Agents", "Natural Language Processing"]
-    }
-    </script>
-    <script type="application/ld+json">
+    },
     {
-      "@context": "https://schema.org",
       "@type": "WebSite",
+      "@id": "https://glitchtune.com/#website",
       "name": "Glitchtune",
-      "url": "https://glitchtune.com",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://glitchtune.com/?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": "AI Voice Systems for Inbound & Outbound Customer Calls",
+      "url": "https://glitchtune.com/",
+      "publisher": {"@id": "https://glitchtune.com/#organization"}
+    },
+    {"@type": "WebPage", "@id": "https://glitchtune.com/#webpage", "url": "https://glitchtune.com/", "name": "AI Voice Systems for Inbound & Outbound Customer Calls",
+      "isPartOf": {"@id": "https://glitchtune.com/#website"},
+      "about": {"@id": "https://glitchtune.com/#organization"},
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": ["#root h1", "#root header p"]
-      },
-      "url": "https://glitchtune.com"
+      }
+    }
+      ]
     }
     </script>
   </head>
