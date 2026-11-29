@@ -12,13 +12,13 @@
 
 ## Comparisons
 
-- [AI Voice Agents vs Call Centers](https://glitchtune.com/compare/ai-voice-agents-vs-call-centers): Traditional call centers are expensive and inconsistent. AI voice agents deliver 24/7 coverage at 95% lower cost with zero hold times.
+- [AI Voice Agents vs Call Centers](https://glitchtune.com/compare/ai-voice-agents-vs-call-centers): Traditional call centers are expensive and inconsistent. AI voice agents deliver 24/7 coverage with zero hold times, on a monthly plan priced by the minute.
 - [AI Receptionist vs Answering Service](https://glitchtune.com/compare/ai-receptionist-vs-answering-service): Answering services miss calls and charge premium rates. An AI receptionist answers every call instantly at a predictable monthly cost.
 
 ## Resources
 
 - [FAQ](https://glitchtune.com/faq): Pricing, setup time, integrations, compliance, and what happens when the AI gets stuck.
-- [Blog: Why Businesses Lose Customers After Missed Calls](https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls): 85% of callers who reach voicemail never call back. Here's what's actually happening.
+- [Blog: Why Businesses Lose Customers After Missed Calls](https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls): Many callers who reach voicemail never call back. Here's what's actually happening.
 
 ## Contact
 

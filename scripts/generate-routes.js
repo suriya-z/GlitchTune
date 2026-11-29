@@ -43,8 +43,8 @@ const routes = [
   },
   {
     path: '/compare/ai-voice-agents-vs-call-centers',
-    title: 'AI Voice Agents vs Call Centers — 95% Lower Cost, Zero Hold Times | Glitchtune',
-    description: 'Compare Glitchtune vs Traditional Call Center: Traditional call centers are expensive, slow to scale, and inconsistent. AI voice agents deliver 24/7 coverage at 95% lower cost.',
+    title: 'AI Voice Agents vs Call Centers — Lower Cost, Zero Hold Times | Glitchtune',
+    description: 'Compare Glitchtune vs Traditional Call Center: Traditional call centers are expensive, slow to scale, and inconsistent. AI voice agents deliver 24/7 coverage on a monthly plan priced by the minute.',
   },
   {
     path: '/compare/ai-receptionist-vs-answering-service',

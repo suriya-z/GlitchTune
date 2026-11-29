@@ -63,7 +63,7 @@ export default function AIReceptionist({ onCtaClick }: Props) {
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4 mb-10">
           <p>
-            <strong className="text-white">Medical & dental offices:</strong> HIPAA-conscious conversation handling, insurance verification questions, appointment preparation instructions, and emergency triage protocols. Reduces no-shows by 67% through intelligent reminder sequences.
+            <strong className="text-white">Medical & dental offices:</strong> Careful handling of patient information, insurance verification questions, appointment preparation instructions, and emergency triage protocols. Reduces no-shows by 67% through intelligent reminder sequences.
           </p>
           <p>
             <strong className="text-white">Law firms:</strong> Professional intake screening, conflict checks, urgency assessment, and routing to the right attorney or paralegal. Captures case details accurately for follow-up.

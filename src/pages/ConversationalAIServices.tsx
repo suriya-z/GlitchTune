@@ -79,7 +79,7 @@ export default function ConversationalAIServices({ onCtaClick }: Props) {
             { icon: Brain, title: 'Advanced NLU Engine', desc: 'Built on large language models fine-tuned for task-oriented dialogue. Understands nuance, context, implied meaning, and conversational pragmatics: not just keywords and slot filling.' },
             { icon: GitBranch, title: 'Dynamic Dialogue Management', desc: 'Conversations flow naturally without rigid scripts. The system plans multiple steps ahead while remaining flexible enough to handle any direction the user takes the conversation.' },
             { icon: Layers, title: 'Knowledge Grounding', desc: 'Responses are grounded in your actual business data: product catalogs, knowledge bases, policies, and real-time system state. No hallucination, no outdated information.' },
-            { icon: Globe, title: 'Multilingual Intelligence', desc: 'True multilingual capability: not translation layers. The AI reasons natively in 50+ languages with cultural awareness for tone, formality, and conversational norms.' },
+            { icon: Globe, title: 'Multilingual Intelligence', desc: 'On the Custom plan, the AI converses in additional languages with awareness of tone, formality and conversational norms, rather than running through a translation layer.' },
             { icon: Shield, title: 'Guardrails & Compliance', desc: 'Configurable boundaries prevent off-topic conversations, inappropriate responses, or unauthorized actions. Industry-specific compliance modules for healthcare, finance, and legal.' },
             { icon: Zap, title: 'Real-Time Performance', desc: '340ms voice response, 200ms text response. Fast enough that users never feel they are talking to a machine. Latency optimization is built into every layer of the stack.' },
           ].map((item) => (
@@ -144,8 +144,8 @@ export default function ConversationalAIServices({ onCtaClick }: Props) {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
             { metric: '340ms', label: 'Voice latency' },
-            { metric: '94%', label: 'Intent accuracy' },
-            { metric: '50+', label: 'Languages' },
+            { metric: '24/7', label: 'Availability' },
+            { metric: '2-4 wks', label: 'To go live' },
             { metric: '200+', label: 'Integrations' },
           ].map((item) => (
             <div key={item.label} className="bg-night-1 border border-line rounded-none p-5 text-center">

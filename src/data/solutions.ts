@@ -45,7 +45,7 @@ const detail: Record<string, Detail> = {
     ],
     handoff: 'Clinical questions, symptoms and anything urgent go to your staff, with the conversation so far.',
     faq: [
-      ['Is the agent HIPAA compliant?', 'Yes. For healthcare clients we offer HIPAA-compliant deployments with signed BAAs, encrypted handling of patient information, audit logging and access controls.'],
+      ['Is the agent HIPAA compliant?', 'That depends on how the deployment is set up and on the agreements in place. Before launch we review your HIPAA requirements with you, including whether you need a Business Associate Agreement. Patient information is encrypted at rest and in transit.'],
       ['Does the agent give medical advice?', 'No. It books, moves and reminds, and answers front desk questions. Clinical questions go to your staff under the escalation rules you set.'],
     ],
   },

@@ -90,7 +90,7 @@ export default function AICallAutomation({ onCtaClick }: Props) {
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4 mb-10">
           <p>
-            The financial case for AI call automation is compelling at any scale. Consider a mid-size operation handling 5,000 calls per month at an average cost of $7 per call with human agents. Automating just 50% of those calls at $0.10 per automated interaction saves over $17,000 monthly, while improving the caller experience for both automated and human-handled calls.
+            The financial case for AI call automation is compelling at any scale. Human agents are paid by the hour, and Glitchtune is priced by the minute: a monthly plan with 1,000 to 10,000 minutes included, then $0.19 to $0.42 for each extra minute depending on the plan. Because both sides are priced by time, you can compare them with your own call volumes and lengths before you commit, while improving the caller experience for both automated and human-handled calls.
           </p>
           <p>
             But cost reduction is only part of the equation. Automated calls are resolved in seconds rather than minutes, eliminating hold times entirely. Customer satisfaction scores typically increase 15-25% post-implementation because callers get instant resolution without waiting in queue. And human agents, freed from repetitive work, handle complex cases with more patience and creativity.

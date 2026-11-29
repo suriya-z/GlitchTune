@@ -226,7 +226,7 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
                 },
                 {
                   q: 'How quickly can an AI voice agent be deployed?',
-                  a: 'Most businesses go live within 1-2 weeks. The AI is trained on your specific workflows, brand voice, and booking systems, then tested with real scenarios before handling live calls.',
+                  a: 'Most agents are live in two to four weeks, and appointment booking alone can go live in under a week. The AI is trained on your specific workflows, brand voice, and booking systems, then tested with real scenarios before handling live calls.',
                 },
                 {
                   q: 'What happens if the AI can\'t handle a call?',

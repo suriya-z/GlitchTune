@@ -22,7 +22,7 @@ export default function AIPhoneAgent({ onCtaClick }: Props) {
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            Every missed call is a missed opportunity. Research shows that 80% of callers who reach voicemail never call back, and 67% of customers hang up in frustration when they cannot reach a real person. An AI phone agent eliminates this problem entirely by answering every call instantly, 24 hours a day, with the conversational ability of a trained professional.
+            Every missed call is a missed opportunity. Many callers who reach voicemail never leave a message or call back; they simply try the next business. An AI phone agent eliminates this problem entirely by answering every call instantly, 24 hours a day, with the conversational ability of a trained professional.
           </p>
           <p>
             Glitchtune's AI phone agent handles both sides of the conversation, inbound calls from customers seeking support, information, or appointments, and outbound calls for lead nurturing, appointment reminders, surveys, and sales follow-ups. Each interaction is personalized using real-time data from your CRM, ensuring every caller feels recognized and valued.

@@ -7,27 +7,27 @@ interface Props {
 const features = [
   { name: 'Availability', glitchtune: '24/7/365', competitor: 'Business hours' },
   { name: 'Response Time', glitchtune: '<340ms', competitor: '2-8 min hold' },
-  { name: 'Cost per Call', glitchtune: '$0.10-0.30', competitor: '$3.50-8.00' },
+  { name: 'Pricing Model', glitchtune: 'Monthly plan with included minutes, $0.19-0.42 per extra minute', competitor: 'Agent wages or per-call fees' },
   { name: 'Scalability', glitchtune: 'Instant, unlimited', competitor: 'Weeks to hire/train' },
   { name: 'Consistency', glitchtune: '100% script adherence', competitor: 'Variable by agent' },
-  { name: 'Multilingual Support', glitchtune: '50+ languages', competitor: '2-3 languages' },
-  { name: 'Training Time', glitchtune: 'Days', competitor: '4-8 weeks' },
+  { name: 'Languages', glitchtune: 'English; more on the Custom plan', competitor: 'Depends on the staff you hire' },
+  { name: 'Time to Go Live', glitchtune: '2-4 weeks (booking alone under a week)', competitor: 'Hiring and training cycles' },
   { name: 'Agent Burnout', glitchtune: 'None', competitor: '30-45% annual turnover' },
   { name: 'Quality Monitoring', glitchtune: '100% calls analyzed', competitor: '2-5% sampled' },
   { name: 'Peak Volume Handling', glitchtune: 'Auto-scales instantly', competitor: 'Overflow/abandonment' },
-  { name: 'Data Capture Accuracy', glitchtune: '99%+', competitor: '~85%' },
+  { name: 'Data Capture', glitchtune: 'Full transcript of every call', competitor: 'Agent-typed notes' },
   { name: 'After-hours Coverage', glitchtune: 'Included', competitor: '$15-25/hr premium' },
   { name: 'Personalization', glitchtune: 'Real-time CRM lookup', competitor: 'Manual screen lookup' },
   { name: 'Compliance Recording', glitchtune: 'Automatic, 100%', competitor: 'Often partial' },
 ];
 
 const advantages = [
-  'Eliminate $3.50-8.00 per call costs, Glitchtune handles calls at 95% lower cost with no quality trade-off',
+  'Replace per-agent costs with a monthly plan and clear per-minute pricing, with no quality trade-off',
   'Zero hold times means zero abandonment, every caller gets instant service regardless of volume',
-  'No recruitment, training, or retention headaches, deploy in days instead of hiring cycles',
+  'No recruitment, training, or retention headaches, go live in two to four weeks instead of hiring cycles',
   'Handle 10x traffic spikes without planning, auto-scales to any volume instantly',
   'Every single call recorded, transcribed, and analyzed, not a 2% sample',
-  '50+ languages without hiring multilingual staff or paying translation premiums',
+  'Additional languages on the Custom plan, without hiring multilingual staff',
   'Consistent brand voice on every call, no bad days, no off-script moments',
   'Free human agents for high-value work that requires empathy and complex judgment',
 ];
@@ -35,8 +35,8 @@ const advantages = [
 export default function CompareVoiceAgentsVsCallCenters({ onCtaClick }: Props) {
   return (
     <ComparisonPageLayout
-      title="AI Voice Agents vs Call Centers: 95% Lower Cost, Zero Hold Times"
-      subtitle="Traditional call centers are expensive, slow to scale, and inconsistent. AI voice agents deliver 24/7 coverage at 95% lower cost, without sacrificing the human-like experience callers expect."
+      title="AI Voice Agents vs Call Centers: Lower Cost, Zero Hold Times"
+      subtitle="Traditional call centers are expensive, slow to scale, and inconsistent. AI voice agents deliver 24/7 coverage on a monthly plan priced by the minute, without sacrificing the human-like experience callers expect."
       heroKeyword="Comparison"
       competitorName="Traditional Call Center"
       features={features}
@@ -49,13 +49,13 @@ export default function CompareVoiceAgentsVsCallCenters({ onCtaClick }: Props) {
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            The average call center spends $3.50-8.00 per customer interaction. With 30-45% annual agent turnover, businesses are trapped in a cycle of hiring, training, and losing staff, spending $10,000-15,000 per new agent before they handle a single call competently.
+            A call center pays for every agent seat, whether the phones are busy or not. With 30-45% annual agent turnover, businesses are trapped in a cycle of hiring, training, and losing staff, spending $10,000-15,000 per new agent before they handle a single call competently.
           </p>
           <p>
             Meanwhile, customers wait. Average hold times across industries range from 2-8 minutes. During peak periods, that number doubles. Every minute of hold time increases abandonment probability by 5-8%, meaning you're paying premium rates for a service that actively drives customers away.
           </p>
           <p>
-            AI voice agents break this model entirely. With Glitchtune, every call is answered in under 340 milliseconds. There's no hold queue because the system scales instantly to match demand. A call that costs $6.50 with a human agent costs $0.15-0.30 with AI, the same natural conversation, the same issue resolution, at a fraction of the price.
+            AI voice agents break this model entirely. With Glitchtune, every call is answered in under 340 milliseconds. There's no hold queue because the system scales instantly to match demand. Instead of paying per agent, you pay a monthly plan with included minutes, and $0.19 to $0.42 for each extra minute depending on the plan. The same natural conversation, the same issue resolution.
           </p>
         </div>
       </section>
@@ -103,17 +103,17 @@ export default function CompareVoiceAgentsVsCallCenters({ onCtaClick }: Props) {
 
       <section className="mb-20">
         <h2 className="text-white text-3xl md:text-4xl mb-6" data-d="">
-          ROI that's measurable in weeks, not quarters
+          ROI you can work out before you start
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            A 500-call-per-day operation spending $5.50 per call on a traditional call center spends roughly $82,500 per month on call handling alone. With Glitchtune automating 70% of those calls at $0.20 each, the math is immediate: monthly savings of $52,000+ with zero service degradation.
+            Start with your own numbers: how many calls you take a month, how long they last, and what an agent hour costs you. Glitchtune plans include 1,000 to 10,000 minutes a month, and extra minutes cost $0.19 to $0.42 depending on the plan, so the cost of the calls you automate is known before you begin.
           </p>
           <p>
             But cost savings are only the beginning. Zero hold times mean zero abandonment, that's recovered revenue. 24/7 coverage means no missed after-hours calls, that's captured leads your competitors lose. 100% call analysis means you spot trends, issues, and opportunities that 2% sampling never catches.
           </p>
           <p>
-            Most Glitchtune deployments reach positive ROI within 30 days and full payback of setup investment within 60-90 days. Not projected. Measured.
+            Setup is a one-time fee and the monthly plan is fixed, so you can work out your payback period with your own call data before you sign.
           </p>
         </div>
       </section>

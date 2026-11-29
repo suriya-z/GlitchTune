@@ -11,9 +11,9 @@ const features = [
   { name: 'Call Capacity', glitchtune: 'Unlimited simultaneous', competitor: '1-3 receptionists' },
   { name: 'Appointment Booking', glitchtune: 'Real-time calendar sync', competitor: 'Manual entry, delays' },
   { name: 'Caller Context', glitchtune: 'Instant CRM lookup', competitor: 'Script-only, no history' },
-  { name: 'Language Support', glitchtune: '50+ languages', competitor: 'English + 1 (if available)' },
+  { name: 'Language Support', glitchtune: 'English; more on the Custom plan', competitor: 'English + 1 (if available)' },
   { name: 'Customization', glitchtune: 'Fully branded voice & logic', competitor: 'Generic script' },
-  { name: 'Message Accuracy', glitchtune: '99%+ (AI transcription)', competitor: '~80% (human notes)' },
+  { name: 'Message Capture', glitchtune: 'Word-for-word transcript', competitor: 'Paraphrased human notes' },
   { name: 'Missed Call Rate', glitchtune: '0%', competitor: '8-15% during peaks' },
   { name: 'Transfer with Context', glitchtune: 'Full conversation summary', competitor: '"Someone called about X"' },
   { name: 'Holiday/Sick Coverage', glitchtune: 'Automatic, no gaps', competitor: 'Coverage gaps common' },
@@ -26,8 +26,8 @@ const advantages = [
   'Real-time calendar sync means appointments are booked live, not relayed via message hours later',
   'Unlimited simultaneous calls, no busy signals during peak hours like multi-line answering services',
   'Full CRM integration provides caller history and context that generic operators never have',
-  '50+ languages served instantly, no need for specialized bilingual services at premium rates',
-  'Every message transcribed at 99%+ accuracy, not paraphrased through human interpretation',
+  'Additional languages on the Custom plan, without paying for a separate bilingual service',
+  'Every call transcribed word for word, not paraphrased through human interpretation',
   'Scales from 10 calls/day to 10,000 without contract renegotiation or service degradation',
 ];
 
@@ -83,7 +83,7 @@ export default function CompareReceptionistVsAnsweringService({ onCtaClick }: Pr
               'Send confirmation texts and emails automatically',
               'Process intake forms with adaptive questioning',
               'Provide after-hours emergency triage',
-              'Capture detailed notes with 99% transcription accuracy',
+              'Capture detailed notes with a full transcript of every call',
             ].map((item) => (
               <div key={item} className="flex items-start gap-2">
                 <span className="text-amber mt-1 text-xs">&#9679;</span>
@@ -103,7 +103,7 @@ export default function CompareReceptionistVsAnsweringService({ onCtaClick }: Pr
             A mid-tier answering service charges $300-800 per month for 100-200 minutes. Go over? Expect $1.50-2.50 per additional minute. Need after-hours? Add $200+. Need bilingual? Add another $150. Need appointment booking? Many services charge extra or simply can't do it.
           </p>
           <p>
-            Glitchtune's AI receptionist starts at usage-based pricing with no minute caps, no overage charges, and no add-on fees for features. After-hours, multilingual support, appointment booking, CRM integration, and call recording are all included. For a business receiving 50-100 calls per day, the savings typically range from 40-70% versus a comparable answering service, while delivering dramatically better caller experience.
+            Glitchtune's AI receptionist starts at $297 a month with 1,000 minutes included. Extra minutes cost $0.42 on Starter, $0.28 on Growth and $0.19 on Scale, a fraction of a typical answering service's overage rate. After-hours coverage and appointment booking come with every plan, CRM sync comes with Growth and above, and additional languages are available on the Custom plan.
           </p>
           <p>
             More importantly, consider the revenue impact. An answering service that misses 10% of calls and delays action on the rest is costing you leads and appointments every single day. An AI receptionist that answers instantly, books immediately, and never misses a call converts that lost revenue into captured business.
@@ -117,7 +117,7 @@ export default function CompareReceptionistVsAnsweringService({ onCtaClick }: Pr
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {[
-            { title: 'Medical & Dental Offices', desc: 'HIPAA-compliant appointment management, patient intake, and after-hours triage without staffing a full front desk.' },
+            { title: 'Medical & Dental Offices', desc: 'Appointment management, patient intake, and after-hours triage without staffing a full front desk. HIPAA requirements are reviewed with you before launch.' },
             { title: 'Law Firms', desc: 'Confidential client intake, conflict checks, appointment scheduling, and urgent matter routing: 24/7.' },
             { title: 'Home Services', desc: 'Never miss a service call. Book estimates, dispatch technicians, and provide quotes while you\'re on the job.' },
           ].map((item) => (

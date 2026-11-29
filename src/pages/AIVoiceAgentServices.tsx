@@ -41,10 +41,10 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {[
             { icon: Zap, title: '340ms Response Latency', desc: 'Our voice agents respond faster than the average human pause in conversation, eliminating awkward silence and maintaining natural flow.' },
-            { icon: Globe, title: '50+ Languages Supported', desc: 'Deploy multilingual agents that switch between languages mid-conversation, serving global customer bases from a single platform.' },
+            { icon: Globe, title: 'Multi-Language on Custom Plans', desc: 'On the Custom plan, agents speak additional languages and switch between them mid-conversation, serving several markets from one platform.' },
             { icon: Clock, title: '24/7/365 Availability', desc: 'Never miss a call again. Our agents operate around the clock without fatigue, mood fluctuations, or scheduling constraints.' },
             { icon: BarChart3, title: 'Real-Time Analytics', desc: 'Monitor call quality, sentiment trends, resolution rates, and conversion metrics through a comprehensive dashboard updated in real time.' },
-            { icon: Shield, title: 'Enterprise Security', desc: 'SOC 2 compliant infrastructure with end-to-end encryption, PII handling protocols, and configurable data retention policies.' },
+            { icon: Shield, title: 'Enterprise Security', desc: 'End-to-end encryption, PII handling protocols, and configurable data retention policies. Security documentation is available on request.' },
             { icon: Users, title: 'Unlimited Concurrency', desc: 'Handle 10 or 10,000 simultaneous calls with identical quality. Scale instantly for seasonal peaks without provisioning or hiring.' },
           ].map((item) => (
             <div key={item.title} className="bg-night-1 border border-line rounded-none p-6 hover:border-amber/30 transition-colors">
@@ -144,10 +144,10 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
               {[
                 ['Response time', '340ms', '5-30 seconds', '2-5 minutes (queue)'],
                 ['Availability', '24/7/365', '24/7 (limited paths)', 'Shift-dependent'],
-                ['Languages', '50+', '5-10 pre-recorded', 'Hiring-dependent'],
+                ['Languages', 'English; more on Custom plan', 'Pre-recorded menus', 'Hiring-dependent'],
                 ['Scalability', 'Unlimited instant', 'Fixed capacity', 'Weeks to hire/train'],
                 ['Consistency', '100%', 'High (rigid)', 'Variable'],
-                ['Cost per call', '$0.03-0.15', '$0.05-0.10', '$3-12'],
+                ['Pricing', 'Per minute, after included plan minutes', 'Licence or per-port fees', 'Wages per agent hour'],
               ].map(([cap, gt, ivr, human]) => (
                 <tr key={cap} className="border-b border-line">
                   <td className="text-ink-2 py-3 pr-4">{cap}</td>

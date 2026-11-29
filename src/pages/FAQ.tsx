@@ -30,7 +30,7 @@ const faqData: FAQCategory[] = [
       },
       {
         question: 'What languages does Glitchtune support?',
-        answer: 'Glitchtune supports 50+ languages and regional dialects including English, Spanish, Portuguese, French, German, Hindi, Mandarin, Japanese, Arabic, and many more. Our agents can handle multilingual conversations and automatically detect and switch languages mid-call when needed.',
+        answer: 'Every plan works in English. Additional languages, including switching language mid-call, are available on the Custom plan. Tell us which languages your callers speak and we will confirm what we can support before you commit.',
       },
       {
         question: 'Is Glitchtune suitable for small businesses?',
@@ -72,7 +72,7 @@ const faqData: FAQCategory[] = [
       },
       {
         question: 'How accurate is the speech recognition?',
-        answer: 'Our speech recognition achieves 95%+ accuracy across standard accents and environments. It handles background noise, accents, and speech variations through continuous model adaptation. For industry-specific terminology, we fine-tune recognition models on your domain vocabulary.',
+        answer: 'Speech recognition handles background noise, accents and natural speech, and every call is transcribed so you can check exactly what was said. For industry-specific terms, we tune recognition on your vocabulary. We test the agent on calls like yours before it goes live, so you can judge the accuracy yourself.',
       },
     ],
   },
@@ -81,7 +81,7 @@ const faqData: FAQCategory[] = [
     faqs: [
       {
         question: 'How long does deployment take?',
-        answer: 'A standard deployment takes 2-4 weeks from kickoff to live calls. This includes agent design, system integration, voice customization, testing, and gradual rollout. Simple use cases (like appointment booking) can go live in under a week. Complex multi-system integrations may take 4-6 weeks.',
+        answer: 'A standard deployment takes 2-4 weeks from kickoff to live calls. This includes agent design, system integration, voice customization, testing, and gradual rollout. Simple use cases (like appointment booking) can go live in under a week. Complex multi-system integrations sit at the longer end of that range, and we confirm the timeline during discovery.',
       },
       {
         question: 'What systems does Glitchtune integrate with?',
@@ -102,15 +102,15 @@ const faqData: FAQCategory[] = [
     faqs: [
       {
         question: 'Is my data secure with Glitchtune?',
-        answer: 'Yes. We use enterprise-grade encryption (AES-256 at rest, TLS 1.3 in transit), SOC 2 Type II compliant infrastructure, and strict access controls. Call recordings and transcripts are stored in isolated environments with configurable retention policies. We never use your data to train models for other customers.',
+        answer: 'Yes. Data is encrypted at rest and in transit, and access is strictly controlled. Call recordings and transcripts are stored in isolated environments with configurable retention policies. We never use your data to train models for other customers, and we can share our security documentation on request.',
       },
       {
         question: 'Is Glitchtune HIPAA compliant?',
-        answer: 'Yes. For healthcare clients, we offer HIPAA-compliant deployments with signed BAAs, encrypted PHI handling, audit logging, and access controls that meet all regulatory requirements. Our healthcare agents are designed specifically to handle sensitive patient information appropriately.',
+        answer: 'HIPAA compliance depends on how a deployment is set up and on the agreements in place. For healthcare clients we review your requirements before anything goes live, including whether you need a Business Associate Agreement. Patient information is encrypted at rest and in transit, and clinical questions go to your staff.',
       },
       {
         question: 'Does Glitchtune comply with GDPR?',
-        answer: 'Yes. We are fully GDPR compliant with data processing agreements, right-to-erasure support, data portability, and transparent data handling practices. European customer data can be stored in EU data centers upon request.',
+        answer: 'If you serve callers in the EU or UK, tell us during discovery. Before launch we walk through where call data is stored, how long it is kept and how it is deleted on request, and agree data processing terms with you.',
       },
     ],
   },
