@@ -1,4 +1,5 @@
-import { readFileSync, writeFileSync, mkdirSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync } from 'fs';
+import { execSync } from 'child_process';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { createServer } from 'http';
@@ -82,75 +83,86 @@ function serveStatic(dir, port) {
   });
 }
 
+// CI caches node_modules, so puppeteer's postinstall (the Chrome download) is skipped on cached builds.
+async function ensureChrome() {
+  const custom = process.env.PUPPETEER_EXECUTABLE_PATH;
+  if (custom) {
+    if (!existsSync(custom)) throw new Error(`PUPPETEER_EXECUTABLE_PATH does not exist: ${custom}`);
+    return;
+  }
+  if (existsSync(await puppeteer.executablePath())) return;
+  console.log('Chrome not found, installing it for puppeteer...');
+  execSync('npx puppeteer browsers install chrome', { stdio: 'inherit' });
+  if (!existsSync(await puppeteer.executablePath())) throw new Error('Chrome install finished but the binary is still missing');
+}
+
+async function renderPage(browser, url) {
+  const page = await browser.newPage();
+  const problems = [];
+  page.on('pageerror', (err) => problems.push(`page error: ${err.message}`));
+  page.on('requestfailed', (req) => {
+    if (req.url().startsWith(url.origin)) problems.push(`request failed: ${req.url()} (${req.failure()?.errorText})`);
+  });
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') console.warn(`  console error on ${url.pathname}: ${msg.text()}`);
+  });
+  await page.evaluateOnNewDocument(() => {
+    window.__PRERENDER__ = true;
+  });
+  await page.goto(url.href, { waitUntil: 'networkidle0', timeout: 30000 });
+  await page.waitForSelector('#root > *', { timeout: 10000 });
+  const result = await page.evaluate(() => ({
+    html: document.getElementById('root').innerHTML,
+    h1: document.querySelector('#root h1')?.textContent?.trim() ?? '',
+    notFound: !!document.querySelector('#root .lost'),
+  }));
+  await page.close();
+  if (problems.length) throw new Error(`${url.pathname}:\n  ${problems.join('\n  ')}`);
+  return result;
+}
+
+function injectRoot(html, content, file) {
+  if (!html.includes('<div id="root"></div>')) throw new Error(`${file} has no empty <div id="root"></div> to fill`);
+  return html.replace('<div id="root"></div>', `<div id="root">${content}</div>`);
+}
+
 async function prerender() {
   const port = 4173;
   const server = await serveStatic(distDir, port);
   console.log(`Static server running on port ${port}`);
 
+  await ensureChrome();
   const browser = await puppeteer.launch({
-    headless: 'new',
-    args: ['--no-sandbox', '--disable-setuid-sandbox'],
+    headless: true,
+    args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
   });
 
   // the empty shell, before any route is written into it: the 404 page is built from it
   const shell = readFileSync(join(distDir, 'index.html'), 'utf-8');
 
   for (const route of routes) {
-    const page = await browser.newPage();
-    await page.evaluateOnNewDocument(() => {
-      window.__PRERENDER__ = true;
-    });
-    const url = `http://localhost:${port}${route}`;
+    const htmlPath = route === '/' ? join(distDir, 'index.html') : join(distDir, route, 'index.html');
+    if (!existsSync(htmlPath)) throw new Error(`${htmlPath} is missing: did generate-routes.js run?`);
 
-    await page.goto(url, { waitUntil: 'networkidle0', timeout: 30000 });
+    const { html: content, h1, notFound } = await renderPage(browser, new URL(route, `http://localhost:${port}`));
+    if (notFound) throw new Error(`${route} rendered the not-found page`);
+    if (!h1) throw new Error(`${route} rendered without an <h1>`);
 
-    // Wait for React to render content inside #root
-    await page.waitForSelector('#root > *', { timeout: 10000 });
-
-    // Get the rendered HTML inside #root
-    const renderedContent = await page.evaluate(() => {
-      return document.getElementById('root').innerHTML;
-    });
-
-    // Read the existing HTML file for this route
-    let htmlPath;
-    if (route === '/') {
-      htmlPath = join(distDir, 'index.html');
-    } else {
-      htmlPath = join(distDir, route, 'index.html');
-    }
-
-    let html = readFileSync(htmlPath, 'utf-8');
-
-    // Replace empty <div id="root"></div> with pre-rendered content
-    html = html.replace(
-      '<div id="root"></div>',
-      `<div id="root">${renderedContent}</div>`
-    );
-
+    const html = injectRoot(readFileSync(htmlPath, 'utf-8'), content, htmlPath);
     writeFileSync(htmlPath, html);
-    console.log(`Prerendered: ${route} (${(Buffer.byteLength(html) / 1024).toFixed(1)} KB)`);
-
-    await page.close();
+    console.log(`Prerendered: ${route} (${(Buffer.byteLength(html) / 1024).toFixed(1)} KB) h1="${h1.slice(0, 60)}"`);
   }
 
   // 404.html: static hosts serve it, with a 404 status, for any address that is not a page
   {
-    const page = await browser.newPage();
-    await page.evaluateOnNewDocument(() => {
-      window.__PRERENDER__ = true;
-    });
-    await page.goto(`http://localhost:${port}/this-page-does-not-exist`, { waitUntil: 'networkidle0', timeout: 30000 });
-    await page.waitForSelector('#root .lost', { timeout: 10000 });
-    const content = await page.evaluate(() => document.getElementById('root').innerHTML);
-    const html = shell
-      .replace('<div id="root"></div>', `<div id="root">${content}</div>`)
+    const { html: content, notFound } = await renderPage(browser, new URL('/this-page-does-not-exist', `http://localhost:${port}`));
+    if (!notFound) throw new Error('an unknown address did not render the not-found page');
+    const html = injectRoot(shell, content, '404 shell')
       .replace(/<title>[^<]*<\/title>/, '<title>Number not in service | Glitchtune</title>')
       .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex" />')
       .replace(/\s*<link rel="canonical"[^>]*>/, '');
     writeFileSync(join(distDir, '404.html'), html);
     console.log(`Prerendered: 404.html (${(Buffer.byteLength(html) / 1024).toFixed(1)} KB)`);
-    await page.close();
   }
 
   await browser.close();
