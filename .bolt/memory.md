@@ -13,6 +13,8 @@
 
 - Stack defaults: JSX + Tailwind CSS, React hooks, Lucide React icons; avoid extra UI/icon packages unless requested.
 - Design expectation: beautiful, distinctive, production-quality UIs.
+- Preference: no text expanding/stretching/zoom effects. The heading "widen into place" animation (headings starting narrow/faded, letter-stretch on entrance) and the homepage headline's mouse-proximity distortion have been removed. Section slide-up and wipe-in entrance animations are kept.
+- Known remaining effect: buttons, menu links, FAQ questions, and some cards slightly widen text on hover; user hasn't decided whether to remove it.
 
 ## Decisions, constraints & rationale
 
@@ -25,4 +27,5 @@
 ## Open questions & assumptions
 
 - Unresolved: healthcare page meta description is 175 chars (may be truncated by Google); user hasn't confirmed whether to shorten it.
+- Unresolved: whether to also remove hover text-widening on buttons/links/FAQ/cards.
 - Assumption: GitHub ↔ Bolt sync and Netlify deploys from the same repo remain the source of truth.
