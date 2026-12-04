@@ -110,8 +110,10 @@ console.log(`Wrote sitemap.xml with ${urls.length} URLs`);
 // _redirects: each page is served from its folder at the address without a trailing slash (the canonical form),
 // rather than Netlify's default redirect to the slashed address. Netlify matches a rule with or without the
 // trailing slash, so a slash-removing 301 here would loop: the canonical tag settles the slashed form instead.
+// The rewrites are forced (200!): /pricing/index.html exists, so Netlify would otherwise treat the rule as
+// shadowed by that file and answer /pricing with its own 301 to /pricing/ (seen live on 2026-12-04).
 // Unknown addresses fall through to 404.html.
-const redirects = ['/index.html  /  301!', ...pages.filter((p) => p.path !== '/').map((p) => `${p.path}  ${p.path}/index.html  200`)];
+const redirects = ['/index.html  /  301!', ...pages.filter((p) => p.path !== '/').map((p) => `${p.path}  ${p.path}/index.html  200!`)];
 writeFileSync(join(distDir, '_redirects'), `${redirects.join('\n')}\n`);
 console.log('Wrote _redirects');
 

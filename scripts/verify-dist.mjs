@@ -105,7 +105,7 @@ for (const path of paths) {
     else if (norm !== path) inbound.set(norm, (inbound.get(norm) ?? 0) + 1);
   }
 
-  if (path !== '/' && !redirects.includes(`${path}  ${path}/index.html  200`)) fail(path, 'no rule in _redirects');
+  if (path !== '/' && !redirects.includes(`${path}  ${path}/index.html  200!`)) fail(path, 'no rule in _redirects');
   rows.push({ path, words, title: title.length, desc: desc.length, schema: [...new Set(types)].length });
 }
 
