@@ -21,7 +21,10 @@ function Footer() {
   const groups: { name: string; stops: Stop[] }[] = [
     { name: 'Services', stops: serviceLinks.map(page) },
     { name: 'Resources', stops: resourceLinks.filter((s) => s.path !== '/blog').map(page) },
-    { name: 'Company', stops: [{ path: '/solutions', label: 'Solutions' }, { path: '/pricing', label: 'Pricing' }, ...blog].map(page) },
+    {
+      name: 'Company',
+      stops: [{ path: '/solutions', label: 'Solutions' }, { path: '/pricing', label: 'Pricing' }, ...blog, { path: '/about', label: 'About' }, { path: '/security', label: 'Security' }].map(page),
+    },
   ];
 
   return (
@@ -84,6 +87,8 @@ function Footer() {
           <p>
             <span>&copy; 2026 Glitchtune. All rights reserved.</span>
             <span>Product names and logos are trademarks of their owners.</span>
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
           </p>
           <a className="foot__up" href="#top" aria-label="Back to the top">
             <ArrowUp aria-hidden="true" />

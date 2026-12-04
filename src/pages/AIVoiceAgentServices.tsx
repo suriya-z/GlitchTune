@@ -85,16 +85,16 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
           Industries we serve
         </h2>
         <p className="text-ink-2 text-base mb-10">
-          Our AI voice agents are deployed across 12+ industries, each with purpose-built conversation models and compliance frameworks.
+          Each industry gets an agent built around its own calls, systems and hand-off rules.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
-            { icon: Headphones, name: 'Call Centers', metric: '80% first-call resolution' },
-            { icon: Building2, name: 'Healthcare', metric: '3x fewer no-shows' },
-            { icon: ShoppingCart, name: 'E-Commerce', metric: '40% cost reduction' },
-            { icon: GraduationCap, name: 'Education', metric: '2.5x engagement lift' },
-            { icon: Globe, name: 'Travel & Hospitality', metric: '90% faster resolution' },
-            { icon: Shield, name: 'Financial Services', metric: '70% call containment' },
+            { icon: Headphones, name: 'Call Centers', metric: 'Routine calls resolved, the rest routed' },
+            { icon: Building2, name: 'Healthcare', metric: 'Bookings, moves and reminder calls' },
+            { icon: ShoppingCart, name: 'E-Commerce', metric: 'Order status, returns and stock questions' },
+            { icon: GraduationCap, name: 'Education', metric: 'Enrolment and course questions' },
+            { icon: Globe, name: 'Travel & Hospitality', metric: 'Reservations and changes at any hour' },
+            { icon: Shield, name: 'Financial Services', metric: 'Routine calls and advisor bookings' },
           ].map((item) => (
             <div key={item.name} className="bg-night-1 border border-line rounded-none p-5 flex items-start gap-4">
               <item.icon size={20} className="text-amber mt-0.5 shrink-0" />
@@ -114,13 +114,13 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            Businesses deploying Glitchtune voice agents typically see a return on investment within the first 30 days. The economics are straightforward: an AI agent costs a fraction of a human agent per hour while handling calls with consistent quality regardless of volume, time of day, or complexity.
+            Whether an agent pays for itself depends on your call volume and on what a missed or slow call costs you. The comparison is simple because both sides are priced by time: a person is paid by the hour, and a Glitchtune plan by the minute, from $297 a month with 1,000 minutes included.
           </p>
           <p>
-            Beyond direct cost savings, our clients report significant improvements in customer satisfaction scores (average increase of 23%), first-call resolution rates (up 40%), and revenue per call (up 18% through intelligent upselling and cross-selling). The agents never have bad days, never forget training, and never put customers on hold.
+            Cost is only part of it. An agent answers on the first ring at any hour, follows the same process on every call and never puts a caller on hold, so calls that used to reach voicemail end with a booking or a logged request.
           </p>
           <p>
-            For high-volume operations processing 10,000+ calls per month, the savings typically exceed $150,000 annually while simultaneously improving every customer-facing metric. The question is no longer whether to adopt AI voice agents, but how quickly you can deploy them before competitors gain the advantage.
+            The surest way to know is to test it. We build a free proof-of-concept agent for your calls, you try it on real calls, and the transcripts show what it handled before you commit anything. For a quick estimate first, try the{' '}<a className="text-amber underline" href="/tools/missed-call-calculator">missed-call calculator</a>.
           </p>
         </div>
       </section>

@@ -23,6 +23,11 @@ const BlogMissedCalls = page('/blog/why-businesses-still-lose-customers-after-mi
 const BlogSmallBusinessGuide = page('/blog/ai-phone-agent-for-small-business', () => import('./pages/BlogSmallBusinessGuide'));
 const Pricing = page('/pricing', () => import('./pages/Pricing'));
 const Solutions = page('/solutions', () => import('./pages/Solutions'));
+const About = page('/about', () => import('./pages/About'));
+const Security = page('/security', () => import('./pages/Security'));
+const Privacy = page('/privacy', () => import('./pages/Privacy'));
+const Terms = page('/terms', () => import('./pages/Terms'));
+const MissedCallCalculator = page('/tools/missed-call-calculator', () => import('./pages/MissedCallCalculator'));
 // every solution is the same page, found by its address
 const solutionPages = solutionLinks.map((s) => ({ path: s.path, Page: page(s.path, () => import('./pages/Solution')) }));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -85,6 +90,11 @@ function App() {
           <Route path="/blog/why-businesses-still-lose-customers-after-missed-calls" element={<Inner><BlogMissedCalls onCtaClick={openContact} /></Inner>} />
           <Route path="/blog/ai-phone-agent-for-small-business" element={<Inner><BlogSmallBusinessGuide onCtaClick={openContact} /></Inner>} />
           <Route path="/solutions" element={<Shell><Solutions onCtaClick={openContact} /></Shell>} />
+          <Route path="/about" element={<Inner><About onCtaClick={openContact} /></Inner>} />
+          <Route path="/security" element={<Inner><Security onCtaClick={openContact} /></Inner>} />
+          <Route path="/privacy" element={<Inner><Privacy onCtaClick={openContact} /></Inner>} />
+          <Route path="/terms" element={<Inner><Terms onCtaClick={openContact} /></Inner>} />
+          <Route path="/tools/missed-call-calculator" element={<Inner><MissedCallCalculator onCtaClick={openContact} /></Inner>} />
           {solutionPages.map(({ path, Page }) => (
             <Route key={path} path={path} element={<Shell><Page onCtaClick={openContact} /></Shell>} />
           ))}

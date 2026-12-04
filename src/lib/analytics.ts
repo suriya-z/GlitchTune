@@ -12,7 +12,8 @@ export type AnalyticsEvent =
   | 'generate_lead' // a booking or contact form was sent
   | 'contact_open' // a call-to-action opened the contact form
   | 'click_to_call' // the phone number was tapped
-  | 'demo_play'; // the voice demo was played
+  | 'demo_play' // the voice demo was played
+  | 'calculator_use'; // the missed-call calculator was used
 
 export function track(event: AnalyticsEvent, params: Record<string, string | number> = {}) {
   if (typeof window === 'undefined') return;

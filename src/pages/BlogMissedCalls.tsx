@@ -95,7 +95,7 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
             <div className="flex items-start gap-4 bg-night-1 border border-line rounded-none p-5 mb-8">
               <Clock className="w-5 h-5 text-amber mt-0.5 shrink-0" />
               <p className="text-ink-2 text-sm leading-relaxed">
-                78% of customers buy from the company that responds first. The average response expectation has dropped from 24 hours to under 5 minutes.
+                On average, 28% of calls to businesses go unanswered, according to{' '}<a className="text-amber underline" href="https://www.callrail.com/blog/missed-calls-costing-your-business" rel="noopener">CallRail’s customer data</a>. Each one is a caller deciding whether to try again or try someone else.
               </p>
             </div>
 
@@ -129,7 +129,7 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
               Most businesses only track the conversations they had. Not the opportunities that disappeared silently. After-hours calls. Dropped calls during peak volume. Inquiries that came in while your team was on another line.
             </p>
             <p className="text-ink-2 text-base leading-[1.8] mb-4">
-              A dental practice missing 3 calls a day at $2,000 average patient lifetime value is leaking $1.5 million annually. A real estate agency missing 5 after-hours inquiries per week might be losing its highest-intent prospects, the ones searching at 9pm after work.
+              Say a dental practice misses three calls a day, and one caller in three would have become a patient worth $2,000 over the years. That is one lost patient a working day, roughly $500,000 of lifetime value over a year of 250 working days. Your own figures will differ, so put them into the{' '}<a className="text-amber underline" href="/tools/missed-call-calculator">missed-call calculator</a>. A real estate agency missing 5 after-hours inquiries per week might be losing its highest-intent prospects, the ones searching at 9pm after work.
             </p>
             <p className="text-ink-2 text-base leading-[1.8]">
               You can't optimize what you can't see. And most call infrastructure is designed to handle the calls that connect, not account for the ones that don't.
@@ -218,11 +218,11 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
               {[
                 {
                   q: 'How many calls does the average business miss?',
-                  a: 'Studies show small businesses miss 40-60% of inbound calls. For service businesses, that number spikes during peak hours and after 5pm, exactly when high-intent customers are searching.',
+                  a: 'Estimates vary widely. CallRail reports that on average 28% of calls to businesses go unanswered. The number that matters is yours: check your phone system’s missed-call log, especially after 5pm and in your busiest hours, when high-intent callers are searching.',
                 },
                 {
                   q: 'Can AI voice agents really replace human receptionists?',
-                  a: 'For the first interaction, qualifying, booking, routing, AI handles 85-95% of calls without human involvement. Complex situations get transferred with full context, so your team only handles conversations that genuinely need them.',
+                  a: 'For the first interaction, qualifying, booking and routing, an agent can handle most routine calls on its own. How many depends on your calls, and the transcripts from a free test show it. Complex situations get transferred with full context, so your team only handles conversations that genuinely need them.',
                 },
                 {
                   q: 'How quickly can an AI voice agent be deployed?',

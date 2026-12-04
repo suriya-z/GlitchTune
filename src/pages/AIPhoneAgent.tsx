@@ -82,14 +82,14 @@ export default function AIPhoneAgent({ onCtaClick }: Props) {
       {/* Performance Metrics */}
       <section className="mb-20">
         <h2 className="text-white text-3xl md:text-4xl mb-10" data-d="">
-          Performance you can measure
+          What every plan starts with
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { metric: '98.7%', label: 'Customer satisfaction' },
+            { metric: '24/7', label: 'Answered at any hour' },
             { metric: '340ms', label: 'Average response time' },
-            { metric: '80%', label: 'First-call resolution' },
-            { metric: '3x', label: 'More calls handled' },
+            { metric: '$297', label: 'A month, Starter plan' },
+            { metric: '2–4 wks', label: 'From kickoff to live calls' },
           ].map((item) => (
             <div key={item.label} className="bg-night-1 border border-line rounded-none p-5 text-center">
               <span className="text-amber text-3xl md:text-4xl font-black block mb-2">{item.metric}</span>
@@ -109,10 +109,10 @@ export default function AIPhoneAgent({ onCtaClick }: Props) {
             <strong className="text-white">Lead qualification:</strong> When a prospect fills out a form on your website, the AI phone agent calls within 60 seconds. It asks qualifying questions tailored to your sales process, scores the lead, and either books a meeting with your sales team or adds them to a nurture sequence, all before a human rep could even pick up the phone.
           </p>
           <p>
-            <strong className="text-white">Appointment management:</strong> From initial booking through day-of confirmation, the AI handles the entire appointment lifecycle. It manages cancellations, finds alternative slots, sends reminders at optimal intervals, and follows up on no-shows, reducing missed appointments by up to 67%.
+            <strong className="text-white">Appointment management:</strong> From initial booking through day-of confirmation, the AI handles the entire appointment lifecycle. It manages cancellations, finds alternative slots, sends reminders at optimal intervals, and follows up on no-shows.
           </p>
           <p>
-            <strong className="text-white">Customer support triage:</strong> For support operations handling hundreds or thousands of daily calls, the AI phone agent resolves common issues immediately while intelligently routing complex cases to specialized human agents with full context pre-loaded. Average handle time drops by 45%.
+            <strong className="text-white">Customer support triage:</strong> For support operations handling hundreds or thousands of daily calls, the AI phone agent resolves common issues immediately while intelligently routing complex cases to specialized human agents with full context pre-loaded, so your team starts each transferred call already knowing the story.
           </p>
           <p>
             <strong className="text-white">Collections and payment reminders:</strong> Sensitive conversations handled with the right tone. The AI agent reminds customers of upcoming or overdue payments, offers payment plan options, processes payments on the spot, and escalates only when necessary, maintaining customer relationships while improving collection rates.

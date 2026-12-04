@@ -9,7 +9,7 @@ export default function AICallAutomation({ onCtaClick }: Props) {
   return (
     <ServicePageLayout
       title="AI Call Automation Without Hiring More Staff"
-      subtitle="Eliminate repetitive call workflows, reduce handle times by 45%, and scale your voice operations without adding headcount. Purpose-built automation for high-volume call environments."
+      subtitle="Eliminate repetitive call workflows, take the hold queue out of routine calls, and scale your voice operations without adding headcount. Purpose-built automation for high-volume call environments."
       metaDescription="Stop hiring for call volume you can automate. AI call automation handles routing, follow-ups and workflows, so your team takes the calls that need a person."
       heroKeyword="AI Call Automation"
       onCtaClick={onCtaClick}
@@ -21,13 +21,13 @@ export default function AICallAutomation({ onCtaClick }: Props) {
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            In most contact centers, 60-70% of calls follow predictable patterns: password resets, order status checks, appointment confirmations, account balance inquiries, and basic troubleshooting. These calls are necessary but repetitive, they consume agent time without requiring the creativity, empathy, or judgment that humans uniquely provide.
+            In many contact centers, a large share of calls follow predictable patterns: password resets, order status checks, appointment confirmations, account balance inquiries, and basic troubleshooting. These calls are necessary but repetitive, they consume agent time without requiring the creativity, empathy, or judgment that humans uniquely provide.
           </p>
           <p>
             AI call automation targets exactly these interactions. By identifying and automating repetitive workflows, you free human agents to focus on complex, high-value conversations while simultaneously reducing wait times, operating costs, and error rates across your entire call operation.
           </p>
           <p>
-            Glitchtune's automation platform goes beyond simple scripts. It understands caller intent through natural conversation, executes multi-step processes across your backend systems, handles edge cases gracefully, and learns from every interaction to improve over time. The result is an operation that scales linearly in capability while costs scale logarithmically.
+            Glitchtune's automation platform goes beyond simple scripts. It understands caller intent through natural conversation, executes multi-step processes across your backend systems, handles edge cases gracefully, and learns from every interaction to improve over time. The result is a phone operation that can take more calls without hiring in step with them.
           </p>
         </div>
       </section>
@@ -92,15 +92,15 @@ export default function AICallAutomation({ onCtaClick }: Props) {
             The financial case for AI call automation is compelling at any scale. Human agents are paid by the hour, and Glitchtune is priced by the minute: a monthly plan with 1,000 to 10,000 minutes included, then $0.19 to $0.42 for each extra minute depending on the plan. Because both sides are priced by time, you can compare them with your own call volumes and lengths before you commit, while improving the caller experience for both automated and human-handled calls.
           </p>
           <p>
-            But cost reduction is only part of the equation. Automated calls are resolved in seconds rather than minutes, eliminating hold times entirely. Customer satisfaction scores typically increase 15-25% post-implementation because callers get instant resolution without waiting in queue. And human agents, freed from repetitive work, handle complex cases with more patience and creativity.
+            But cost reduction is only part of the equation. Automated calls are resolved in seconds rather than minutes, eliminating hold times entirely. Callers who get an answer without a queue have one less reason to be unhappy with you. And human agents, freed from repetitive work, handle complex cases with more patience and creativity.
           </p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { icon: DollarSign, metric: '40%', label: 'Cost reduction' },
-            { icon: Clock, metric: '45%', label: 'Handle time decrease' },
-            { icon: TrendingUp, metric: '70%', label: 'Containment rate' },
-            { icon: BarChart3, metric: '23%', label: 'CSAT improvement' },
+            { icon: DollarSign, metric: '$0.19', label: 'Per extra minute on Scale' },
+            { icon: Clock, metric: '24/7', label: 'Answered at any hour' },
+            { icon: TrendingUp, metric: '10,000', label: 'Minutes included on Scale' },
+            { icon: BarChart3, metric: '1st ring', label: 'However many calls arrive' },
           ].map((item) => (
             <div key={item.label} className="bg-night-1 border border-line rounded-none p-5 text-center">
               <item.icon size={18} className="text-amber mx-auto mb-2" />

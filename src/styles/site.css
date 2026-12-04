@@ -1149,6 +1149,49 @@ html:not(.motion) .cal__stamp {
   justify-self: start;
 }
 
+/* ---- solution guide: what is particular about this line ---- */
+.sol-guide__title {
+  grid-column: 1 / span 5;
+  align-self: start;
+}
+.sol-guide__body {
+  grid-column: 7 / span 6;
+  display: grid;
+  gap: 1.1rem;
+  line-height: 1.6;
+}
+.sol-guide__body p {
+  max-width: 62ch;
+}
+.sol-guide__body h3 {
+  margin-top: 1.5rem;
+}
+.sol-guide__check {
+  display: grid;
+  border-top: 1.5px solid var(--fg);
+}
+.sol-guide__check li {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.sol-guide__check svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.2rem;
+}
+@media (max-width: 1023px) {
+  .sol-guide__title,
+  .sol-guide__body {
+    grid-column: 1 / -1;
+  }
+  .sol-guide__title {
+    margin-bottom: 2rem;
+  }
+}
 /* ---- questions ---- */
 .faq__side {
   grid-column: 1 / span 4;
@@ -3214,6 +3257,18 @@ html:not(.motion) .band:not(.is-shown) {
   gap: 0.2rem 2rem;
   font-size: var(--t-s);
   color: var(--muted);
+}
+.foot__legal p {
+  align-items: baseline;
+}
+.foot__legal p a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  padding-block: 0.35rem;
+}
+.foot__legal p a:hover {
+  color: var(--fg);
 }
 .foot__up {
   flex: none;

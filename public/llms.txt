@@ -53,10 +53,19 @@ Every plan works in English. Additional languages are available on the Custom pl
 
 ## Resources
 
+- [Missed call cost calculator](https://glitchtune.com/tools/missed-call-calculator): Works out what unanswered calls cost a business each month and year from its own missed calls, conversion rate and customer value.
+
 - [FAQ](https://glitchtune.com/faq): Setup time, languages, integrations, data security, HIPAA and GDPR, and what happens when the agent cannot handle a call.
 - [Blog](https://glitchtune.com/blog): Articles on phone operations and AI voice agents.
 - [Why businesses still lose customers after the first missed call](https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls): What happens to callers who reach voicemail, and how an agent that answers every call changes it.
 - [AI phone agent for small business: a buyer's guide](https://glitchtune.com/blog/ai-phone-agent-for-small-business): What an AI phone agent does, what it costs, what to check before you buy and when it is not the right fit.
+
+## Company
+
+- [About Glitchtune](https://glitchtune.com/about): What Glitchtune does, how an engagement runs from free consultation to live agent, and who it works with.
+- [Security and data handling](https://glitchtune.com/security): How call recordings and transcripts are protected, what the agent will not do on a call, and how HIPAA, GDPR and calling rules are handled.
+- [Privacy policy](https://glitchtune.com/privacy): What this website collects and how to have it deleted.
+- [Terms of use](https://glitchtune.com/terms): Terms for using the website.
 
 ## Contact
 

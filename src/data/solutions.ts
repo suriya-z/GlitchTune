@@ -3,6 +3,7 @@
 // questions of its own. Capabilities named here are the ones the rest of the site already states
 // (FAQ, plans, service pages); nothing here is a measured result.
 import { solutionLinks, type SolutionLink } from './solutionLinks';
+import { guides, type Guide } from './solutionGuides';
 
 type Detail = {
   /** the page's h1 */
@@ -21,7 +22,7 @@ type Detail = {
   /** practice software the page names: what connecting to it really takes */
   systems?: { title: string; lead: string; items: [name: string, how: string][]; note: string };
 };
-export type Solution = SolutionLink & Detail;
+export type Solution = SolutionLink & Detail & { guide: Guide };
 
 const detail: Record<string, Detail> = {
   healthcare: {
@@ -562,4 +563,7 @@ const detail: Record<string, Detail> = {
   },
 };
 
-export const solutions: Solution[] = solutionLinks.map((l) => ({ ...l, ...detail[l.slug] }));
+export const solutions: Solution[] = solutionLinks.map((l) => {
+  if (!guides[l.slug]) throw new Error(`No guide for solution ${l.slug}`);
+  return { ...l, ...detail[l.slug], guide: guides[l.slug] };
+});

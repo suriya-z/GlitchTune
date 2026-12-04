@@ -233,9 +233,9 @@ export default function ConsultationForm({ selectedDate, selectedTime, onBack }:
           By submitting this form, you agree to receive text messages and phone calls from Glitchtune, which may include automated, pre-recorded, or AI voice communications for marketing purposes. You can opt out at any time by replying STOP to texts or requesting removal during calls.
         </p>
         <div className="flex items-center justify-center gap-3 text-[11px]">
-          <span className="text-ink-3 hover:text-ink-2 cursor-pointer transition-colors">Privacy Policy</span>
+          <a href="/privacy" className="text-ink-3 hover:text-ink-2 underline underline-offset-2 transition-colors">Privacy Policy</a>
           <span className="text-moon-dim">|</span>
-          <span className="text-ink-3 hover:text-ink-2 cursor-pointer transition-colors">Terms of Service</span>
+          <a href="/terms" className="text-ink-3 hover:text-ink-2 underline underline-offset-2 transition-colors">Terms of Use</a>
         </div>
       </form>
     </div>

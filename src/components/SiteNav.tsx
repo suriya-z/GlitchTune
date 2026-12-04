@@ -13,6 +13,7 @@ export const serviceLinks = [
 export const resourceLinks = [
   { path: '/faq', label: 'FAQ', line: 'Setup, security, pricing' },
   { path: '/blog', label: 'Blog', line: 'Notes on missed calls' },
+  { path: '/tools/missed-call-calculator', label: 'Missed call calculator', line: 'What unanswered calls cost' },
   { path: '/compare/ai-voice-agents-vs-call-centers', label: 'Agents vs call centers', line: 'Cost and coverage compared' },
   { path: '/compare/ai-receptionist-vs-answering-service', label: 'AI vs answering service', line: 'What each one handles' },
 ];

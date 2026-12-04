@@ -63,7 +63,7 @@ export default function AIReceptionist({ onCtaClick }: Props) {
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4 mb-10">
           <p>
-            <strong className="text-white">Medical & dental offices:</strong> Careful handling of patient information, insurance verification questions, appointment preparation instructions, and emergency triage protocols. Reduces no-shows by 67% through intelligent reminder sequences.
+            <strong className="text-white">Medical & dental offices:</strong> Careful handling of patient information, insurance verification questions, appointment preparation instructions, and emergency triage protocols. Reminder calls the day before, with an easy way to move the visit.
           </p>
           <p>
             <strong className="text-white">Law firms:</strong> Professional intake screening, conflict checks, urgency assessment, and routing to the right attorney or paralegal. Captures case details accurately for follow-up.
@@ -83,13 +83,13 @@ export default function AIReceptionist({ onCtaClick }: Props) {
       {/* Results */}
       <section className="mb-20">
         <h2 className="text-white text-3xl md:text-4xl mb-10" data-d="">
-          Measurable impact
+          What it covers and what it costs
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { metric: '100%', label: 'Calls answered', desc: 'Zero missed calls, zero voicemails, zero lost opportunities.' },
-            { metric: '67%', label: 'Fewer no-shows', desc: 'Smart reminders and easy rescheduling keep your calendar full.' },
-            { metric: '$4,200', label: 'Monthly savings', desc: 'Average savings vs. full-time receptionist (salary + benefits + training).' },
+            { metric: '100%', label: 'Calls answered', desc: 'Every call picked up on the first ring, including nights and weekends.' },
+            { metric: '24/7', label: 'Always on', desc: 'Nights, weekends and holidays at the same price as office hours.' },
+            { metric: '$297', label: 'A month to start', desc: 'Starter plan with 1,000 minutes. Compare it with what your missed calls cost.' },
           ].map((item) => (
             <div key={item.label} className="bg-night-1 border border-line rounded-none p-6 text-center">
               <span className="text-amber text-4xl font-black block mb-2">{item.metric}</span>
@@ -136,7 +136,7 @@ export default function AIReceptionist({ onCtaClick }: Props) {
         </h2>
         <div className="space-y-6">
           {[
-            { q: 'Will callers know it\'s an AI?', a: 'Most callers cannot tell. Our voice synthesis uses natural breathing patterns, conversational fillers, and appropriate emotional inflection. In blind testing, 94% of callers rate the experience as "speaking with a real person."' },
+            { q: 'Will callers know it\'s an AI?', a: 'Many will not notice: the voice uses natural pacing and intonation. If a caller asks, the agent can say it is an AI assistant, and we recommend it does. You can hear the voice for yourself in the demo on our homepage.' },
             { q: 'Can it handle complex scheduling rules?', a: 'Yes, provider availability, service duration, buffer times, equipment requirements, insurance pre-authorization, and multi-step appointments are all supported. The AI respects every constraint in your calendar system.' },
             { q: 'What happens during a true emergency?', a: 'You define emergency protocols. The AI recognizes urgency keywords and situations, immediately connects to your on-call staff, or provides emergency instructions, whatever your business requires.' },
             { q: 'How quickly can we go live?', a: 'Most agents are live in two to four weeks, and appointment booking alone can go live in under a week. We configure your greeting, import your team roster, connect your calendar, and train the AI on your specific services and FAQ. No hardware installation required.' },

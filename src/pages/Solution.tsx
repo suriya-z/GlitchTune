@@ -150,6 +150,29 @@ export default function Solution() {
         </div>
       </section>
 
+      {/* What is particular about this line, what we need before kickoff, and how to tell in the first month that it works. */}
+      <section className="sec sol-guide" data-theme="paper" aria-labelledby="sol-guide-h">
+        <div className="w g">
+          <h2 className="h-xl sol-guide__title" id="sol-guide-h" data-tune>
+            {s.guide.title}
+          </h2>
+          <div className="sol-guide__body">
+            {s.guide.paras.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
+            <h3 className="data">What to check in the first month</h3>
+            <ul className="sol-guide__check">
+              {s.guide.measure.map((m) => (
+                <li key={m}>
+                  <Check aria-hidden="true" />
+                  <span>{m}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {s.systems && (
         <section className="sec sol-calls" data-theme="paper" aria-labelledby="sol-sys-h">
           <div className="w">

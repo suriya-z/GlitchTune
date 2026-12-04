@@ -6,27 +6,27 @@ interface Props {
 
 const features = [
   { name: 'Availability', glitchtune: '24/7/365', competitor: 'Business hours' },
-  { name: 'Response Time', glitchtune: '<340ms', competitor: '2-8 min hold' },
+  { name: 'Answer Time', glitchtune: 'First ring', competitor: 'A queue when every agent is busy' },
   { name: 'Pricing Model', glitchtune: 'Monthly plan with included minutes, $0.19-0.42 per extra minute', competitor: 'Agent wages or per-call fees' },
-  { name: 'Scalability', glitchtune: 'Instant, unlimited', competitor: 'Weeks to hire/train' },
+  { name: 'Scalability', glitchtune: 'Answers calls in parallel', competitor: 'Weeks to hire and train' },
   { name: 'Consistency', glitchtune: '100% script adherence', competitor: 'Variable by agent' },
   { name: 'Languages', glitchtune: 'English; more on the Custom plan', competitor: 'Depends on the staff you hire' },
   { name: 'Time to Go Live', glitchtune: '2-4 weeks (booking alone under a week)', competitor: 'Hiring and training cycles' },
-  { name: 'Agent Burnout', glitchtune: 'None', competitor: '30-45% annual turnover' },
-  { name: 'Quality Monitoring', glitchtune: '100% calls analyzed', competitor: '2-5% sampled' },
-  { name: 'Peak Volume Handling', glitchtune: 'Auto-scales instantly', competitor: 'Overflow/abandonment' },
+  { name: 'Staff Turnover', glitchtune: 'Not applicable', competitor: 'Averaged 38% in 2022 (SQM Group)' },
+  { name: 'Quality Monitoring', glitchtune: 'Every call transcribed', competitor: 'Usually a sample of calls reviewed' },
+  { name: 'Peak Volume Handling', glitchtune: 'No hold queue', competitor: 'Overflow or abandoned calls' },
   { name: 'Data Capture', glitchtune: 'Full transcript of every call', competitor: 'Agent-typed notes' },
-  { name: 'After-hours Coverage', glitchtune: 'Included', competitor: '$15-25/hr premium' },
+  { name: 'After-hours Coverage', glitchtune: 'Included', competitor: 'Extra shifts or an overflow service' },
   { name: 'Personalization', glitchtune: 'Real-time CRM lookup', competitor: 'Manual screen lookup' },
-  { name: 'Compliance Recording', glitchtune: 'Automatic, 100%', competitor: 'Often partial' },
+  { name: 'Call Recording', glitchtune: 'Every call, with a transcript', competitor: 'Depends on the setup' },
 ];
 
 const advantages = [
   'Replace per-agent costs with a monthly plan and clear per-minute pricing, with no quality trade-off',
   'Zero hold times means zero abandonment, every caller gets instant service regardless of volume',
   'No recruitment, training, or retention headaches, go live in two to four weeks instead of hiring cycles',
-  'Handle 10x traffic spikes without planning, auto-scales to any volume instantly',
-  'Every single call recorded, transcribed, and analyzed, not a 2% sample',
+  'Handle traffic spikes without planning extra shifts',
+  'Every call recorded and transcribed, not a sample',
   'Additional languages on the Custom plan, without hiring multilingual staff',
   'Consistent brand voice on every call, no bad days, no off-script moments',
   'Free human agents for high-value work that requires empathy and complex judgment',
@@ -51,13 +51,13 @@ export default function CompareVoiceAgentsVsCallCenters({ onCtaClick }: Props) {
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            A call center pays for every agent seat, whether the phones are busy or not. With 30-45% annual agent turnover, businesses are trapped in a cycle of hiring, training, and losing staff, spending $10,000-15,000 per new agent before they handle a single call competently.
+            A call center pays for every agent seat, whether the phones are busy or not. Turnover makes it worse:{' '}<a className="text-amber underline" href="https://www.sqmgroup.com/resources/library/blog/call-center-attrition-rate" rel="noopener">SQM Group measured</a> average call center agent turnover at 35% in 2021 and 38% in 2022, so a center is always hiring and training replacements.
           </p>
           <p>
-            Meanwhile, customers wait. Average hold times across industries range from 2-8 minutes. During peak periods, that number doubles. Every minute of hold time increases abandonment probability by 5-8%, meaning you're paying premium rates for a service that actively drives customers away.
+            Meanwhile, callers wait. When every agent is busy, the next caller goes into a queue, and the longer the queue, the more callers hang up and do not call back.
           </p>
           <p>
-            AI voice agents break this model entirely. With Glitchtune, every call is answered in under 340 milliseconds. There's no hold queue because the system scales instantly to match demand. Instead of paying per agent, you pay a monthly plan with included minutes, and $0.19 to $0.42 for each extra minute depending on the plan. The same natural conversation, the same issue resolution.
+            AI voice agents break this model entirely. With Glitchtune, every call is answered on the first ring. There's no hold queue because the system scales instantly to match demand. Instead of paying per agent, you pay a monthly plan with included minutes, and $0.19 to $0.42 for each extra minute depending on the plan. The same natural conversation, the same issue resolution.
           </p>
         </div>
       </section>
@@ -68,7 +68,7 @@ export default function CompareVoiceAgentsVsCallCenters({ onCtaClick }: Props) {
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            AI voice agents aren't here to replace your entire team, they're here to handle the 60-70% of calls that follow predictable patterns. Order status checks, appointment scheduling, account inquiries, password resets, payment processing, and routing. These calls drain human agents without utilizing their unique capabilities.
+            AI voice agents aren't here to replace your entire team, they're here to handle the calls that follow predictable patterns. Order status checks, appointment scheduling, account inquiries, password resets, payment processing, and routing. These calls drain human agents without utilizing their unique capabilities.
           </p>
           <p>
             By automating repetitive interactions, your human agents are freed for work that genuinely requires them: complex problem-solving, emotional support, high-stakes negotiations, and relationship building. The result is a team that's smaller, more skilled, less burned out, and more effective, handling the calls that actually benefit from human judgment.
@@ -112,7 +112,7 @@ export default function CompareVoiceAgentsVsCallCenters({ onCtaClick }: Props) {
             Start with your own numbers: how many calls you take a month, how long they last, and what an agent hour costs you. Glitchtune plans include 1,000 to 10,000 minutes a month, and extra minutes cost $0.19 to $0.42 depending on the plan, so the cost of the calls you automate is known before you begin.
           </p>
           <p>
-            But cost savings are only the beginning. Zero hold times mean zero abandonment, that's recovered revenue. 24/7 coverage means no missed after-hours calls, that's captured leads your competitors lose. 100% call analysis means you spot trends, issues, and opportunities that 2% sampling never catches.
+            Cost is only part of it. No hold queue means fewer callers who hang up, after-hours coverage means fewer leads lost overnight, and a transcript of every call shows you trends that a reviewed sample can miss.
           </p>
           <p>
             Setup is a one-time fee and the monthly plan is fixed, so you can work out your payback period with your own call data before you sign.

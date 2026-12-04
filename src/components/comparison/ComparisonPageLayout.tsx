@@ -25,9 +25,15 @@ interface ComparisonPageLayoutProps {
 }
 
 function FeatureCell({ value }: { value: string }) {
-  if (value === 'yes') return <CheckCircle size={18} className="text-emerald-400" />;
-  if (value === 'no') return <X size={18} className="text-red-400" />;
-  if (value === 'partial') return <Minus size={18} className="text-amber-400" />;
+  const icon = (Icon: typeof X, cls: string, text: string) => (
+    <span className="inline-flex justify-center">
+      <Icon size={18} className={cls} aria-hidden="true" />
+      <span className="sr-only">{text}</span>
+    </span>
+  );
+  if (value === 'yes') return icon(CheckCircle, 'text-emerald-400', 'Yes');
+  if (value === 'no') return icon(X, 'text-red-400', 'No');
+  if (value === 'partial') return icon(Minus, 'text-amber-400', 'Partly');
   return <span className="text-ink-2 text-sm">{value}</span>;
 }
 
@@ -113,29 +119,31 @@ export default function ComparisonPageLayout({
       {/* Comparison Table */}
       <section className="max-w-4xl mx-auto px-6 mb-20">
         <div className="border border-line rounded-none overflow-hidden">
-          <div className="grid grid-cols-3 bg-night-1 border-b border-line">
-            <div className="p-4 text-ink-3 text-sm font-medium">Feature</div>
-            <div className="p-4 text-center">
-              <span className="text-amber text-sm font-semibold">Glitchtune</span>
-            </div>
-            <div className="p-4 text-center">
-              <span className="text-ink-2 text-sm font-semibold">{competitorName}</span>
-            </div>
-          </div>
-          {features.map((feature, idx) => (
-            <div
-              key={feature.name}
-              className={`grid grid-cols-3 ${idx !== features.length - 1 ? 'border-b border-line' : ''}`}
-            >
-              <div className="p-4 text-ink-2 text-sm">{feature.name}</div>
-              <div className="p-4 flex items-center justify-center">
-                <FeatureCell value={feature.glitchtune} />
-              </div>
-              <div className="p-4 flex items-center justify-center">
-                <FeatureCell value={feature.competitor} />
-              </div>
-            </div>
-          ))}
+          <table className="w-full table-fixed border-collapse">
+            <caption className="sr-only">
+              Glitchtune compared with a {competitorName.toLowerCase()}, feature by feature
+            </caption>
+            <thead className="bg-night-1 border-b border-line">
+              <tr>
+                <th scope="col" className="p-4 text-left text-ink-3 text-sm font-medium">Feature</th>
+                <th scope="col" className="p-4 text-center text-amber text-sm font-semibold">Glitchtune</th>
+                <th scope="col" className="p-4 text-center text-ink-2 text-sm font-semibold">{competitorName}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {features.map((feature, idx) => (
+                <tr key={feature.name} className={idx !== features.length - 1 ? 'border-b border-line' : ''}>
+                  <th scope="row" className="p-4 text-left text-ink-2 text-sm font-normal">{feature.name}</th>
+                  <td className="p-4 text-center align-middle">
+                    <FeatureCell value={feature.glitchtune} />
+                  </td>
+                  <td className="p-4 text-center align-middle">
+                    <FeatureCell value={feature.competitor} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
