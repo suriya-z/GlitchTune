@@ -3,7 +3,6 @@ import { Check, Phone, Rocket, User, Zap } from 'lucide-react';
 import Btn from '../components/Btn';
 import SEOHead from '../components/SEOHead';
 import SolutionCard from '../components/SolutionCard';
-import Voiceprint from '../components/Voiceprint';
 import { solutions } from '../data/solutions';
 import NotFound from './NotFound';
 
@@ -67,7 +66,14 @@ export default function Solution() {
             </div>
           </div>
           <div className="sol-hero__art" aria-hidden="true">
-            <Voiceprint name={s.slug} />
+            <img
+              className="sol-hero__img"
+              src={`/solutions/${s.slug}.webp`}
+              alt=""
+              width={1200}
+              height={1600}
+              fetchPriority="high"
+            />
             <div className="how-ui sol-ticket">
               <p className="how-ui__label data">
                 <i className="how-dot" />

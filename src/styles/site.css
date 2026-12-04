@@ -2660,20 +2660,7 @@ html:not(.motion) .band:not(.is-shown) {
   }
 }
 
-/* ---- solutions: the voiceprint, the index and one template for every industry and use case ---- */
-.vp {
-  overflow: visible;
-}
-.vp path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1px;
-  vector-effect: non-scaling-stroke;
-}
-.vp .vp__hot {
-  stroke: var(--accent);
-  stroke-width: 1.6px;
-}
+/* ---- solutions: the index and one template for every industry and use case ---- */
 .sol__crumb {
   display: flex;
   gap: 0.6rem;
@@ -2722,10 +2709,12 @@ html:not(.motion) .band:not(.is-shown) {
   grid-column: 8 / -1;
   position: relative;
 }
-.sol-hero__art > .vp {
-  width: 124%;
-  max-width: none;
-  margin-left: -4%;
+.sol-hero__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
 }
 .sol-ticket {
   position: absolute;
@@ -2931,10 +2920,13 @@ html:not(.motion) .band:not(.is-shown) {
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
-.sol-card__top .vp {
-  flex: none;
-  width: clamp(4.25rem, 6.4vw, 6rem);
+.sol-card__img {
+  display: block;
+  width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-bottom: 1rem;
 }
 .sol-card__name {
   margin-top: auto;
@@ -2958,9 +2950,6 @@ html:not(.motion) .band:not(.is-shown) {
 }
 .sol-card:is(:hover, :focus-visible) :is(.data, .sol-card__line) {
   color: inherit;
-}
-.sol-card:is(:hover, :focus-visible) .vp__hot {
-  stroke: currentColor;
 }
 .s .sol-card:focus-visible {
   outline-offset: -4px;
@@ -3013,10 +3002,6 @@ html:not(.motion) .band:not(.is-shown) {
     grid-column: 1 / -1;
     width: min(100%, 30rem);
     padding-bottom: 5rem;
-  }
-  .sol-hero__art > .vp {
-    width: 100%;
-    margin-left: 12%;
   }
   .sol-ticket {
     left: 0;

@@ -144,12 +144,13 @@ short columns of pages, the name large underneath, all on the night ground.
   one page (`src/pages/Solution.tsx`), written in the site's own system, not the Tailwind island.
   Names and one-liners are in `src/data/solutionLinks.ts` (the nav and index load these), the
   pages' content in `src/data/solutions.ts`.
-- A page: hero (night) with the line's voiceprint and what one call left behind; four tiles of the
+- A page: hero (night) with the line's photograph and what one call left behind; four tiles of the
   calls on that line (paper); one call as a conversation with the hand-off rule (night); questions
   (paper); three more solutions (night).
-- The image of every solution is its voiceprint (`src/components/Voiceprint.tsx`): rings pressed
-  out by a voice, worked out from the page's name, so each page has its own and it is a still.
-  No photographs or generated images: none were supplied.
+- The image of every solution is a photograph generated with Higgsfield (Soul Cinema, 3:4):
+  quiet editorial architecture in low golden light, at most one blurred passer-by, no text.
+  `public/solutions/<slug>.webp` (1200x1600, hero) and `<slug>-card.webp` (640x480, cards).
+  The prompts are in `higgsfield-prompts.md`.
 - Copy states only what the rest of the site states (FAQ, plans, service pages). No measured
   results are quoted on these pages.
 - Nav: Solutions is a fourth station; its band is two short lists (industries, use cases).
