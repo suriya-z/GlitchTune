@@ -2,27 +2,27 @@
 
 ## Product intent & audience
 
-- Starter project built on Node.js runtime (Chrome's V8 engine), scaffolded with vite-react.
-- Target audience: developers starting a new React + Vite project who want a polished, production-worthy baseline rather than a generic starter.
+- Node.js starter, scaffolded with vite-react; evolved into a real site (glitchtune.com) with ~33 static pages, including a healthcare page.
+- Audience: end visitors of glitchtune.com; user works on content/SEO as well as code.
 
 ## Brand personality & voice
 
-- Technical and direct in responses; user communicates in brief, action-oriented requests.
+- Technical and direct; user communicates in brief, action-oriented requests.
 
 ## Visual design & UX direction
 
-- Stack defaults: JSX + Tailwind CSS, React hooks, Lucide React icons.
-- Design expectation: beautiful, distinctive, non-cookie-cutter UIs suitable for production.
-- Avoid installing additional UI theme/icon packages unless explicitly requested.
+- Stack defaults: JSX + Tailwind CSS, React hooks, Lucide React icons; avoid extra UI/icon packages unless requested.
+- Design expectation: beautiful, distinctive, production-quality UIs.
 
 ## Decisions, constraints & rationale
 
-- Code is authored and updated inside Bolt; Git/GitHub is managed via Bolt's native GitHub integration rather than manual CLI pushes.
-- Repos created through Bolt default to private.
-- `.bolt/prompt` contains authoritative global design and stack instructions; not duplicated here.
+- Workflow: user edits code directly on GitHub; changes are pulled/synced into Bolt rather than authored solely in Bolt.
+- Deployment: Netlify builds the site from GitHub; live site updates only when Netlify rebuilds — local/Bolt builds don't change production.
+- Build switched to a faster browserless prerender (no headless browser); dependencies installed and full build verified (33 pages generated).
+- A custom page-checker script validates all built pages; it passed on latest run.
+- `.bolt/prompt` holds authoritative design/stack instructions; not restated here.
 
 ## Open questions & assumptions
 
-- Assumption: user will complete GitHub connection via the Bolt UI rather than through code-level Git operations.
-- Unresolved: repository name not specified by user; Bolt will prompt for it during repo creation.
-- Unresolved: whether user wants the repo to remain private or switch to public after creation.
+- Unresolved: healthcare page meta description is 175 chars (may be truncated by Google); user hasn't confirmed whether to shorten it.
+- Assumption: GitHub ↔ Bolt sync and Netlify deploys from the same repo remain the source of truth.
