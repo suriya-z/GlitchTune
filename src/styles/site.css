@@ -875,6 +875,7 @@ html:not(.motion) .cal__stamp {
 .voice__head {
   row-gap: 1.5rem;
   align-items: end;
+  margin-bottom: clamp(2.5rem, 6vh, 4rem);
 }
 .voice__head h2 {
   grid-column: 1 / span 7;
@@ -885,9 +886,10 @@ html:not(.motion) .cal__stamp {
   gap: 1.25rem;
   justify-items: start;
 }
-.voice__line {
-  height: clamp(5rem, 14vh, 8.5rem);
-  margin-block: clamp(1.5rem, 4vh, 3rem);
+/* the phone line runs between the chapters, edge to edge */
+.divider {
+  display: block;
+  height: clamp(3rem, 8vh, 5rem);
 }
 .voice__box {
   grid-column: 1 / -1;

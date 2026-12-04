@@ -250,8 +250,9 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
           </div>
         </div>
       </section>
+      <canvas className="signal divider" data-signal="divider" aria-hidden="true" />
 
-      {/* The voice itself: Glitchtune's own text-to-speech demo, live. Its line speaks up while it plays. */}
+      {/* The voice itself: Glitchtune's own text-to-speech demo, live. The line under it speaks up while it plays. */}
       <section className="sec voice" id="voice" data-theme="night" aria-labelledby="voice-h" tabIndex={-1}>
         <div className="voice__head w g">
           <h2 className="h-xl" id="voice-h" data-tune>
@@ -267,7 +268,6 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
             </button>
           </div>
         </div>
-        <canvas className="signal voice__line" data-signal="voice" aria-hidden="true" />
         <div className="w g">
           <div className="voice__box">
             <Suspense fallback={<div className="wait" />}>
@@ -276,6 +276,7 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
           </div>
         </div>
       </section>
+      <canvas className="signal divider" data-signal="voice" aria-hidden="true" />
 
       {/* What it does: an index of jobs. The row in hand puts its call on the screen beside it. */}
       <section className="sec jobs" id="jobs" data-theme="paper" aria-labelledby="jobs-h" tabIndex={-1}>
@@ -312,6 +313,7 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
           </ul>
         </div>
       </section>
+      <canvas className="signal divider" data-signal="divider" aria-hidden="true" />
 
       {/* Prices, as published. */}
       <section className="sec plans" id="pricing" data-theme="paper" aria-labelledby="pricing-h" tabIndex={-1}>
@@ -353,6 +355,7 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
           </div>
         </div>
       </section>
+      <canvas className="signal divider" data-signal="divider" aria-hidden="true" />
 
       {/* How it goes live: the four steps as tabs, each with its own cards. */}
       <section className="sec how" id="setup" data-theme="paper" aria-labelledby="setup-h" tabIndex={-1}>
@@ -367,6 +370,7 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
           <HowItWorks />
         </div>
       </section>
+      <canvas className="signal divider" data-signal="divider" aria-hidden="true" />
 
       {/* The buyer's last questions. */}
       <section className="sec faq" id="questions" data-theme="night" aria-labelledby="questions-h" tabIndex={-1}>
@@ -400,6 +404,7 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
           </div>
         </div>
       </section>
+      <canvas className="signal divider" data-signal="divider" aria-hidden="true" />
 
       {/* The main action. */}
       <section className="sec book" id="booking" data-theme="night" aria-labelledby="booking-h" tabIndex={-1}>
