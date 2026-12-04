@@ -2,6 +2,13 @@ import DocPage, { type DocSection } from '../components/DocPage';
 
 const sections: DocSection[] = [
   {
+    h: 'Who runs Glitchtune',
+    p: [
+      'Glitchtune was founded by Suriya, who runs it today.',
+      'Write to Suriya directly at [303suriya@gmail.com](mailto:303suriya@gmail.com) or call [+1 (205) 964-1201](tel:+12059641201).',
+    ],
+  },
+  {
     h: 'What we do',
     p: [
       'Glitchtune builds and runs AI voice agents for businesses. An agent answers your phone line on the first ring, books and moves appointments, qualifies new enquiries, makes reminder and follow-up calls, and hands a call to your team with the conversation so far when a person is needed.',
@@ -46,10 +53,10 @@ export default function About() {
       path="/about"
       title="About Glitchtune"
       seoTitle="About Glitchtune: Done-for-You AI Voice Agents"
-      description="Glitchtune builds and runs AI voice agents for businesses: how we work, what we hold ourselves to, who we work with and how to reach us."
+      description="Glitchtune, founded by Suriya, builds and runs AI voice agents for businesses: how we work, what we hold ourselves to, who we work with and how to reach us."
       kicker="Company"
       updated="2026-12-04"
-      intro="We build and run AI voice agents that answer and make calls for businesses, so no caller reaches voicemail and your team takes only the calls that need a person."
+      intro="Founded by Suriya, Glitchtune builds and runs AI voice agents that answer and make calls for businesses, so no caller reaches voicemail and your team takes only the calls that need a person."
       sections={sections}
     />
   );

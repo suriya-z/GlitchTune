@@ -75,6 +75,10 @@ export default function BlogSmallBusinessGuide({ onCtaClick }: Props) {
             <span className="text-amber text-xs font-medium uppercase tracking-wider">Buyer's guide</span>
             <span className="text-moon-dim text-xs">|</span>
             <time className="text-ink-3 text-xs" dateTime={PUBLISHED}>November 29, 2026</time>
+            <span className="text-moon-dim text-xs">|</span>
+            <span className="text-ink-3 text-xs">
+              By <a className="underline underline-offset-2 hover:text-white" href="/about">Suriya</a>, founder
+            </span>
           </div>
           <h1 data-tune="" data-intro="" className="text-white text-4xl md:text-5xl lg:text-[3.4rem] leading-[1.1] mb-6" data-d="">
             {TITLE}
@@ -207,7 +211,7 @@ export default function BlogSmallBusinessGuide({ onCtaClick }: Props) {
               '@type': 'BlogPosting',
               headline: TITLE,
               description: DESCRIPTION,
-              author: { '@type': 'Organization', name: 'Glitchtune' },
+              author: { '@type': 'Person', '@id': 'https://glitchtune.com/about#suriya', name: 'Suriya', jobTitle: 'Founder', url: 'https://glitchtune.com/about' },
               publisher: { '@type': 'Organization', name: 'Glitchtune', logo: { '@type': 'ImageObject', url: 'https://glitchtune.com/apple-touch-icon.png', width: 180, height: 180 } },
               datePublished: PUBLISHED,
               dateModified: PUBLISHED,

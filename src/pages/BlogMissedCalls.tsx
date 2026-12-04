@@ -47,6 +47,10 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
             <time className="text-ink-3 text-xs" dateTime="2026-05-19">
               May 19, 2026
             </time>
+            <span className="text-moon-dim text-xs">|</span>
+            <span className="text-ink-3 text-xs">
+              By <a className="underline underline-offset-2 hover:text-white" href="/about">Suriya</a>, founder
+            </span>
           </div>
 
           <h1 data-tune="" data-intro=""
@@ -278,10 +282,10 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
               '@type': 'BlogPosting',
               headline: 'Why Businesses Still Lose Customers After the First Missed Call',
               description: 'Most businesses never realize how many opportunities disappear between "we missed your call" and the customer moving on.',
-              author: { '@type': 'Organization', name: 'Glitchtune' },
+              author: { '@type': 'Person', '@id': 'https://glitchtune.com/about#suriya', name: 'Suriya', jobTitle: 'Founder', url: 'https://glitchtune.com/about' },
               publisher: { '@type': 'Organization', name: 'Glitchtune', logo: { '@type': 'ImageObject', url: 'https://glitchtune.com/apple-touch-icon.png', width: 180, height: 180 } },
               datePublished: '2026-05-19',
-              dateModified: '2026-05-19',
+              dateModified: '2026-12-04',
               mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls' },
               image: 'https://glitchtune.com/og.png',
             }),
