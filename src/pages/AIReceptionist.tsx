@@ -1,5 +1,4 @@
-import { Phone, Calendar, Clock, MessageSquare, Users, Building, ArrowRight, CheckCircle, Star } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Phone, Calendar, Clock, MessageSquare, Users, Building } from 'lucide-react';
 import ServicePageLayout from '../components/service/ServicePageLayout';
 
 interface Props {
@@ -10,6 +9,7 @@ export default function AIReceptionist({ onCtaClick }: Props) {
   return (
     <ServicePageLayout
       title="Never Miss Another Business Call With an AI Receptionist"
+      seoTitle="AI Receptionist: Never Miss a Business Call"
       subtitle="A virtual receptionist that answers every call with warmth and professionalism, books appointments, handles inquiries, and routes calls, around the clock, without breaks or sick days."
       metaDescription="Every missed call is a missed opportunity. An AI receptionist that answers, books, and routes -- instantly, professionally, and without lunch breaks."
       heroKeyword="AI Receptionist"

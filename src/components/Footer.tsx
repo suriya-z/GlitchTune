@@ -2,6 +2,7 @@ import { memo } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ArrowRight, ArrowUp, Mail, Phone } from 'lucide-react';
 import { resourceLinks, serviceLinks } from './SiteNav';
+import { track } from '../lib/analytics';
 
 type Stop = { href: string; label: string; here?: boolean };
 
@@ -10,7 +11,8 @@ type Stop = { href: string; label: string; here?: boolean };
  * right, the name set large under them.
  */
 function Footer() {
-  const { pathname } = useLocation();
+  // /pricing/ is served the /pricing page: compare without the trailing slash, as the prerendered HTML does
+  const pathname = useLocation().pathname.replace(/(.)\/+$/, '$1');
   const home = pathname === '/' || pathname === '/index.html';
   const at = (id: string) => (home ? `#${id}` : `/#${id}`);
   const page = (s: { path: string; label: string }): Stop => ({ href: s.path, label: s.label, here: pathname === s.path });
@@ -32,7 +34,7 @@ function Footer() {
           </p>
           <ul className="foot__reach">
             <li>
-              <a href="tel:+12059641201">
+              <a href="tel:+12059641201" onClick={() => track('click_to_call', { place: 'footer' })}>
                 <Phone aria-hidden="true" />
                 +1 (205) 964-1201
               </a>

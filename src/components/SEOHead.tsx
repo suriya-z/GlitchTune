@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
+import { HOME_HEAD } from '../data/pages';
 
-interface SEOHeadProps {
+export interface SEOHeadProps {
   title: string;
   description: string;
   canonical: string;
@@ -10,15 +11,17 @@ interface SEOHeadProps {
   ogImage?: string;
 }
 
-export default function SEOHead({
-  title,
-  description,
-  canonical,
-  ogTitle,
-  ogDescription,
-  ogType = 'website',
-  ogImage = 'https://glitchtune.com/og.png',
-}: SEOHeadProps) {
+/**
+ * During the build's server render there is no document: the page's head is collected here instead, and
+ * scripts/prerender.js writes it into that page's HTML. One source for the head, in the browser and in the build.
+ */
+export const serverHead: { current: SEOHeadProps | null } = { current: null };
+
+export default function SEOHead(props: SEOHeadProps) {
+  if (typeof document === 'undefined') serverHead.current = props;
+
+  const { title, description, canonical, ogTitle, ogDescription, ogType = 'website', ogImage = 'https://glitchtune.com/og.png' } = props;
+
   useEffect(() => {
     document.title = title;
 
@@ -48,20 +51,17 @@ export default function SEOHead({
     setMeta('og:description', ogDescription || description, 'property');
     setMeta('og:type', ogType, 'property');
     setMeta('og:url', canonical, 'property');
-    setMeta('og:site_name', 'Glitchtune', 'property');
     setMeta('og:image', ogImage, 'property');
-    setMeta('og:image:width', '1200', 'property');
-    setMeta('og:image:height', '630', 'property');
-    setMeta('author', 'Glitchtune');
-    setMeta('publisher', 'Glitchtune');
 
     return () => {
-      document.title = 'Done-for-You AI Voice Agents, from $297 a Month | Glitchtune';
-      setMeta('description', 'Done-for-you AI voice agents that answer, book and follow up on every business call. From $297 a month, and you test a free agent on real calls first.');
-      setLink('canonical', 'https://glitchtune.com/');
-      setMeta('og:title', 'Done-for-You AI Voice Agents, from $297 a Month | Glitchtune', 'property');
-      setMeta('og:description', 'Done-for-you AI voice agents that answer, book and follow up on every business call. From $297 a month, and you test a free agent on real calls first.', 'property');
-      setMeta('og:url', 'https://glitchtune.com/', 'property');
+      document.title = HOME_HEAD.title;
+      setMeta('description', HOME_HEAD.description);
+      setLink('canonical', HOME_HEAD.canonical);
+      setMeta('og:title', HOME_HEAD.title, 'property');
+      setMeta('og:description', HOME_HEAD.description, 'property');
+      setMeta('og:type', 'website', 'property');
+      setMeta('og:url', HOME_HEAD.canonical, 'property');
+      setMeta('og:image', 'https://glitchtune.com/og.png', 'property');
     };
   }, [title, description, canonical, ogTitle, ogDescription, ogType, ogImage]);
 

@@ -495,6 +495,11 @@ html.lenis body {
 }
 
 /* ---- hero: the headline, and one call played live beside it ---- */
+/* the turned cards reach a few pixels past the viewport's right edge: clip them there instead of letting the
+   page scroll sideways */
+.hero {
+  overflow-x: clip;
+}
 .hero__stage {
   min-height: 100svh;
   align-items: center;
@@ -1046,6 +1051,9 @@ html:not(.motion) .cal__stamp {
   padding-top: 0.9rem;
   border-top: 1px solid rgb(241 239 233 / 0.25);
   color: var(--amber);
+  /* the card takes the section's ink as its ground: pull the amber towards the card's ink so it reads on paper
+     (about 6:1) as well as on night */
+  color: color-mix(in srgb, var(--amber) 45%, var(--bg));
   font-weight: 560;
 }
 
@@ -2774,6 +2782,10 @@ html:not(.motion) .band:not(.is-shown) {
 }
 .sol-call .data {
   opacity: 0.6;
+}
+/* on the amber card 60% ink falls just under 4.5:1 */
+.sol-call:nth-child(4) .data {
+  opacity: 0.75;
 }
 .sol-call h3 {
   margin-top: auto;

@@ -1,5 +1,4 @@
-import { PhoneIncoming, PhoneOutgoing, BarChart3, Clock, Users, Zap, ArrowRight, CheckCircle } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { PhoneIncoming, PhoneOutgoing, BarChart3, Clock, Users, Zap, CheckCircle } from 'lucide-react';
 import ServicePageLayout from '../components/service/ServicePageLayout';
 
 interface Props {

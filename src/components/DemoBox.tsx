@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Loader2, Play, Square } from 'lucide-react';
 import { useTTS } from '../hooks/useTTS';
 import { setVoice } from '../motion/signal';
+import { track } from '../lib/analytics';
 
 const MAX_CHARS = 500;
 
@@ -85,7 +86,10 @@ export default function DemoBox() {
   };
   const onPlay = () => {
     if (state === 'playing') stop();
-    else if (text.trim()) play(`${voice.cue} ${text.trim()}`, { voice_id: voice.voiceId });
+    else if (text.trim()) {
+      track('demo_play');
+      play(`${voice.cue} ${text.trim()}`, { voice_id: voice.voiceId });
+    }
   };
 
   return (

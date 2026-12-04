@@ -14,6 +14,8 @@ const SERVICE_PAGES = [
 
 interface ServicePageLayoutProps {
   title: string;
+  /** a shorter <title> for search results, when the H1 is too long for one */
+  seoTitle?: string;
   subtitle: string;
   metaDescription: string;
   heroKeyword: string;
@@ -23,6 +25,7 @@ interface ServicePageLayoutProps {
 
 export default function ServicePageLayout({
   title,
+  seoTitle,
   subtitle,
   metaDescription,
   heroKeyword,
@@ -70,7 +73,7 @@ export default function ServicePageLayout({
   return (
     <div className="pt-12">
       <SEOHead
-        title={`${title} | Glitchtune`}
+        title={`${seoTitle ?? title} | Glitchtune`}
         description={metaDescription}
         canonical={canonicalUrl}
         ogTitle={title}

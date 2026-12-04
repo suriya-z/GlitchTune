@@ -45,7 +45,8 @@ export function Logo({ href }: { href: string }) {
  * under the bar, Pricing is a page. The needle rests on the reader's place and swings to a station in hand.
  */
 function SiteNav() {
-  const { pathname } = useLocation();
+  // /pricing/ is served the /pricing page: compare without the trailing slash, as the prerendered HTML does
+  const pathname = useLocation().pathname.replace(/(.)\/+$/, '$1');
   const home = pathname === '/' || pathname === '/index.html';
   const [open, setOpen] = useState<BandId | null>(null);
   const [menu, setMenu] = useState(false);

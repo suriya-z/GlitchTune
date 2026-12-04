@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { X, Send, Loader2, CheckCircle, Headphones, Globe, ShoppingCart, Heart, Gamepad2, Hotel, Users, Truck } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { insertRow } from '../lib/supabase';
+import { track } from '../lib/analytics';
 
 interface ContactFormModalProps {
   isOpen: boolean;
@@ -70,7 +71,7 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
 
     setFormState('submitting');
 
-    const { error } = await supabase.from('leads').insert({
+    const { error } = await insertRow('leads', {
       full_name: fullName.trim(),
       email: email.trim(),
       phone: phone.trim() || null,
@@ -85,6 +86,7 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
       setTimeout(() => setFormState('idle'), 3000);
     } else {
       setFormState('success');
+      track('generate_lead', { form: 'contact' });
     }
   };
 

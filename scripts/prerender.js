@@ -1,178 +1,124 @@
-import { readFileSync, writeFileSync, existsSync } from 'fs';
-import { execSync } from 'child_process';
+// Turns the built single-page app into one real HTML file per page, with no browser: the React tree is rendered
+// in Node by the server bundle (src/entry-server.tsx). Writes each page's head and body, 404.html, sitemap.xml and
+// _redirects, all from the one page list in src/data/pages.ts.
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
-import { createServer } from 'http';
-import puppeteer from 'puppeteer';
+import { fileURLToPath, pathToFileURL } from 'url';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const distDir = join(__dirname, '..', 'dist');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const distDir = join(root, 'dist');
+const ORIGIN = 'https://glitchtune.com';
 
-const routes = [
-  '/',
-  '/ai-voice-agent-services',
-  '/ai-phone-agent',
-  '/ai-receptionist',
-  '/ai-call-automation',
-  '/conversational-ai-services',
-  '/faq',
-  '/pricing',
-  '/blog',
-  '/compare/ai-voice-agents-vs-call-centers',
-  '/compare/ai-receptionist-vs-answering-service',
-  '/blog/why-businesses-still-lose-customers-after-missed-calls',
-  '/blog/ai-phone-agent-for-small-business',
-  '/solutions',
-  '/solutions/healthcare',
-  '/solutions/dental',
-  '/solutions/real-estate',
-  '/solutions/restaurants',
-  '/solutions/automotive',
-  '/solutions/hospitality',
-  '/solutions/financial-services',
-  '/solutions/insurance',
-  '/solutions/retail',
-  '/solutions/home-services',
-  '/solutions/legal',
-  '/solutions/recruiting',
-  '/solutions/logistics',
-  '/use-cases/inbound-calls',
-  '/use-cases/outbound-calls',
-  '/use-cases/appointment-scheduling',
-  '/use-cases/lead-qualification',
-  '/use-cases/customer-support',
-  '/use-cases/after-hours',
-];
+const { render, pages, HOME_HEAD } = await import(pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href);
 
-function serveStatic(dir, port) {
-  return new Promise((resolve) => {
-    const server = createServer((req, res) => {
-      let filePath = join(dir, req.url === '/' ? 'index.html' : req.url);
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const shell = readFileSync(join(distDir, 'index.html'), 'utf-8');
+if (!shell.includes('<div id="root"></div>')) throw new Error('dist/index.html has no empty <div id="root"></div> to fill');
 
-      // SPA fallback: if no extension, serve the route's index.html or root index.html
-      if (!filePath.includes('.')) {
-        const routeIndex = join(filePath, 'index.html');
-        try {
-          readFileSync(routeIndex);
-          filePath = routeIndex;
-        } catch {
-          filePath = join(dir, 'index.html');
-        }
-      }
+/** Replace one tag in the head, and fail loudly if the template no longer has it. */
+function swap(html, pattern, value, what) {
+  if (!pattern.test(html)) throw new Error(`index.html is missing ${what}`);
+  // a function, so "$&" and friends in page text are never read as replacement patterns
+  return html.replace(pattern, () => value);
+}
 
-      try {
-        const content = readFileSync(filePath);
-        const ext = filePath.split('.').pop();
-        const mimeTypes = {
-          html: 'text/html',
-          js: 'application/javascript',
-          css: 'text/css',
-          svg: 'image/svg+xml',
-          png: 'image/png',
-          webp: 'image/webp',
-          woff2: 'font/woff2',
-        };
-        res.writeHead(200, { 'Content-Type': mimeTypes[ext] || 'application/octet-stream' });
-        res.end(content);
-      } catch {
-        // SPA fallback
-        const fallback = readFileSync(join(dir, 'index.html'));
-        res.writeHead(200, { 'Content-Type': 'text/html' });
-        res.end(fallback);
-      }
+function pageHtml({ path, lastmod }, head, body) {
+  const url = path === '/' ? `${ORIGIN}/` : `${ORIGIN}${path}`;
+  if (head.canonical !== url) throw new Error(`${path}: SEOHead canonical is ${head.canonical}, expected ${url}`);
+  const ogTitle = head.ogTitle || head.title;
+  const ogDescription = head.ogDescription || head.description;
+  let html = shell;
+  html = swap(html, /<title>[^<]*<\/title>/, `<title>${esc(head.title)}</title>`, '<title>');
+  html = swap(html, /<meta name="description" content="[^"]*"/, `<meta name="description" content="${esc(head.description)}"`, 'meta description');
+  html = swap(html, /<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${url}"`, 'canonical');
+  html = swap(html, /<meta property="og:title" content="[^"]*"/, `<meta property="og:title" content="${esc(ogTitle)}"`, 'og:title');
+  html = swap(html, /<meta property="og:description" content="[^"]*"/, `<meta property="og:description" content="${esc(ogDescription)}"`, 'og:description');
+  html = swap(html, /<meta property="og:url" content="[^"]*"/, `<meta property="og:url" content="${url}"`, 'og:url');
+  html = swap(html, /<meta property="og:type" content="[^"]*"/, `<meta property="og:type" content="${head.ogType || 'website'}"`, 'og:type');
+  const webPage = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: head.title.replace(/ \| Glitchtune.*$/, ''),
+    description: head.description,
+    inLanguage: 'en',
+    dateModified: lastmod,
+    isPartOf: { '@id': `${ORIGIN}/#website` },
+    publisher: { '@id': `${ORIGIN}/#organization` },
+  };
+  const blocks = [webPage];
+  // a page one level down that does not describe its own trail gets Home > page
+  if (path !== '/' && !body.includes('"BreadcrumbList"')) {
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
+        { '@type': 'ListItem', position: 2, name: webPage.name, item: url },
+      ],
     });
-    server.listen(port, () => resolve(server));
-  });
-}
-
-// CI caches node_modules, so puppeteer's postinstall (the Chrome download) is skipped on cached builds.
-async function ensureChrome() {
-  const custom = process.env.PUPPETEER_EXECUTABLE_PATH;
-  if (custom) {
-    if (!existsSync(custom)) throw new Error(`PUPPETEER_EXECUTABLE_PATH does not exist: ${custom}`);
-    return;
   }
-  if (existsSync(await puppeteer.executablePath())) return;
-  console.log('Chrome not found, installing it for puppeteer...');
-  execSync('npx puppeteer browsers install chrome', { stdio: 'inherit' });
-  if (!existsSync(await puppeteer.executablePath())) throw new Error('Chrome install finished but the binary is still missing');
+  const ld = blocks.map((b) => `  <script type="application/ld+json">${JSON.stringify(b)}</script>\n`).join('');
+  html = html.replace('</head>', () => `${ld}  </head>`);
+  return html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
 }
 
-async function renderPage(browser, url) {
-  const page = await browser.newPage();
-  const problems = [];
-  page.on('pageerror', (err) => problems.push(`page error: ${err.message}`));
-  page.on('requestfailed', (req) => {
-    if (req.url().startsWith(url.origin)) problems.push(`request failed: ${req.url()} (${req.failure()?.errorText})`);
-  });
-  page.on('console', (msg) => {
-    if (msg.type() === 'error') console.warn(`  console error on ${url.pathname}: ${msg.text()}`);
-  });
-  await page.evaluateOnNewDocument(() => {
-    window.__PRERENDER__ = true;
-  });
-  await page.goto(url.href, { waitUntil: 'networkidle0', timeout: 30000 });
-  await page.waitForSelector('#root > *', { timeout: 10000 });
-  const result = await page.evaluate(() => ({
-    html: document.getElementById('root').innerHTML,
-    h1: document.querySelector('#root h1')?.textContent?.trim() ?? '',
-    notFound: !!document.querySelector('#root .lost'),
-  }));
-  await page.close();
-  if (problems.length) throw new Error(`${url.pathname}:\n  ${problems.join('\n  ')}`);
-  return result;
+const isNotFound = (body) => body.includes('class="lost');
+const seen = new Map();
+
+for (const page of pages) {
+  const { html: body, head: pageHead } = await render(page.path);
+  if (isNotFound(body)) throw new Error(`${page.path} rendered the not-found page: is its route in App.tsx?`);
+  const head = page.path === '/' ? HOME_HEAD : pageHead;
+  if (!head) throw new Error(`${page.path} renders no <SEOHead>: every inner page needs one`);
+  if (seen.has(head.title)) throw new Error(`${page.path} has the same title as ${seen.get(head.title)}: "${head.title}"`);
+  seen.set(head.title, page.path);
+
+  const out = page.path === '/' ? join(distDir, 'index.html') : join(distDir, page.path, 'index.html');
+  mkdirSync(dirname(out), { recursive: true });
+  const html = pageHtml(page, head, body);
+  writeFileSync(out, html);
+  console.log(`Prerendered ${page.path} (${(Buffer.byteLength(html) / 1024).toFixed(1)} KB)`);
 }
 
-function injectRoot(html, content, file) {
-  if (!html.includes('<div id="root"></div>')) throw new Error(`${file} has no empty <div id="root"></div> to fill`);
-  return html.replace('<div id="root"></div>', `<div id="root">${content}</div>`);
+// 404.html: Netlify serves it, with a 404 status, for any address that is not a page
+{
+  const { html: body } = await render('/this-page-does-not-exist');
+  if (!isNotFound(body)) throw new Error('an unknown address did not render the not-found page');
+  const html = shell
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
+    .replace(/<title>[^<]*<\/title>/, '<title>Number not in service | Glitchtune</title>')
+    .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex" />')
+    .replace(/\s*<link rel="canonical"[^>]*>/, '')
+    .replace(/\s*<meta property="og:url"[^>]*>/, '');
+  writeFileSync(join(distDir, '404.html'), html);
+  console.log('Prerendered 404.html');
 }
 
-async function prerender() {
-  const port = 4173;
-  const server = await serveStatic(distDir, port);
-  console.log(`Static server running on port ${port}`);
-
-  await ensureChrome();
-  const browser = await puppeteer.launch({
-    headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
-  });
-
-  // the empty shell, before any route is written into it: the 404 page is built from it
-  const shell = readFileSync(join(distDir, 'index.html'), 'utf-8');
-
-  for (const route of routes) {
-    const htmlPath = route === '/' ? join(distDir, 'index.html') : join(distDir, route, 'index.html');
-    if (!existsSync(htmlPath)) throw new Error(`${htmlPath} is missing: did generate-routes.js run?`);
-
-    const { html: content, h1, notFound } = await renderPage(browser, new URL(route, `http://localhost:${port}`));
-    if (notFound) throw new Error(`${route} rendered the not-found page`);
-    if (!h1) throw new Error(`${route} rendered without an <h1>`);
-
-    const html = injectRoot(readFileSync(htmlPath, 'utf-8'), content, htmlPath);
-    writeFileSync(htmlPath, html);
-    console.log(`Prerendered: ${route} (${(Buffer.byteLength(html) / 1024).toFixed(1)} KB) h1="${h1.slice(0, 60)}"`);
-  }
-
-  // 404.html: static hosts serve it, with a 404 status, for any address that is not a page
-  {
-    const { html: content, notFound } = await renderPage(browser, new URL('/this-page-does-not-exist', `http://localhost:${port}`));
-    if (!notFound) throw new Error('an unknown address did not render the not-found page');
-    const html = injectRoot(shell, content, '404 shell')
-      .replace(/<title>[^<]*<\/title>/, '<title>Number not in service | Glitchtune</title>')
-      .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex" />')
-      .replace(/\s*<link rel="canonical"[^>]*>/, '');
-    writeFileSync(join(distDir, '404.html'), html);
-    console.log(`Prerendered: 404.html (${(Buffer.byteLength(html) / 1024).toFixed(1)} KB)`);
-  }
-
-  await browser.close();
-  server.close();
-  console.log(`\nPrerendered ${routes.length} routes with full DOM content.`);
-}
-
-prerender().catch((err) => {
-  console.error('Prerender failed:', err);
-  process.exit(1);
+// sitemap.xml
+const urls = pages.map(({ path, lastmod }) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) throw new Error(`Invalid lastmod "${lastmod}" for ${path}`);
+  return `  <url>\n    <loc>${path === '/' ? `${ORIGIN}/` : `${ORIGIN}${path}`}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
 });
+writeFileSync(
+  join(distDir, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
+);
+console.log(`Wrote sitemap.xml with ${urls.length} URLs`);
+
+// _redirects: each page is served from its folder at the address without a trailing slash (the canonical form),
+// rather than Netlify's default redirect to the slashed address. Netlify matches a rule with or without the
+// trailing slash, so a slash-removing 301 here would loop: the canonical tag settles the slashed form instead.
+// Unknown addresses fall through to 404.html.
+const redirects = ['/index.html  /  301!', ...pages.filter((p) => p.path !== '/').map((p) => `${p.path}  ${p.path}/index.html  200`)];
+writeFileSync(join(distDir, '_redirects'), `${redirects.join('\n')}\n`);
+console.log('Wrote _redirects');
+
+// llms.txt may only link to pages that exist
+const known = new Set(pages.map((p) => p.path));
+const llms = readFileSync(join(distDir, 'llms.txt'), 'utf-8');
+const broken = [...llms.matchAll(/\]\(https:\/\/glitchtune\.com([^)]*)\)/g)].map((m) => m[1] || '/').filter((p) => !known.has(p));
+if (broken.length) throw new Error(`llms.txt links to pages that do not exist: ${broken.join(', ')}`);
+if (!existsSync(join(distDir, 'robots.txt'))) throw new Error('robots.txt is missing from dist');
+console.log(`\nPrerendered ${pages.length} pages and 404.html.`);

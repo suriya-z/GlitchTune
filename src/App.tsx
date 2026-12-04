@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage';
 import { Engine, PageReady } from './engine/react';
 import { page } from './routes';
 import { solutionLinks } from './data/solutionLinks';
+import { track } from './lib/analytics';
 
 const ContactFormModal = lazy(() => import('./components/ContactFormModal'));
 
@@ -52,7 +53,10 @@ function Inner({ children }: { children: React.ReactNode }) {
 
 function App() {
   const [contactOpen, setContactOpen] = useState(false);
-  const openContact = useCallback(() => setContactOpen(true), []);
+  const openContact = useCallback(() => {
+    track('contact_open', { page: window.location.pathname });
+    setContactOpen(true);
+  }, []);
   const home = (
     <Shell>
       <HomePage />

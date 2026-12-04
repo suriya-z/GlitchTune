@@ -10,7 +10,7 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
   return (
     <div className="min-h-screen bg-night-0 pt-20 pb-24">
       <SEOHead
-        title="Why Businesses Still Lose Customers After the First Missed Call | Glitchtune"
+        title="Why Businesses Lose Customers After a Missed Call | Glitchtune"
         description="Most businesses never realize how many opportunities disappear between 'we missed your call' and the customer moving on. Here's what's actually happening."
         canonical="https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls"
       />

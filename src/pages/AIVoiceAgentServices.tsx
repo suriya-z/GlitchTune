@@ -1,4 +1,4 @@
-import { Phone, Zap, Globe, Clock, BarChart3, Shield, Users, Headphones, Building2, ShoppingCart, GraduationCap, ArrowRight } from 'lucide-react';
+import { Zap, Globe, Clock, BarChart3, Shield, Users, Headphones, Building2, ShoppingCart, GraduationCap, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ServicePageLayout from '../components/service/ServicePageLayout';
 
@@ -130,7 +130,8 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
         <h2 className="text-white text-3xl md:text-4xl mb-10" data-d="">
           Glitchtune vs. traditional solutions
         </h2>
-        <div className="overflow-x-auto">
+        {/* scrolls sideways on a phone: focusable so a keyboard can scroll it too */}
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Glitchtune compared with traditional solutions">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-line">

@@ -4,5 +4,3 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  # Inside node_modules so Netlify's dependency cache keeps Chrome between builds.
-  PUPPETEER_CACHE_DIR = "/opt/build/repo/node_modules/.cache/puppeteer"

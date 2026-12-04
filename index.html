@@ -28,59 +28,204 @@
     <title>Done-for-You AI Voice Agents, from $297 a Month | Glitchtune</title>
     <link rel="canonical" href="https://glitchtune.com/" />
     <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://glitchtune.com/#organization",
+   "name": "Glitchtune",
+   "url": "https://glitchtune.com/",
+   "description": "Glitchtune builds and runs AI voice agents that answer and make business phone calls: booking appointments, qualifying leads and handing harder calls to a person.",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://glitchtune.com/apple-touch-icon.png",
+    "width": 180,
+    "height": 180
+   },
+   "image": "https://glitchtune.com/og.png",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+1-205-964-1201",
+    "email": "303suriya@gmail.com",
+    "contactType": "sales",
+    "availableLanguage": "English"
+   },
+   "knowsAbout": [
+    "AI voice agents",
+    "AI receptionists",
+    "Conversational AI",
+    "Call automation"
+   ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://glitchtune.com/#service",
+   "name": "Done-for-you AI voice agents",
+   "serviceType": "AI voice agent",
+   "provider": {
+    "@id": "https://glitchtune.com/#organization"
+   },
+   "areaServed": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-    {
-      "@type": "ProfessionalService",
-      "@id": "https://glitchtune.com/#organization",
-      "name": "Glitchtune",
-      "description": "Glitchtune builds and deploys human-like AI voice agents that automate inbound and outbound calls for businesses across 12+ industries.",
-      "url": "https://glitchtune.com/",
-      "logo": {"@type": "ImageObject", "url": "https://glitchtune.com/apple-touch-icon.png", "width": 180, "height": 180},
-      "image": "https://glitchtune.com/og.png",
-      "areaServed": [
-        {"@type": "Country", "name": "United States"},
-        {"@type": "Country", "name": "Canada"},
-        {"@type": "Country", "name": "United Kingdom"},
-        {"@type": "Country", "name": "Australia"}
-      ],
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "AI Voice Agent Services",
-        "itemListElement": [
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI Voice Agents"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI Phone Agents"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI Receptionist"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI Call Automation"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Conversational AI"}}
-        ]
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+1-205-964-1201",
-        "email": "303suriya@gmail.com",
-        "contactType": "sales"
-      },
-      "knowsAbout": ["Voice AI", "Conversational AI", "Call Center Automation", "AI Voice Agents", "Natural Language Processing"]
+     "@type": "Country",
+     "name": "United States"
     },
     {
-      "@type": "WebSite",
-      "@id": "https://glitchtune.com/#website",
-      "name": "Glitchtune",
-      "url": "https://glitchtune.com/",
-      "publisher": {"@id": "https://glitchtune.com/#organization"}
+     "@type": "Country",
+     "name": "Canada"
     },
-    {"@type": "WebPage", "@id": "https://glitchtune.com/#webpage", "url": "https://glitchtune.com/", "name": "Done-for-You AI Voice Agents, from $297 a Month",
-      "isPartOf": {"@id": "https://glitchtune.com/#website"},
-      "about": {"@id": "https://glitchtune.com/#organization"},
-      "speakable": {
-        "@type": "SpeakableSpecification",
-        "cssSelector": ["#root h1", "#root header p"]
+    {
+     "@type": "Country",
+     "name": "United Kingdom"
+    },
+    {
+     "@type": "Country",
+     "name": "Australia"
+    }
+   ],
+   "description": "Glitchtune designs, connects, tests and runs an AI voice agent on your business line. It answers inbound calls, makes outbound calls, books into your calendar and logs each call in your CRM.",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Starter",
+     "description": "1,000 minutes a month, one inbound agent, calendar booking and basic training.",
+     "url": "https://glitchtune.com/pricing",
+     "priceCurrency": "USD",
+     "price": 297,
+     "priceSpecification": [
+      {
+       "@type": "UnitPriceSpecification",
+       "price": 297,
+       "priceCurrency": "USD",
+       "unitText": "MONTH",
+       "referenceQuantity": {
+        "@type": "QuantitativeValue",
+        "value": 1,
+        "unitCode": "MON"
+       }
+      },
+      {
+       "@type": "UnitPriceSpecification",
+       "price": 997,
+       "priceCurrency": "USD",
+       "priceComponentType": "https://schema.org/Installment",
+       "name": "One-time setup"
+      },
+      {
+       "@type": "UnitPriceSpecification",
+       "price": 0.42,
+       "priceCurrency": "USD",
+       "unitText": "minute above the 1,000 included",
+       "referenceQuantity": {
+        "@type": "QuantitativeValue",
+        "value": 1,
+        "unitCode": "MIN"
+       }
       }
+     ],
+     "itemOffered": {
+      "@id": "https://glitchtune.com/#service"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Growth",
+     "description": "4,000 minutes a month, inbound and outbound agent, CRM sync and priority support.",
+     "url": "https://glitchtune.com/pricing",
+     "priceCurrency": "USD",
+     "price": 697,
+     "priceSpecification": [
+      {
+       "@type": "UnitPriceSpecification",
+       "price": 697,
+       "priceCurrency": "USD",
+       "unitText": "MONTH",
+       "referenceQuantity": {
+        "@type": "QuantitativeValue",
+        "value": 1,
+        "unitCode": "MON"
+       }
+      },
+      {
+       "@type": "UnitPriceSpecification",
+       "price": 2497,
+       "priceCurrency": "USD",
+       "priceComponentType": "https://schema.org/Installment",
+       "name": "One-time setup"
+      },
+      {
+       "@type": "UnitPriceSpecification",
+       "price": 0.28,
+       "priceCurrency": "USD",
+       "unitText": "minute above the 4,000 included",
+       "referenceQuantity": {
+        "@type": "QuantitativeValue",
+        "value": 1,
+        "unitCode": "MIN"
+       }
+      }
+     ],
+     "itemOffered": {
+      "@id": "https://glitchtune.com/#service"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Scale",
+     "description": "10,000 minutes a month, multi-agent system, custom call flows and a dedicated success manager.",
+     "url": "https://glitchtune.com/pricing",
+     "priceCurrency": "USD",
+     "price": 1497,
+     "priceSpecification": [
+      {
+       "@type": "UnitPriceSpecification",
+       "price": 1497,
+       "priceCurrency": "USD",
+       "unitText": "MONTH",
+       "referenceQuantity": {
+        "@type": "QuantitativeValue",
+        "value": 1,
+        "unitCode": "MON"
+       }
+      },
+      {
+       "@type": "UnitPriceSpecification",
+       "price": 4997,
+       "priceCurrency": "USD",
+       "priceComponentType": "https://schema.org/Installment",
+       "name": "One-time setup"
+      },
+      {
+       "@type": "UnitPriceSpecification",
+       "price": 0.19,
+       "priceCurrency": "USD",
+       "unitText": "minute above the 10,000 included",
+       "referenceQuantity": {
+        "@type": "QuantitativeValue",
+        "value": 1,
+        "unitCode": "MIN"
+       }
+      }
+     ],
+     "itemOffered": {
+      "@id": "https://glitchtune.com/#service"
+     }
     }
-      ]
-    }
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://glitchtune.com/#website",
+   "name": "Glitchtune",
+   "url": "https://glitchtune.com/",
+   "publisher": {
+    "@id": "https://glitchtune.com/#organization"
+   },
+   "inLanguage": "en"
+  }
+ ]
+}
     </script>
   </head>
   <body>

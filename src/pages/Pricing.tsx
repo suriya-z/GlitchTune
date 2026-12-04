@@ -35,7 +35,7 @@ const PLANS: Plan[] = [
     bestFor: 'Solo operators, clinics, coaches',
     gets: 'Inbound-only agent + calendar booking + basic training',
     tagline: 'One agent that answers your calls and books appointments.',
-    blurb: 'Perfect first blood. Clean inbound. Calendar locked. Revenue starts flowing.',
+    blurb: 'Every inbound call answered and booked straight into your calendar.',
   },
   {
     id: 'full-glitch',
@@ -47,7 +47,7 @@ const PLANS: Plan[] = [
     bestFor: 'Growing businesses, ecom, real estate',
     gets: 'Inbound + Outbound + full sales agent + CRM sync + priority support',
     tagline: 'Answers calls, makes calls and keeps your CRM up to date.',
-    blurb: 'Inbound. Outbound. Full sales flow. Your competitors will think you hired an entire team.',
+    blurb: 'Inbound and outbound calls, a full sales flow and every call logged in your CRM.',
     featured: true,
   },
   {
@@ -60,7 +60,7 @@ const PLANS: Plan[] = [
     bestFor: 'Call centers, high-volume teams',
     gets: 'Multi-agent system + custom flows + white-glove optimization + dedicated success manager',
     tagline: 'Several agents for a busy line, with a dedicated success manager.',
-    blurb: 'We build a whole army of agents. You just watch the dashboard go green.',
+    blurb: 'Several agents share a busy line, and a success manager keeps tuning them.',
   },
   {
     id: 'empire-mode',
@@ -69,10 +69,10 @@ const PLANS: Plan[] = [
     monthly: null,
     minutes: null,
     overage: null,
-    bestFor: 'Big players who want world domination',
+    bestFor: 'Large teams with custom requirements',
     gets: 'Full custom multi-language, multi-channel, white-label, unlimited everything',
     tagline: 'Multi-language, multi-channel or white-label, priced to your volume.',
-    blurb: 'Custom everything. Unlimited scale. Let\u2019s rewrite the rules together.',
+    blurb: 'Languages, channels and volume shaped around your operation.',
   },
 ];
 
@@ -121,10 +121,10 @@ export default function Pricing({ onCtaClick }: PricingProps) {
     <div className="pt-12 bg-night-0 min-h-screen">
       <SEOHead
         title="AI Voice Agent Pricing & Plans | Glitchtune"
-        description="Simple, predictable pricing for AI voice agents. Use the call volume calculator to find your perfect plan and lock in transparent monthly minutes with no surprise bills."
+        description="AI voice agent plans from $297 a month with minutes included, plus a one-time setup you pay only after testing a free agent. See which plan fits your volume."
         canonical={canonicalUrl}
-        ogTitle="Glitch Your Call Costs Into Pure Profit"
-        ogDescription="Tell us your volume. We tell you exactly how much money you\u2019re about to print."
+        ogTitle="AI voice agent pricing: plans from $297 a month"
+        ogDescription="Plans from $297 a month with minutes included. Test a free agent on real calls before you pay for setup or a plan."
       />
 
 
@@ -139,13 +139,13 @@ export default function Pricing({ onCtaClick }: PricingProps) {
             className="text-white text-4xl md:text-5xl lg:text-6xl leading-[1.1] mb-6"
             data-d=""
           >
-            Glitch Your Call Costs Into Pure Profit
+            AI voice agent pricing, from $297 a month
           </h1>
           <p className="text-ink-2 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-4">
             Human-like AI voice agents that never sleep, never complain, and never inflate your budget.
           </p>
           <p className="text-ink-3 text-base leading-relaxed max-w-2xl mx-auto mb-10">
-            Tell us your volume. We tell you exactly how much money you&rsquo;re about to print.
+            Tell us your call volume and the calculator shows the plan that costs you least, overage included.
           </p>
           <button
             onClick={scrollToCalculator}
@@ -263,7 +263,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
                   >
                     {result.plan.id === 'empire-mode'
                       ? 'Book Your Custom Build Call'
-                      : `Lock This Plan \u2192 Book Implementation Call`}
+                      : 'Get your free test agent on this plan'}
                     <ArrowRight size={16} />
                   </button>
                 </div>
@@ -271,7 +271,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
             )}
           </div>
           <p className="text-center text-ink-3 text-sm mt-4">
-            &ldquo;Most businesses stay under their included minutes. We make damn sure of it.&rdquo;
+            Most businesses stay under their included minutes, and we tell you before a busy month takes you over.
           </p>
         </div>
       </section>
@@ -281,10 +281,10 @@ export default function Pricing({ onCtaClick }: PricingProps) {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-4">
             <h2 className="text-white text-3xl md:text-4xl mb-3" data-d="">
-              Choose Your Weapon of Mass Conversion
+              Choose your plan
             </h2>
             <p className="text-ink-2 text-base md:text-lg">
-              Three ways to glitch the system. One way to stay broke. Pick wisely.
+              Every plan includes building your agent and a monthly bundle of minutes. You test a free agent before you pay for either.
             </p>
           </div>
 
@@ -360,7 +360,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
                       : 'border border-line-2 text-white hover:border-amber'
                   }`}
                 >
-                  {plan.monthly !== null ? `Start with ${currency(plan.setup!)} Setup` : 'Talk to Us'}
+                  {plan.monthly !== null ? 'Get your free test agent' : 'Talk to us'}
                   <ArrowRight size={14} />
                 </button>
               </div>

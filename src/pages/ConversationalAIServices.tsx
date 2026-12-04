@@ -1,5 +1,4 @@
-import { MessageCircle, Brain, GitBranch, Layers, Globe, Shield, ArrowRight, CheckCircle, Zap, BarChart3 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Brain, GitBranch, Layers, Globe, Shield, Zap } from 'lucide-react';
 import ServicePageLayout from '../components/service/ServicePageLayout';
 
 interface Props {
@@ -10,6 +9,7 @@ export default function ConversationalAIServices({ onCtaClick }: Props) {
   return (
     <ServicePageLayout
       title="Conversational AI That Actually Resolves Customer Issues"
+      seoTitle="Conversational AI Services That Resolve Calls"
       subtitle="Go beyond chatbots and IVR menus. Our conversational AI platform powers natural, context-aware interactions across voice, chat, and messaging, unified under one intelligent system."
       metaDescription="Beyond chatbots and IVR menus. Conversational AI that understands context, remembers the thread, and actually resolves issues across voice and text."
       heroKeyword="Conversational AI Services"
@@ -38,7 +38,8 @@ export default function ConversationalAIServices({ onCtaClick }: Props) {
         <h2 className="text-white text-3xl md:text-4xl mb-10" data-d="">
           What separates us from chatbots
         </h2>
-        <div className="overflow-x-auto">
+        {/* scrolls sideways on a phone: focusable so a keyboard can scroll it too */}
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Glitchtune compared with chatbots">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-line">

@@ -35,6 +35,7 @@ export default function CompareReceptionistVsAnsweringService({ onCtaClick }: Pr
   return (
     <ComparisonPageLayout
       title="AI Receptionist vs Answering Service: Which Fits Your Business"
+      seoTitle="AI Receptionist vs Answering Service"
       subtitle="What an AI receptionist does better, where a human answering service is still the better fit, and how the costs compare."
       heroKeyword="Comparison"
       competitorName="Answering Service"

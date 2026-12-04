@@ -36,6 +36,8 @@ export default function CompareVoiceAgentsVsCallCenters({ onCtaClick }: Props) {
   return (
     <ComparisonPageLayout
       title="AI Voice Agents vs Call Centers: Lower Cost, Zero Hold Times"
+      seoTitle="AI Voice Agents vs Call Centers Compared"
+      description="AI voice agents vs a staffed call center: coverage, hold times, go-live time and per-minute cost, and where people still do the job better."
       subtitle="Traditional call centers are expensive, slow to scale, and inconsistent. AI voice agents deliver 24/7 coverage on a monthly plan priced by the minute, without sacrificing the human-like experience callers expect."
       heroKeyword="Comparison"
       competitorName="Traditional Call Center"

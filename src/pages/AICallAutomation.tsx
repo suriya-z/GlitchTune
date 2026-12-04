@@ -1,5 +1,4 @@
-import { Cog, TrendingUp, Layers, RefreshCw, BarChart3, Workflow, ArrowRight, CheckCircle, Clock, DollarSign } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Cog, TrendingUp, Layers, RefreshCw, BarChart3, Workflow, CheckCircle, Clock, DollarSign } from 'lucide-react';
 import ServicePageLayout from '../components/service/ServicePageLayout';
 
 interface Props {
@@ -11,7 +10,7 @@ export default function AICallAutomation({ onCtaClick }: Props) {
     <ServicePageLayout
       title="AI Call Automation Without Hiring More Staff"
       subtitle="Eliminate repetitive call workflows, reduce handle times by 45%, and scale your voice operations without adding headcount. Purpose-built automation for high-volume call environments."
-      metaDescription="Stop hiring for call volume you can automate. AI call automation that handles routing, follow-ups, and workflows -- so your team focuses on calls that actually need them."
+      metaDescription="Stop hiring for call volume you can automate. AI call automation handles routing, follow-ups and workflows, so your team takes the calls that need a person."
       heroKeyword="AI Call Automation"
       onCtaClick={onCtaClick}
     >

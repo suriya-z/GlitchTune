@@ -11,6 +11,10 @@ interface Feature {
 
 interface ComparisonPageLayoutProps {
   title: string;
+  /** a shorter <title> for search results, when the H1 is too long for one */
+  seoTitle?: string;
+  /** the meta description; defaults to the subtitle */
+  description?: string;
   subtitle: string;
   heroKeyword: string;
   competitorName: string;
@@ -29,6 +33,8 @@ function FeatureCell({ value }: { value: string }) {
 
 export default function ComparisonPageLayout({
   title,
+  seoTitle,
+  description,
   subtitle,
   heroKeyword,
   competitorName,
@@ -44,7 +50,7 @@ export default function ComparisonPageLayout({
     window.scrollTo(0, 0);
   }, []);
 
-  const metaDescription = `Compare Glitchtune vs ${competitorName}: ${subtitle}`;
+  const metaDescription = description ?? subtitle;
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -72,7 +78,7 @@ export default function ComparisonPageLayout({
   return (
     <div className="pt-12 min-h-screen bg-night-0">
       <SEOHead
-        title={`${title} | Glitchtune`}
+        title={`${seoTitle ?? title} | Glitchtune`}
         description={metaDescription}
         canonical={canonicalUrl}
         ogTitle={title}

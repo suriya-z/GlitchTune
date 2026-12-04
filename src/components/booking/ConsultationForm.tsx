@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft, Clock, Calendar, Globe, AlignLeft, Loader2, CheckCircle, Send } from 'lucide-react';
-import { supabase } from '../../lib/supabase';
+import { insertRow } from '../../lib/supabase';
+import { track } from '../../lib/analytics';
 
 interface ConsultationFormProps {
   selectedDate: Date;
@@ -51,7 +52,7 @@ export default function ConsultationForm({ selectedDate, selectedTime, onBack }:
     const period = match[3].toUpperCase();
     if (period === 'PM' && h !== 12) h += 12;
     if (period === 'AM' && h === 12) h = 0;
-    let totalMin = h * 60 + m + 30;
+    const totalMin = h * 60 + m + 30;
     let endH = Math.floor(totalMin / 60) % 24;
     const endM = totalMin % 60;
     const endPeriod = endH >= 12 ? 'PM' : 'AM';
@@ -78,7 +79,7 @@ export default function ConsultationForm({ selectedDate, selectedTime, onBack }:
 
     setFormState('submitting');
 
-    const { error } = await supabase.from('consultation_bookings').insert({
+    const { error } = await insertRow('consultation_bookings', {
       full_name: fullName.trim(),
       email: email.trim(),
       business_name: businessName.trim(),
@@ -99,6 +100,7 @@ export default function ConsultationForm({ selectedDate, selectedTime, onBack }:
       setTimeout(() => setFormState('idle'), 3000);
     } else {
       setFormState('success');
+      track('generate_lead', { form: 'booking' });
     }
   };
 
