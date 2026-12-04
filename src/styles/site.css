@@ -1334,14 +1334,9 @@ html:not(.motion) .cal__stamp {
   padding-top: calc(var(--nav-h) + var(--dial-h));
   background: #0a0a0a;
 }
-.gt-inner__line {
-  display: block;
-  height: clamp(4rem, 12vh, 7rem);
-  margin-top: clamp(1rem, 3vh, 2rem);
-}
 /* their headers join the system: left on the page margin, the title set like the home page's */
 .tw.gt-inner header {
-  padding: clamp(1rem, 3vh, 2rem) var(--page) clamp(2.5rem, 7vh, 4.5rem);
+  padding: clamp(2rem, 6vh, 4rem) var(--page) clamp(2.5rem, 7vh, 4.5rem);
 }
 .tw.gt-inner header > .bg-gradient-to-b {
   display: none;

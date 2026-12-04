@@ -43,8 +43,6 @@ function Inner({ children }: { children: React.ReactNode }) {
   return (
     <Shell>
       <main className="tw gt-inner" id="main" tabIndex={-1} data-theme="night">
-        {/* every inner page opens on the line tuning in */}
-        <canvas className="signal gt-inner__line" data-signal="inner" data-intro data-fixed="1" aria-hidden="true" />
         {children}
       </main>
     </Shell>
