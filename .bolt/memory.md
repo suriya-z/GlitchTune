@@ -13,19 +13,18 @@
 
 - Stack defaults: JSX + Tailwind CSS, React hooks, Lucide React icons; avoid extra UI/icon packages unless requested.
 - Design expectation: beautiful, distinctive, production-quality UIs.
-- Preference: no text expanding/stretching/zoom effects. The heading "widen into place" animation (headings starting narrow/faded, letter-stretch on entrance) and the homepage headline's mouse-proximity distortion have been removed. Section slide-up and wipe-in entrance animations are kept.
-- Known remaining effect: buttons, menu links, FAQ questions, and some cards slightly widen text on hover; user hasn't decided whether to remove it.
+- Preference: no text expanding/stretching/zoom effects anywhere. Removed: heading "widen into place" entrance animation, homepage headline mouse-proximity distortion, and (latest pass) all hover text-widening — buttons, menu links, FAQ questions, demo voice names, cards, calendar slots.
+- Kept interactions: arrows sliding and colour changes on hover so links still respond; section slide-up and wipe-in entrance animations.
 
 ## Decisions, constraints & rationale
 
-- Workflow: user edits code directly on GitHub; changes are pulled/synced into Bolt rather than authored solely in Bolt.
-- Deployment: Netlify builds the site from GitHub; live site updates only when Netlify rebuilds — local/Bolt builds don't change production.
-- Build switched to a faster browserless prerender (no headless browser); dependencies installed and full build verified (33 pages generated).
+- Workflow: user edits code directly on GitHub; changes are pulled/synced into Bolt rather than authored solely in Bolt. Bolt edits must reach GitHub before user edits there, or a sync can revert them.
+- Deployment: Netlify builds from GitHub; live site only updates when Netlify rebuilds — Bolt-side fixes (including an earlier heading-animation fix) don't appear live until published.
+- Build switched to a faster browserless prerender (no headless browser); full build verified (33 pages generated).
 - A custom page-checker script validates all built pages; it passed on latest run.
 - `.bolt/prompt` holds authoritative design/stack instructions; not restated here.
 
 ## Open questions & assumptions
 
 - Unresolved: healthcare page meta description is 175 chars (may be truncated by Google); user hasn't confirmed whether to shorten it.
-- Unresolved: whether to also remove hover text-widening on buttons/links/FAQ/cards.
 - Assumption: GitHub ↔ Bolt sync and Netlify deploys from the same repo remain the source of truth.
