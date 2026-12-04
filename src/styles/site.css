@@ -886,10 +886,16 @@ html:not(.motion) .cal__stamp {
   gap: 1.25rem;
   justify-items: start;
 }
-/* the phone line runs between the chapters, edge to edge */
+/* the phone line runs between the chapters, edge to edge; the chapters give up most of their padding to it */
 .divider {
   display: block;
   height: clamp(3rem, 8vh, 5rem);
+}
+.sec:has(+ .divider) {
+  padding-bottom: clamp(1.5rem, 4vh, 2.5rem);
+}
+.divider + .sec {
+  padding-top: clamp(1.5rem, 4vh, 2.5rem);
 }
 .voice__box {
   grid-column: 1 / -1;
