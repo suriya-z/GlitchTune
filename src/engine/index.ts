@@ -7,7 +7,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initScroll, resetScroll, resizeScroll, scrollToTarget, startScroll, stopScroll } from './scroll';
-import { disposeLive, initReveals } from './reveal';
+import { initReveals } from './reveal';
 import { playEnter, playLeave } from './transition';
 import { prefersReducedMotion } from './env';
 
@@ -93,7 +93,6 @@ export function cleanup() {
   if (!ready) return;
   ready = false;
   cleanups.splice(0).forEach((c) => c());
-  disposeLive();
   ctx?.revert();
   ctx = null;
 }

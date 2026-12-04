@@ -199,14 +199,6 @@ html.lenis body {
 .motion [data-reveal] {
   visibility: hidden;
 }
-.tune-word {
-  white-space: nowrap;
-}
-.tune-char {
-  display: inline-block;
-  text-align: center;
-  white-space: nowrap;
-}
 
 /* ---- layout ---- */
 .w {
@@ -522,11 +514,6 @@ html.lenis body {
   font-variation-settings: var(--set-mega);
   white-space: nowrap;
   margin-left: -0.05em;
-}
-/* before the intro the headline is out of tune: narrow, light, dim. It is real text from the first paint. */
-.motion .hero__title:not(.is-tuned) {
-  font-variation-settings: 'wdth' 62, 'wght' 300;
-  opacity: 0.55;
 }
 .hero__hot {
   color: var(--accent);
@@ -1355,10 +1342,6 @@ html:not(.motion) .cal__stamp {
   letter-spacing: -0.04em;
   font-variation-settings: var(--set-mega);
   text-wrap: balance;
-}
-.motion .tw.gt-inner header h1:not(.is-tuned) {
-  font-variation-settings: 'wdth' 62, 'wght' 300;
-  opacity: 0.55;
 }
 .tw.gt-inner header p {
   max-width: 46ch;
