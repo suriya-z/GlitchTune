@@ -331,10 +331,6 @@ html.lenis body {
 .btn:focus-visible::before {
   transform: scaleX(1);
 }
-.btn:hover .btn__label > span,
-.btn:focus-visible .btn__label > span {
-  font-variation-settings: var(--set-wide);
-}
 .btn:hover .btn__arrow,
 .btn:focus-visible .btn__arrow {
   translate: 0.3em 0;
@@ -437,11 +433,6 @@ html.lenis body {
   transform: scaleY(0);
   transform-origin: 50% 100%;
   transition: transform 0.4s var(--ease);
-}
-.nav__link:hover > span,
-.nav__link:focus-visible > span,
-.nav__link[aria-current] > span {
-  font-variation-settings: var(--set-wide);
 }
 .nav__link:hover::before,
 .nav__link:focus-visible::before,
@@ -984,11 +975,6 @@ html:not(.motion) .cal__stamp {
 .job__link:focus-visible .job__name {
   translate: 1.1rem 0;
 }
-.job.is-active .job__name > span,
-.job__link:hover .job__name > span,
-.job__link:focus-visible .job__name > span {
-  font-variation-settings: 'wdth' 125, 'wght' 800;
-}
 .job.is-active .job__link::before,
 .job__link:hover::before,
 .job__link:focus-visible::before {
@@ -1249,11 +1235,6 @@ html:not(.motion) .cal__stamp {
   letter-spacing: -0.02em;
   font-variation-settings: 'wdth' 100, 'wght' 600;
   transition: font-variation-settings 0.5s var(--ease);
-}
-.faq__item summary:hover h3,
-.faq__item summary:focus-visible h3,
-.faq__item[open] h3 {
-  font-variation-settings: 'wdth' 112, 'wght' 740;
 }
 .faq__mark {
   position: relative;
@@ -1567,10 +1548,6 @@ html:not(.motion) .job__call {
 .book__box button {
   transition: font-variation-settings 0.45s var(--ease), background-color 0.3s var(--ease), color 0.3s var(--ease);
 }
-.book__box button:not(:disabled):hover,
-.book__box button:not(:disabled):focus-visible {
-  font-variation-settings: 'wdth' 118, 'wght' 680;
-}
 .book__box button svg {
   transition: translate 0.4s var(--ease);
 }
@@ -1758,7 +1735,6 @@ html:not(.motion) .job__call {
   transition: translate 0.45s var(--ease);
 }
 .tw.gt-inner section .grid > a[class*='bg-night-1']:is(:hover, :focus-visible) span:first-child {
-  font-variation-settings: 'wdth' 118, 'wght' 700;
   translate: 0.6rem 0;
 }
 .tw.gt-inner section .grid > a[class*='bg-night-1']:is(:hover, :focus-visible) svg {
@@ -1917,9 +1893,6 @@ html:not(.motion) .job__call {
   rotate: 225deg;
   translate: 0 0.12rem;
 }
-.nav__link[aria-expanded='true'] > span {
-  font-variation-settings: var(--set-wide);
-}
 .nav__link[aria-expanded='true']::before {
   transform: scaleY(1);
 }
@@ -2010,11 +1983,6 @@ html:not(.motion) .band:not(.is-shown) {
   content: attr(data-label);
   grid-area: 1 / 1;
   visibility: hidden;
-  font-variation-settings: 'wdth' 110, 'wght' 780;
-}
-.band__list a:hover .band__name > span,
-.band__list a:focus-visible .band__name > span,
-.band__list a[aria-current] .band__name > span {
   font-variation-settings: 'wdth' 110, 'wght' 780;
 }
 .band__line {
@@ -2468,11 +2436,6 @@ html:not(.motion) .band:not(.is-shown) {
 .demo__voice[aria-pressed='true'] {
   color: var(--fg);
 }
-.demo__voice:hover .demo__name,
-.demo__voice:focus-visible .demo__name,
-.demo__voice[aria-pressed='true'] .demo__name {
-  font-variation-settings: 'wdth' 104, 'wght' 740;
-}
 .demo__voice[aria-pressed='true'] > .data:first-child,
 .demo__voice[aria-pressed='true'] .demo__bars {
   color: var(--accent);
@@ -2620,11 +2583,6 @@ html:not(.motion) .band:not(.is-shown) {
     letter-spacing: -0.01em;
     font-variation-settings: 'wdth' 100, 'wght' 560;
   }
-  .demo__voice:hover .demo__name,
-  .demo__voice:focus-visible .demo__name,
-  .demo__voice[aria-pressed='true'] .demo__name {
-    font-variation-settings: 'wdth' 100, 'wght' 560;
-  }
   .demo__voice[aria-pressed='true'] {
     border-color: var(--fg);
     background: var(--fg);
@@ -2672,11 +2630,6 @@ html:not(.motion) .band:not(.is-shown) {
   letter-spacing: -0.025em;
   font-variation-settings: 'wdth' 88, 'wght' 560;
   transition: font-variation-settings 0.45s var(--ease);
-}
-.band__mini a:hover,
-.band__mini a:focus-visible,
-.band__mini a[aria-current] {
-  font-variation-settings: 'wdth' 106, 'wght' 780;
 }
 @media (max-width: 639px) {
   .band__groups {
@@ -2994,10 +2947,6 @@ html:not(.motion) .band:not(.is-shown) {
 .sol-card:focus-visible {
   background: var(--accent);
   color: var(--on-accent);
-}
-.sol-card:hover .sol-card__name,
-.sol-card:focus-visible .sol-card__name {
-  font-variation-settings: 'wdth' 106, 'wght' 760;
 }
 .sol-card:is(:hover, :focus-visible) :is(.data, .sol-card__line) {
   color: inherit;
