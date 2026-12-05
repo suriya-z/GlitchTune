@@ -64,7 +64,7 @@ const H = 600;
 export function startScene() {
   onPage(({ intro }) => {
     const root = document.querySelector<HTMLElement>('[data-scene]');
-    if (!root) return;
+    if (!root || matchMedia('(max-width: 1023px)').matches) return;
     const calm = prefersReducedMotion();
     const one = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
     const all = (s: string) => Array.from(root.querySelectorAll<HTMLElement>(s));

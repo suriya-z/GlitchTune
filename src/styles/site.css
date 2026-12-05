@@ -1841,7 +1841,7 @@ html:not(.motion) .job__call {
     font-size: clamp(2.6rem, 7.4vw, 4.7rem);
   }
   .hero__scene {
-    height: min(600px, 92vw);
+    display: none;
   }
 }
 @media (max-width: 639px) {
