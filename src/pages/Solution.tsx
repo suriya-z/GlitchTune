@@ -72,7 +72,7 @@ export default function Solution() {
               alt=""
               width={1200}
               height={1600}
-              fetchPriority="high"
+              {...{ fetchpriority: 'high' }}
             />
             <div className="how-ui sol-ticket">
               <p className="how-ui__label data">
