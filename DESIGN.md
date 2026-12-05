@@ -121,13 +121,12 @@ FOOTER    still, no motion, one screen on a desktop. Night ground:
 
 ## Logo
 
-- **The mark:** a solid G in amber. Its left side is stepped like screen pixels (glitch), its right side a
-  true curve (tune). One outline path, no masks: `Logo` in `src/components/SiteNav.tsx`.
+- **The mark:** a solid amber disc. Its left side is stepped like screen pixels (glitch), its right side
+  a true curve (tune). One outline path: `Logo` in `src/components/SiteNav.tsx`.
 - **Chosen from thirty** drawn concepts; wave lines, phone icons, speech bubbles, level bars and sliced
-  letters were rejected as generic or derivative. The client picked it from the final five.
-- **Small sizes:** the favicon (`public/favicon.svg`, and the 16 and 32 px PNGs) uses a heavier cut of
-  the same G (smaller counter, wider bar) so it holds at tab size. The app icon is a full square;
-  iOS rounds it.
+  letters were rejected as generic or derivative. The client picked it from the final five, as the plain disc (a version with a G cut into it was tried and dropped).
+- **Small sizes:** the favicon (`public/favicon.svg`, and the 16 and 32 px PNGs) is the same disc on a
+  rounded night tile; its two-unit steps still show at 16 px. The app icon is a full square; iOS rounds it.
 - **No hover motion** on the mark: the earlier stretch-and-wave hover belonged to the old pulse line.
 - The share image (`public/og.png`) is a 1200 by 630 capture of the home page's first screen. Retake
   it when the hero or the logo changes.
