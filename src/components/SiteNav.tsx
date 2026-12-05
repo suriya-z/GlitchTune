@@ -37,14 +37,17 @@ export function Logo({ href }: { href: string }) {
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 3H8v2H5v3H3v8h2v3h3v2h4A9 9 0 0 0 12 3Z" />
       </svg>
-      Glitchtune
+      {/* once the page scrolls, the name folds away behind the mark */}
+      <span className="nav__name">
+        <span>Glitchtune</span>
+      </span>
     </a>
   );
 }
 
 /**
- * The tuner. Four stations sit on a dial: Solutions, Services and Resources each open a band
- * under the bar, Pricing is a page. The needle rests on the reader's place and swings to a station in hand.
+ * The tuner. Four stations: Solutions, Services and Resources each open a band under the bar, Pricing
+ * is a page. Under the bar, the signal line tunes in as the page is read.
  */
 function SiteNav() {
   // /pricing/ is served the /pricing page: compare without the trailing slash, as the prerendered HTML does
@@ -162,8 +165,18 @@ function SiteNav() {
           </button>
         </div>
       </div>
+      {/* The reader's place: static on the part still to read, a clean amber wave on the part read. */}
       <div className="dial" data-dial aria-hidden="true">
-        <span className="dial__needle" data-needle />
+        <span className="dial__layer dial__noise">
+          <svg>
+            <path data-dial-noise />
+          </svg>
+        </span>
+        <span className="dial__layer dial__read">
+          <svg>
+            <path data-dial-wave />
+          </svg>
+        </span>
       </div>
       {bands.map((band) => {
         const shown = open === band.id;

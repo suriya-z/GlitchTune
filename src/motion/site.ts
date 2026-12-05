@@ -15,43 +15,34 @@ export function setupMotion() {
     const html = document.documentElement;
     intro.add(releaseIntro, 0.1);
 
-    // The dial under the nav: its needle is the reader's place on the page.
-    const dial = document.querySelector<HTMLElement>('[data-dial]');
-    const needle = document.querySelector<HTMLElement>('[data-needle]');
-    let place = 0; // the reader's place on the page, 0 to 1
-    let held = false; // a station is in hand: the needle rests on it
-    const rest = () => {
-      if (dial && needle && !held) needle.style.translate = `${(place * (dial.clientWidth - 2)).toFixed(1)}px 0`;
-    };
-    const offScroll = onScroll(({ progress }) => {
-      place = progress;
-      rest();
-    });
-    const stationsEl = Array.from(document.querySelectorAll<HTMLElement>('[data-station]'));
-    const toStation = (e: Event) => {
-      if (!dial || !needle) return;
-      const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
-      held = true;
-      needle.style.translate = `${(r.left + r.width / 2 - dial.getBoundingClientRect().left).toFixed(1)}px 0`;
-    };
-    const fromStation = () => {
-      held = false;
-      rest();
-    };
+    // The line under the nav is the reader's place: static on what is still to read, a clean wave on
+    // what has been read. The two lines are drawn once per width; scrolling only moves the cut between them.
     const navEl = document.querySelector<HTMLElement>('.nav');
-    stationsEl.forEach((s) => {
-      s.addEventListener('pointerenter', toStation);
-      s.addEventListener('focus', toStation);
-      s.addEventListener('blur', fromStation);
+    const dial = document.querySelector<HTMLElement>('[data-dial]');
+    const noise = document.querySelector<SVGPathElement>('[data-dial-noise]');
+    const wave = document.querySelector<SVGPathElement>('[data-dial-wave]');
+    const draw = () => {
+      if (!dial || !noise || !wave) return;
+      const w = dial.clientWidth, h = dial.clientHeight, mid = h / 2, amp = h / 2 - 1.5;
+      let seed = 7;
+      const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
+      let n = `M0 ${mid}`;
+      for (let x = 3; x <= w; x += 3) n += `L${x} ${(mid + rand() * amp * (Math.abs(rand()) > 0.55 ? 1 : 0.35)).toFixed(1)}`;
+      let s = `M0 ${mid}`;
+      for (let x = 1.5; x <= w; x += 1.5) s += `L${x} ${(mid - Math.sin((x / 22) * Math.PI * 2) * amp).toFixed(1)}`;
+      noise.setAttribute('d', n);
+      wave.setAttribute('d', s);
+    };
+    draw();
+    const ro = dial ? new ResizeObserver(draw) : null;
+    if (dial) ro?.observe(dial);
+    const offScroll = onScroll(({ progress, y }) => {
+      dial?.style.setProperty('--p', progress.toFixed(4));
+      // the bar's name folds away behind the mark once the page leaves the top
+      if (navEl) navEl.dataset.scrolled = y > 24 ? 'true' : 'false';
     });
-    navEl?.addEventListener('pointerleave', fromStation);
     const offNav = () => {
-      stationsEl.forEach((s) => {
-        s.removeEventListener('pointerenter', toStation);
-        s.removeEventListener('focus', toStation);
-        s.removeEventListener('blur', fromStation);
-      });
-      navEl?.removeEventListener('pointerleave', fromStation);
+      ro?.disconnect();
       offScroll();
     };
 

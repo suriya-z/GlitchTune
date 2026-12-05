@@ -349,7 +349,7 @@ html.lenis body {
   font-size: var(--t-s);
 }
 
-/* ---- nav: the tuner. A fixed bar with a dial under it; the needle is the reader's place ---- */
+/* ---- nav: the tuner. A fixed bar with a signal line under it that tunes in as the page is read ---- */
 .nav {
   position: fixed;
   inset: 0 0 auto 0;
@@ -360,18 +360,43 @@ html.lenis body {
 }
 .nav__bar {
   height: var(--nav-h);
-  display: flex;
+  /* three columns, so the stations stay put while the name folds away */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 1.5rem;
 }
 .nav__logo {
+  justify-self: start;
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
   font-size: 1.2rem;
   letter-spacing: -0.03em;
   font-variation-settings: 'wdth' 112, 'wght' 780;
+}
+/* the name: once the page leaves the top it folds away behind the mark, and comes back at the top */
+.nav__name {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+  margin-left: 0.55rem;
+  overflow: hidden;
+  transition:
+    grid-template-columns 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-left 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s var(--ease);
+}
+.nav__name > span {
+  min-width: 0;
+  white-space: nowrap;
+  transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav[data-scrolled='true'] .nav__name {
+  grid-template-columns: 0fr;
+  margin-left: 0;
+  opacity: 0;
+}
+.nav[data-scrolled='true'] .nav__name > span {
+  translate: -40% 0;
 }
 .nav__logo svg {
   flex: none;
@@ -423,26 +448,48 @@ html.lenis body {
   transform: scaleY(1);
 }
 .nav__actions {
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
+/* the signal line: static where the page is still to read, a clean amber wave where it has been read */
 .dial {
+  --p: 0;
   position: relative;
   height: var(--dial-h);
   margin-inline: var(--page);
-  background:
-    repeating-linear-gradient(90deg, var(--fg) 0 1px, transparent 1px 40px) 0 0 / 100% 100% no-repeat,
-    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 8px) 0 0 / 100% 45% no-repeat;
-  opacity: 0.9;
 }
-.dial__needle {
+.dial__layer {
   position: absolute;
-  left: 0;
-  top: -4px;
-  width: 2px;
-  height: calc(var(--dial-h) + 8px);
-  background: var(--accent);
+  inset: 0;
+}
+.dial__layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.dial__layer path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.dial__noise {
+  color: var(--fg);
+  opacity: 0.32;
+  clip-path: inset(-4px 0 -4px calc(var(--p) * 100%));
+}
+.dial__noise path {
+  stroke-width: 1.1;
+}
+.dial__read {
+  color: var(--accent);
+  clip-path: inset(-4px calc(100% - var(--p) * 100%) -4px 0);
+}
+.dial__read path {
+  stroke-width: 1.8;
 }
 
 /* ---- curtain: the retune between pages ---- */
@@ -1592,9 +1639,6 @@ html:not(.motion) .job__call {
 .dial {
   height: 10px;
 }
-.dial__needle {
-  height: 18px;
-}
 /* focus rings inside the bar stay inside it */
 .nav :focus-visible {
   outline-offset: -3px;
@@ -1887,10 +1931,6 @@ html:not(.motion) .job__call {
 }
 .nav__link[aria-expanded='true']::before {
   transform: scaleY(1);
-}
-/* the needle swings to the station in hand, and trails the page a little as it scrolls */
-.dial__needle {
-  transition: translate 0.45s var(--ease);
 }
 /* a band: the stations of one wave range, printed on the lamp */
 .band {

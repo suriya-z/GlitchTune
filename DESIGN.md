@@ -66,7 +66,7 @@ columns, four columns on a line, sticky aside with a list, split with a widget, 
 | Role | Treatment |
 |---|---|
 | Buttons | the fill sweeps across from the left like a dial; the label widens into tune; the arrow travels |
-| Nav and index links | the label widens; a station tick drops onto the dial, or a needle marks the row |
+| Nav and index links | a station tick drops onto the signal line, or a needle marks the row |
 | Text links | the underline withdraws, the arrow travels |
 | Headings | letters tune in (random width and weight to the set value) |
 | Signal line | swells from a flat line to a calm voice as it scrolls in, keeps speaking at rest. Static only on the 404 and under the page change; the client found static on scroll and near the pointer too jittery |
@@ -83,9 +83,13 @@ previewing on a machine whose system has animations switched off.
 
 ```
 NAV       [ logo ]   [ Services v   Resources v   Pricing ]   [ Book an intro call ]
-          [ ' ' ' | ' ' ' | ' ' dial, the needle is the reader's place ' ' | ' ' ' ]
-          Services and Resources open an amber band under the dial: the pages as stations on a
-          scale. The needle swings to the station in hand. Phone: the stations are a second row.
+          [ the signal line: static still to read, a clean amber wave already read ]
+          Services and Resources open an amber band under the bar: the pages as stations on a
+          scale. Phone: the stations are a second row.
+          Once the page leaves the top, the name folds away behind the mark (after telli.com's bar,
+          at the client's request) and comes back at the top. The bar is three grid columns, so the
+          stations do not move when it folds. The needle and tick-scale dial were replaced at the
+          client's request.
 HERO      [ Every call / answered. / Every lead / called. / By AI voice / agents. (amber) ]  [ the live call scene ]
           [ lead, one button (1-5) ]             [ phone card | calendar (paper) | CRM (6-12) ]
           The headline says what the buyer's phones look like afterwards; the lead says what Glitchtune is.
