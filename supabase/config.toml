@@ -1,0 +1,5 @@
+[functions.cartesia-tts]
+verify_jwt = true
+
+[functions.cartesia-token]
+verify_jwt = false
