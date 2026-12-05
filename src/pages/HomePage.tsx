@@ -104,6 +104,10 @@ const tools = [
 
 const questions = [
   {
+    q: 'What is Glitchtune?',
+    a: "Glitchtune is a done-for-you AI voice agent service. We build, connect and run AI voice agents that answer a business's inbound calls and make its outbound calls: booking appointments, qualifying and following up on leads, sending reminders and handling routine support, then handing harder calls to a person. Plans start at $297 a month.",
+  },
+  {
     q: 'How long until the agent is live?',
     a: 'Two to four weeks from kickoff to live calls. Appointment booking alone can go live in under a week.',
   },

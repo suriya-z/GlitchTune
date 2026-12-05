@@ -10,6 +10,7 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
   return (
     <ServicePageLayout
       title="AI Voice Agents That Handle Calls Like Real Humans"
+      definition="An AI voice agent is software that holds a real phone conversation: it listens, works out what the caller needs, answers from your business information and takes actions such as booking an appointment or updating your CRM. Glitchtune's AI voice agent service designs, connects, tests and runs these agents for you, on inbound and outbound calls."
       subtitle="Deploy intelligent voice agents that handle thousands of simultaneous calls with the warmth and precision of your best human operators. Built for enterprises that refuse to compromise on customer experience."
       metaDescription="Conversational AI that answers instantly, qualifies leads, and handles thousands of calls at once. Built for teams that need scale without sacrificing quality."
       heroKeyword="AI Voice Agent Services"
@@ -25,7 +26,7 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
             AI voice agents are autonomous software systems that conduct natural, real-time phone conversations with customers without human intervention. Unlike traditional IVR systems that force callers through rigid menu trees, modern AI voice agents understand context, detect emotion, and adapt their responses in real time, creating experiences indistinguishable from speaking with a skilled human representative.
           </p>
           <p>
-            At Glitchtune, our AI voice agent platform processes speech with an industry-leading 340-millisecond latency, enabling the natural conversational rhythm that customers expect. Each agent is trained on your specific business protocols, brand voice, and knowledge base, ensuring every interaction reinforces your company's standards while operating at a scale no human team can match.
+            At Glitchtune, our AI voice agent platform streams speech recognition, reasoning and voice together, so replies come without the long pauses callers notice. Each agent is trained on your specific business protocols, brand voice, and knowledge base, ensuring every interaction reinforces your company's standards while operating at a scale no human team can match.
           </p>
           <p>
             The technology leverages advanced large language models combined with proprietary speech synthesis to deliver voices that carry appropriate emotional tone, natural pausing, and contextual emphasis. Whether handling a frustrated customer's complaint or guiding a new prospect through your services, the AI adapts its approach just as a well-trained agent would.
@@ -40,7 +41,7 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {[
-            { icon: Zap, title: '340ms Response Latency', desc: 'Our voice agents respond faster than the average human pause in conversation, eliminating awkward silence and maintaining natural flow.' },
+            { icon: Zap, title: 'Replies Without Long Pauses', desc: 'Recognition, reasoning and voice stream together, so the agent answers in the rhythm of a normal conversation instead of after an awkward silence.' },
             { icon: Globe, title: 'Multi-Language on Custom Plans', desc: 'On the Custom plan, agents speak additional languages and switch between them mid-conversation, serving several markets from one platform.' },
             { icon: Clock, title: '24/7/365 Availability', desc: 'Never miss a call again. Our agents operate around the clock without fatigue, mood fluctuations, or scheduling constraints.' },
             { icon: BarChart3, title: 'Real-Time Analytics', desc: 'Monitor call quality, sentiment trends, resolution rates, and conversion metrics through a comprehensive dashboard updated in real time.' },
@@ -65,7 +66,7 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
           {[
             { step: '01', title: 'Workflow Analysis', desc: 'We map your existing call flows, identify automation opportunities, and define success metrics. Our team analyzes call recordings, scripts, and escalation patterns to understand exactly how your agents operate today.' },
             { step: '02', title: 'Agent Training', desc: 'Your custom AI agent is built with your brand voice, product knowledge, compliance requirements, and conversation protocols. We train on thousands of real interactions to ensure natural handling of edge cases.' },
-            { step: '03', title: 'System Integration', desc: 'Connect to your CRM, calendar, ticketing system, payment processor, and telephony infrastructure. Our platform integrates with Salesforce, HubSpot, Zendesk, Twilio, and 200+ other tools via native connectors or API.' },
+            { step: '03', title: 'System Integration', desc: 'Connect to your CRM, calendar, ticketing system, payment processor, and telephony infrastructure. Our platform integrates with Salesforce, HubSpot, Zendesk, Twilio and other tools through their APIs.' },
             { step: '04', title: 'Staged Deployment', desc: 'Launch with a controlled percentage of calls, monitor performance against your KPIs, and expand coverage as confidence builds. Most agents are live in two to four weeks from kickoff.' },
           ].map((item) => (
             <div key={item.step} className="flex gap-6 items-start">
@@ -143,11 +144,11 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
             </thead>
             <tbody className="text-sm">
               {[
-                ['Response time', '340ms', '5-30 seconds', '2-5 minutes (queue)'],
+                ['Wait to reach someone', 'None, picked up at once', 'Menu options first', 'Hold queue when busy'],
                 ['Availability', '24/7/365', '24/7 (limited paths)', 'Shift-dependent'],
                 ['Languages', 'English; more on Custom plan', 'Pre-recorded menus', 'Hiring-dependent'],
                 ['Scalability', 'Unlimited instant', 'Fixed capacity', 'Weeks to hire/train'],
-                ['Consistency', '100%', 'High (rigid)', 'Variable'],
+                ['Consistency', 'Works from your approved script', 'High (rigid)', 'Variable'],
                 ['Pricing', 'Per minute, after included plan minutes', 'Licence or per-port fees', 'Wages per agent hour'],
               ].map(([cap, gt, ivr, human]) => (
                 <tr key={cap} className="border-b border-line">

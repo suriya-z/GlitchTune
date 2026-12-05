@@ -17,6 +17,8 @@ interface ServicePageLayoutProps {
   /** a shorter <title> for search results, when the H1 is too long for one */
   seoTitle?: string;
   subtitle: string;
+  /** a 40-60 word answer-first definition, shown first under the hero so search and AI answers can quote it */
+  definition: string;
   metaDescription: string;
   heroKeyword: string;
   children: React.ReactNode;
@@ -27,6 +29,7 @@ export default function ServicePageLayout({
   title,
   seoTitle,
   subtitle,
+  definition,
   metaDescription,
   heroKeyword,
   children,
@@ -46,6 +49,7 @@ export default function ServicePageLayout({
     description: metaDescription,
     provider: {
       '@type': 'Organization',
+      '@id': 'https://glitchtune.com/#organization',
       name: 'Glitchtune',
       url: 'https://glitchtune.com/',
     },
@@ -114,6 +118,9 @@ export default function ServicePageLayout({
 
       {/* Content */}
       <div className="max-w-5xl mx-auto px-6 md:px-12 pb-20">
+        <p className="text-white text-lg md:text-xl leading-relaxed border-l-2 border-amber pl-5 mb-20 max-w-3xl">
+          {definition}
+        </p>
         {children}
 
         {/* Internal cross-links */}

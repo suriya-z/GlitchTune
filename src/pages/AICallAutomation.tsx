@@ -9,6 +9,7 @@ export default function AICallAutomation({ onCtaClick }: Props) {
   return (
     <ServicePageLayout
       title="AI Call Automation Without Hiring More Staff"
+      definition="AI call automation means handing repetitive phone calls to an AI voice agent: order status, appointment reminders, rescheduling, account changes and follow-ups. The agent handles each call from start to finish and records the result in your systems, so your staff only take the calls that need a person. Glitchtune maps, builds and runs those calls for you."
       subtitle="Eliminate repetitive call workflows, take the hold queue out of routine calls, and scale your voice operations without adding headcount. Purpose-built automation for high-volume call environments."
       metaDescription="Stop hiring for call volume you can automate. AI call automation handles routing, follow-ups and workflows, so your team takes the calls that need a person."
       heroKeyword="AI Call Automation"
@@ -69,7 +70,7 @@ export default function AICallAutomation({ onCtaClick }: Props) {
             { icon: Layers, title: 'Intent Recognition', desc: 'Natural language understanding identifies what the caller needs within the first few seconds, without forcing them through menu trees or keyword prompts.' },
             { icon: Workflow, title: 'Workflow Orchestration', desc: 'Pre-built and custom workflows execute multi-step processes: verifying identity, querying databases, updating records, triggering actions, and confirming outcomes.' },
             { icon: RefreshCw, title: 'Continuous Optimization', desc: 'Every automated call feeds back into the system. Recognition accuracy, workflow completion rates, and customer satisfaction scores drive automatic improvements.' },
-            { icon: Cog, title: 'System Integration', desc: 'Native connectors for 200+ platforms: CRMs, ERPs, ticketing systems, payment processors, calendars, and custom APIs. No middleware required.' },
+            { icon: Cog, title: 'System Integration', desc: 'Connects to your CRM, ERP, ticketing system, payment processor, calendar or your own API, so each call reads and writes the records your team already uses.' },
             { icon: TrendingUp, title: 'Escalation Intelligence', desc: 'The AI knows when to handle and when to hand off. Sentiment detection, complexity scoring, and custom escalation rules ensure humans engage only when needed.' },
             { icon: BarChart3, title: 'Real-Time Dashboards', desc: 'Monitor automation rates, containment ratios, cost per call, and quality scores. Identify optimization opportunities before they become problems.' },
           ].map((item) => (

@@ -10,6 +10,7 @@ export default function AIReceptionist({ onCtaClick }: Props) {
     <ServicePageLayout
       title="Never Miss Another Business Call With an AI Receptionist"
       seoTitle="AI Receptionist: Never Miss a Business Call"
+      definition="An AI receptionist is an AI voice agent that answers your front desk phone. It greets callers, answers common questions, books and moves appointments in your calendar, takes messages and puts urgent calls through to the right person, day and night. Glitchtune builds it around your services, hours and booking rules, then keeps it running."
       subtitle="A virtual receptionist that answers every call with warmth and professionalism, books appointments, handles inquiries, and routes calls, around the clock, without breaks or sick days."
       metaDescription="Every missed call is a missed opportunity. An AI receptionist that answers, books, and routes -- instantly, professionally, and without lunch breaks."
       heroKeyword="AI Receptionist"
@@ -87,7 +88,7 @@ export default function AIReceptionist({ onCtaClick }: Props) {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { metric: '100%', label: 'Calls answered', desc: 'Every call picked up on the first ring, including nights and weekends.' },
+            { metric: 'Every', label: 'Call picked up', desc: 'Several callers at once are answered together, so nobody waits in a queue or reaches voicemail.' },
             { metric: '24/7', label: 'Always on', desc: 'Nights, weekends and holidays at the same price as office hours.' },
             { metric: '$297', label: 'A month to start', desc: 'Starter plan with 1,000 minutes. Compare it with what your missed calls cost.' },
           ].map((item) => (

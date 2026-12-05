@@ -22,11 +22,11 @@ const faqData: FAQCategory[] = [
     faqs: [
       {
         question: 'What is Glitchtune?',
-        answer: 'Glitchtune is an AI voice agent platform that builds human-like conversational agents for businesses. Our agents handle inbound and outbound calls with natural speech, understanding context and intent just like a trained human agent, but available 24/7 at a fraction of the cost.',
+        answer: "Glitchtune is a done-for-you AI voice agent service. We build, connect and run AI voice agents that answer a business's inbound calls and make its outbound calls: booking appointments, qualifying and following up on leads, sending reminders and handling routine support, then handing harder calls to a person. Plans start at $297 a month.",
       },
       {
         question: 'How does Glitchtune\'s AI voice technology work?',
-        answer: 'Our platform combines advanced speech recognition, natural language understanding, and neural text-to-speech to create voice agents that sound and respond like humans. The AI processes spoken language in real-time (under 340ms latency), understands caller intent through context, and generates natural responses. It integrates with your existing business systems to access information and take actions during calls.',
+        answer: 'Our platform combines advanced speech recognition, natural language understanding, and neural text-to-speech to create voice agents that sound and respond like humans. The AI processes spoken language as the caller speaks, understands caller intent through context, and generates natural responses. It integrates with your existing business systems to access information and take actions during calls.',
       },
       {
         question: 'What languages does Glitchtune support?',
@@ -60,7 +60,7 @@ const faqData: FAQCategory[] = [
     faqs: [
       {
         question: 'What is the response latency?',
-        answer: 'Glitchtune agents respond in under 340 milliseconds, faster than most human agents. This near-instant response time creates natural conversational flow without awkward pauses, making callers feel like they\'re speaking with a real person.',
+        answer: 'Speech recognition, reasoning and the voice run as one streaming pipeline, so the agent replies in the rhythm of a normal conversation rather than after a long pause. You can hear it for yourself: call the demo line or play the voices on the homepage before you talk to us.',
       },
       {
         question: 'Can the AI handle complex conversations?',
@@ -119,7 +119,7 @@ const faqData: FAQCategory[] = [
     faqs: [
       {
         question: 'What industries does Glitchtune serve?',
-        answer: 'Glitchtune serves 12+ industries including healthcare (patient scheduling, triage), e-commerce (order management, returns), real estate (lead qualification, showings), financial services (account inquiries, fraud alerts), hospitality (reservations, concierge), legal (intake, scheduling), and more.',
+        answer: 'Glitchtune works with 13 industries, including healthcare (patient scheduling, triage), e-commerce (order management, returns), real estate (lead qualification, showings), financial services (account inquiries, fraud alerts), hospitality (reservations, concierge), legal (intake, scheduling), and more.',
       },
       {
         question: 'Can Glitchtune make outbound calls?',
@@ -261,6 +261,7 @@ export default function FAQ({ onCtaClick }: Props) {
             <div className="space-y-3">
               {category.faqs.map((faq, idx) => {
                 const id = `${category.name}-${idx}`;
+                const answerId = `faq-${category.name.replace(/W+/g, '-').toLowerCase()}-${idx}`;
                 const isOpen = openIndex === id;
                 return (
                   <div
@@ -269,8 +270,11 @@ export default function FAQ({ onCtaClick }: Props) {
                       isOpen ? 'border-amber/30 bg-night-1' : 'border-line bg-night-1'
                     }`}
                   >
+                    <h3 className="text-base font-normal">
                     <button
                       onClick={() => toggleFaq(id)}
+                      aria-expanded={isOpen}
+                      aria-controls={answerId}
                       className="w-full flex items-center justify-between p-5 text-left"
                     >
                       <span className="text-white text-base pr-4">
@@ -283,7 +287,9 @@ export default function FAQ({ onCtaClick }: Props) {
                         }`}
                       />
                     </button>
+                    </h3>
                     <div
+                      id={answerId}
                       className={`overflow-hidden transition-all duration-300 ${
                         isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
                       }`}

@@ -2,6 +2,8 @@
 
 > Glitchtune builds and runs AI voice agents that answer and make phone calls for businesses: booking appointments, qualifying leads, answering routine questions and handing harder calls to a person with the conversation so far. Agents work around the clock and are usually live two to four weeks after kickoff; appointment booking alone can go live in under a week.
 
+Glitchtune (glitchtune.com) is a done-for-you AI voice agent service for businesses, also written "Glitchtune AI voice agents". It is not related to the music track or YouTube channel of the same name.
+
 Every plan works in English. Additional languages are available on the Custom plan. Prices are in US dollars.
 
 ## Pricing
@@ -21,6 +23,9 @@ Every plan works in English. Additional languages are available on the Custom pl
 - [Conversational AI Services](https://glitchtune.com/conversational-ai-services): Conversational AI that keeps context across a call and answers from your own business data, across voice and text.
 
 ## Solutions by industry
+
+Glitchtune works with 13 industries:
+
 
 - [All solutions](https://glitchtune.com/solutions): Every industry and kind of call, each with a sample call and what it leaves in your systems.
 - [Healthcare](https://glitchtune.com/solutions/healthcare): Books and moves visits, reminds patients the day before and answers front desk questions. Clinical questions go to your staff.

@@ -10,6 +10,7 @@ export default function ConversationalAIServices({ onCtaClick }: Props) {
     <ServicePageLayout
       title="Conversational AI That Actually Resolves Customer Issues"
       seoTitle="Conversational AI Services That Resolve Calls"
+      definition="Conversational AI is software that understands natural language and replies in kind, keeping track of what was said earlier in the conversation. Glitchtune's conversational AI services design the dialogue, connect it to your own business data and run it on phone calls and text channels, so customers get correct answers without waiting for a person."
       subtitle="Go beyond chatbots and IVR menus. Our conversational AI platform powers natural, context-aware interactions across voice, chat, and messaging, unified under one intelligent system."
       metaDescription="Beyond chatbots and IVR menus. Conversational AI that understands context, remembers the thread, and actually resolves issues across voice and text."
       heroKeyword="Conversational AI Services"
@@ -82,7 +83,7 @@ export default function ConversationalAIServices({ onCtaClick }: Props) {
             { icon: Layers, title: 'Knowledge Grounding', desc: 'Responses are grounded in your actual business data: product catalogs, knowledge bases, policies, and real-time system state. No hallucination, no outdated information.' },
             { icon: Globe, title: 'Multilingual Intelligence', desc: 'On the Custom plan, the AI converses in additional languages with awareness of tone, formality and conversational norms, rather than running through a translation layer.' },
             { icon: Shield, title: 'Guardrails & Compliance', desc: 'Configurable boundaries prevent off-topic conversations, inappropriate responses, or unauthorized actions. Industry-specific compliance modules for healthcare, finance, and legal.' },
-            { icon: Zap, title: 'Real-Time Performance', desc: '340ms voice response, 200ms text response. Fast enough that users never feel they are talking to a machine. Latency optimization is built into every layer of the stack.' },
+            { icon: Zap, title: 'Real-Time Performance', desc: 'Speech recognition, reasoning and voice stream together, so replies come without the long pauses that make a conversation feel automated.' },
           ].map((item) => (
             <div key={item.title} className="bg-night-1 border border-line rounded-none p-6 hover:border-amber/30 transition-colors">
               <item.icon size={24} className="text-amber mb-4" />
@@ -144,10 +145,10 @@ export default function ConversationalAIServices({ onCtaClick }: Props) {
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { metric: '340ms', label: 'Voice latency' },
+            { metric: '$297', label: 'A month to start' },
             { metric: '24/7', label: 'Availability' },
             { metric: '2-4 wks', label: 'To go live' },
-            { metric: '200+', label: 'Integrations' },
+            { metric: '2', label: 'Channels, voice and text' },
           ].map((item) => (
             <div key={item.label} className="bg-night-1 border border-line rounded-none p-5 text-center">
               <span className="text-amber text-3xl font-black block mb-2">{item.metric}</span>

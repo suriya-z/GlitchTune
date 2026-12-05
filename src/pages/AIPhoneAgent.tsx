@@ -9,6 +9,7 @@ export default function AIPhoneAgent({ onCtaClick }: Props) {
   return (
     <ServicePageLayout
       title="AI Phone Agents for Real-Time Customer Conversations"
+      definition="An AI phone agent is an AI voice agent that works your business phone line. It picks up inbound calls, qualifies callers, books appointments and calls leads back, around the clock, and passes calls that need a person to your team with a summary. Glitchtune sets it up on your existing numbers and runs it for you."
       subtitle="Automate every phone interaction with an AI agent that handles inbound inquiries, outbound campaigns, lead qualification, and follow-ups, all while sounding like your best human representative."
       metaDescription="An AI phone agent that picks up, qualifies, books, and follows up -- without scripts, hold music, or burnout. Inbound and outbound, around the clock."
       heroKeyword="AI Phone Agent"
@@ -87,7 +88,7 @@ export default function AIPhoneAgent({ onCtaClick }: Props) {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
             { metric: '24/7', label: 'Answered at any hour' },
-            { metric: '340ms', label: 'Average response time' },
+            { metric: '2', label: 'Directions, inbound and outbound' },
             { metric: '$297', label: 'A month, Starter plan' },
             { metric: '2–4 wks', label: 'From kickoff to live calls' },
           ].map((item) => (
@@ -127,7 +128,7 @@ export default function AIPhoneAgent({ onCtaClick }: Props) {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { icon: Zap, title: 'Low-Latency Processing', desc: 'Speech-to-text, LLM reasoning, and text-to-speech execute in parallel pipelines, delivering sub-340ms end-to-end response times.' },
+            { icon: Zap, title: 'Low-Latency Processing', desc: 'Speech-to-text, LLM reasoning, and text-to-speech run as one streaming pipeline, so the agent replies without the long pauses that give a bot away.' },
             { icon: BarChart3, title: 'Adaptive Learning', desc: 'Call outcomes feed back into the model, continuously improving conversation handling, objection responses, and conversion strategies.' },
             { icon: Clock, title: 'Context Persistence', desc: 'Full conversation history is maintained across calls. If a customer called last week, the agent remembers the context and picks up where things left off.' },
             { icon: Users, title: 'CRM Synchronization', desc: 'Real-time bidirectional sync with your CRM. Every call outcome, note, and next step is logged automatically without manual data entry.' },

@@ -9,7 +9,7 @@ const features = [
   { name: 'Answer Time', glitchtune: 'First ring', competitor: 'A queue when every agent is busy' },
   { name: 'Pricing Model', glitchtune: 'Monthly plan with included minutes, $0.19-0.42 per extra minute', competitor: 'Agent wages or per-call fees' },
   { name: 'Scalability', glitchtune: 'Answers calls in parallel', competitor: 'Weeks to hire and train' },
-  { name: 'Consistency', glitchtune: '100% script adherence', competitor: 'Variable by agent' },
+  { name: 'Consistency', glitchtune: 'Works from your approved script and knowledge base', competitor: 'Variable by agent' },
   { name: 'Languages', glitchtune: 'English; more on the Custom plan', competitor: 'Depends on the staff you hire' },
   { name: 'Time to Go Live', glitchtune: '2-4 weeks (booking alone under a week)', competitor: 'Hiring and training cycles' },
   { name: 'Staff Turnover', glitchtune: 'Not applicable', competitor: 'Averaged 38% in 2022 (SQM Group)' },

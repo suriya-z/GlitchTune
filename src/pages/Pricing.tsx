@@ -367,10 +367,34 @@ export default function Pricing({ onCtaClick }: PricingProps) {
             ))}
           </div>
 
-          {/* Overage rate note */}
-          <p className="text-center text-ink-3 text-xs mt-8">
-            Overage rates: Starter $0.42/min &middot; Growth $0.28/min &middot; Scale $0.19/min &middot; Custom priced to your volume.
-          </p>
+          {/* The same plans as one plain table: easy to compare, and easy for search and AI answers to read. */}
+          <div className="mt-14 overflow-x-auto" tabIndex={0} role="region" aria-label="Plans at a glance">
+            <table className="w-full text-left text-sm border-collapse min-w-[640px]">
+              <caption className="text-left text-white text-xl mb-4">Plans at a glance (US dollars)</caption>
+              <thead>
+                <tr className="border-b border-line-2">
+                  <th scope="col" className="text-ink-3 text-xs uppercase tracking-wider py-3 pr-4">Plan</th>
+                  <th scope="col" className="text-ink-3 text-xs uppercase tracking-wider py-3 px-4">Monthly</th>
+                  <th scope="col" className="text-ink-3 text-xs uppercase tracking-wider py-3 px-4">One-time setup</th>
+                  <th scope="col" className="text-ink-3 text-xs uppercase tracking-wider py-3 px-4">Minutes included</th>
+                  <th scope="col" className="text-ink-3 text-xs uppercase tracking-wider py-3 px-4">Each extra minute</th>
+                  <th scope="col" className="text-ink-3 text-xs uppercase tracking-wider py-3 pl-4">Best for</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PLANS.map((plan) => (
+                  <tr key={plan.id} className="border-b border-line">
+                    <th scope="row" className="text-white font-semibold py-3 pr-4">{plan.name}</th>
+                    <td className="text-ink-2 py-3 px-4">{plan.monthly !== null ? currency(plan.monthly) : 'Quoted'}</td>
+                    <td className="text-ink-2 py-3 px-4">{plan.setup !== null ? currency(plan.setup) : 'Quoted'}</td>
+                    <td className="text-ink-2 py-3 px-4">{plan.minutes !== null ? plan.minutes.toLocaleString('en-US') : 'To your volume'}</td>
+                    <td className="text-ink-2 py-3 px-4">{plan.overage !== null ? `$${plan.overage.toFixed(2)}` : 'Quoted'}</td>
+                    <td className="text-ink-2 py-3 pl-4">{plan.bestFor}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
