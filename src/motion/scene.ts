@@ -230,16 +230,14 @@ export function startScene() {
         .call(() => play(n), [], 0.24);
     };
 
-    // the voice: bars that follow whoever is speaking; a dead line barely flickers
-    let frame = 0;
+    // the voice: bars that follow whoever is speaking; neighbours move together so it reads as one voice
     const draw = (t: number) => {
       if (!onScreen || held) return;
-      if (++frame % 2) return;
       const a = voice.amp;
       for (let i = 0; i < bars.length; i++) {
-        const env = 0.35 + 0.65 * Math.abs(Math.sin(i * 0.33 - t * 2.1));
-        const tone = Math.abs(Math.sin(i * 0.9 + t * 7.3) * 0.6 + Math.sin(i * 2.3 - t * 11.1) * 0.4);
-        const h = 0.05 + a * env * tone * 0.95 + (1 - a) * 0.04 * Math.abs(Math.sin(i * 12.9 + frame));
+        const env = 0.3 + 0.7 * Math.abs(Math.sin(i * 0.16 - t * 1.1));
+        const tone = 0.5 + 0.5 * Math.abs(Math.sin(i * 0.38 + t * 2.4) * 0.7 + Math.sin(i * 0.85 - t * 3.2) * 0.3);
+        const h = 0.05 + a * env * tone * 0.9 + (1 - a) * 0.03 * (0.5 + 0.5 * Math.sin(i * 0.6 + t * 1.4));
         bars[i].style.transform = `scaleY(${h.toFixed(3)})`;
       }
       root.style.setProperty('--amp', a.toFixed(2));
