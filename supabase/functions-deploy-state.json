@@ -1,0 +1,13 @@
+{
+  "projectId": "64245686",
+  "functions": {
+    "cartesia-token": {
+      "hasChanged": false,
+      "hash": "c9c1eac0d3706e6f1e7cfda6c4cbbe75ef8b7a7e508c613314bd45725efea903"
+    },
+    "cartesia-tts": {
+      "hasChanged": false,
+      "hash": "4fd41c94d0531c4e31434096404f97424e8504bb5eac690d89dd3a2bd7e752c7"
+    }
+  }
+}
