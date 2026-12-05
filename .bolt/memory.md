@@ -13,18 +13,19 @@
 
 - Stack defaults: JSX + Tailwind CSS, React hooks, Lucide React icons; avoid extra UI/icon packages unless requested.
 - Design expectation: beautiful, distinctive, production-quality UIs.
-- Preference: no text expanding/stretching/zoom effects anywhere. Removed: heading "widen into place" entrance animation, homepage headline mouse-proximity distortion, and (latest pass) all hover text-widening — buttons, menu links, FAQ questions, demo voice names, cards, calendar slots.
-- Kept interactions: arrows sliding and colour changes on hover so links still respond; section slide-up and wipe-in entrance animations.
+- Preference: no text expanding/stretching/zoom effects anywhere. Removed: heading "widen into place" entrance animation, homepage headline mouse-proximity distortion, and all hover text-widening (buttons, menu links, FAQ questions, demo voice names, cards, calendar slots).
+- Kept interactions: arrows sliding and colour changes on hover; section slide-up and wipe-in entrance animations.
+- Hero call animation (right side of homepage hero): sound-bar visual now slowed ~3x, with neighbouring bars moving coherently (one-voice feel) instead of random fast flicker; swells on speech, settles near-flat during pauses.
 
 ## Decisions, constraints & rationale
 
-- Workflow: user edits code directly on GitHub; changes are pulled/synced into Bolt rather than authored solely in Bolt. Bolt edits must reach GitHub before user edits there, or a sync can revert them.
-- Deployment: Netlify builds from GitHub; live site only updates when Netlify rebuilds — Bolt-side fixes (including an earlier heading-animation fix) don't appear live until published.
-- Build switched to a faster browserless prerender (no headless browser); full build verified (33 pages generated).
-- A custom page-checker script validates all built pages; it passed on latest run.
+- Workflow: user edits code directly on GitHub; changes are pulled/synced into Bolt. Bolt edits must reach GitHub before user edits there, or a sync can revert them.
+- Deployment: Netlify builds from GitHub; live site only updates after a Netlify rebuild — Bolt-side fixes don't appear live until published.
+- Build uses a fast browserless prerender (no headless browser); full build verified (33 pages generated). Custom page-checker script validates built pages and passed on the latest run.
 - `.bolt/prompt` holds authoritative design/stack instructions; not restated here.
 
 ## Open questions & assumptions
 
 - Unresolved: healthcare page meta description is 175 chars (may be truncated by Google); user hasn't confirmed whether to shorten it.
+- Unresolved: user hasn't yet reviewed the slowed hero call bars after publishing — may need further tuning of speed/liveliness.
 - Assumption: GitHub ↔ Bolt sync and Netlify deploys from the same repo remain the source of truth.
