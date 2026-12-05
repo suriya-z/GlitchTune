@@ -62,6 +62,8 @@ export function scrollToTarget(target: string | HTMLElement | number, immediate 
   const el = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target;
   if (el === null) return;
   if (lenis) {
+    // its cached page height can be stale (a page that grew after load), and it caps the target at that height
+    lenis.resize();
     lenis.scrollTo(el, { immediate, force: true, duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4) });
   } else if (typeof el === 'number') {
     scrollTo({ top: el });

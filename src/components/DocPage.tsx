@@ -1,4 +1,5 @@
 import SEOHead, { type SEOHeadProps } from './SEOHead';
+import LongformToc, { slug } from './LongformToc';
 
 /** One block of a document page: a heading, then paragraphs and/or a list. Text may hold a link as [label](href). */
 export type DocSection = { h: string; p?: string[]; list?: string[] };
@@ -51,7 +52,7 @@ export default function DocPage({ path, title, seoTitle, description, kicker, up
     <div className="min-h-screen bg-night-0 pt-20 pb-24">
       <SEOHead title={`${seoTitle ?? title} | Glitchtune`} description={description} canonical={`https://glitchtune.com${path}`} page={page} />
       {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />}
-      <article className="max-w-3xl mx-auto px-6">
+      <article className="lf">
         <header className="mb-14">
           <div className="flex items-center gap-3 mb-6">
             <span className="text-amber text-xs font-medium uppercase tracking-wider">{kicker}</span>
@@ -67,9 +68,11 @@ export default function DocPage({ path, title, seoTitle, description, kicker, up
             <Text>{intro}</Text>
           </p>
         </header>
+        <LongformToc items={sections.map((s) => [slug(s.h), s.h] as const)} />
+        <div className="lf__body">
         {sections.map((s) => (
           <section className="mb-12" key={s.h}>
-            <h2 className="text-white text-2xl md:text-3xl mb-5" data-d="">
+            <h2 id={slug(s.h)} className="text-white text-2xl md:text-3xl mb-5" data-d="">
               {s.h}
             </h2>
             {s.p?.map((t) => (
@@ -88,6 +91,7 @@ export default function DocPage({ path, title, seoTitle, description, kicker, up
             )}
           </section>
         ))}
+        </div>
       </article>
     </div>
   );

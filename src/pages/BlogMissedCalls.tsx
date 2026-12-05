@@ -1,10 +1,19 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Phone, Clock, TrendingUp } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import LongformToc from '../components/LongformToc';
 
 interface Props {
   onCtaClick: () => void;
 }
+
+const toc = [
+  ['immediate-responses', 'Customers Expect Immediate Responses Now'],
+  ['unseen-leads', 'Most Businesses Never See the Leads They Lose'],
+  ['replacing-voicemail', 'Why AI Voice Agents Are Replacing Voicemail'],
+  ['compounding-cost', 'The Compounding Cost of Slow Response'],
+  ['faq', 'Frequently Asked Questions'],
+] as const;
 
 export default function BlogMissedCalls({ onCtaClick }: Props) {
   return (
@@ -28,7 +37,7 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
         }) }}
       />
 
-      <article className="max-w-3xl mx-auto px-6">
+      <article className="lf">
         {/* Back link */}
         <Link reloadDocument
           to="/"
@@ -66,8 +75,10 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
           </p>
         </header>
 
+        <LongformToc items={toc} label="In this article" />
+
         {/* Article body */}
-        <div className="prose-custom">
+        <div className="prose-custom lf__body">
 
           {/* Opening hook */}
           <section className="mb-16">
@@ -91,6 +102,7 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
           {/* Section 1 */}
           <section className="mb-16">
             <h2
+              id="immediate-responses"
               className="text-white text-2xl md:text-3xl mb-6"
               data-d=""
             >
@@ -118,6 +130,7 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
           {/* Section 2 */}
           <section className="mb-16">
             <h2
+              id="unseen-leads"
               className="text-white text-2xl md:text-3xl mb-6"
               data-d=""
             >
@@ -144,6 +157,7 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
           {/* Section 3, The pivot */}
           <section className="mb-16">
             <h2
+              id="replacing-voicemail"
               className="text-white text-2xl md:text-3xl mb-6"
               data-d=""
             >
@@ -193,6 +207,7 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
           {/* Section 4, The cost of inaction */}
           <section className="mb-16">
             <h2
+              id="compounding-cost"
               className="text-white text-2xl md:text-3xl mb-6"
               data-d=""
             >
@@ -213,6 +228,7 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
           {/* FAQ Section */}
           <section className="mb-16">
             <h2
+              id="faq"
               className="text-white text-2xl md:text-3xl mb-8"
               data-d=""
             >

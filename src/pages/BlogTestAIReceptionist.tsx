@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import LongformToc from '../components/LongformToc';
 
 interface Props {
   onCtaClick: () => void;
@@ -178,7 +179,7 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
         }}
       />
 
-      <article className="max-w-3xl mx-auto px-6">
+      <article className="lf">
         <Link reloadDocument to="/blog" className="inline-flex items-center gap-2 min-h-11 text-ink-2 hover:text-white transition-colors text-sm mb-12">
           <ArrowLeft className="w-4 h-4" />
           Back to the blog
@@ -208,18 +209,20 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
           </p>
         </header>
 
-        <figure className="mb-12">
-          <img
-            src={`${IMG}-hero.webp`}
-            width={1200}
-            height={630}
-            alt="Glitchtune's voice demo mid-call: the spoken words highlighted in ink and the voice's waveform drawn across a paper sheet"
-            className="w-full h-auto border border-line"
-            fetchPriority="high"
-          />
-        </figure>
+        <LongformToc items={steps} label="In this article" />
 
-        <div className="prose-custom">
+        <div className="prose-custom lf__body">
+          <figure className="mb-12">
+            <img
+              src={`${IMG}-hero.webp`}
+              width={1200}
+              height={630}
+              alt="Glitchtune's voice demo mid-call: the spoken words highlighted in ink and the voice's waveform drawn across a paper sheet"
+              className="w-full h-auto border border-line"
+              fetchPriority="high"
+            />
+          </figure>
+
           <section className="mb-12">
             <p className={`${p} mb-4`}>
               A vendor's demo call always sounds good, because someone wrote it for the demo. Your callers never read from that script. They interrupt, change their minds, ask about prices you
@@ -243,19 +246,6 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
               ))}
             </ul>
           </aside>
-
-          <nav className="mb-16" aria-label="In this article">
-            <p className="text-white text-sm font-medium mb-3">In this article</p>
-            <ol className="space-y-1.5 text-sm">
-              {steps.map(([id, label]) => (
-                <li key={id}>
-                  <a href={`#${id}`} className="text-ink-2 hover:text-white underline-offset-4 hover:underline">
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
 
           <Section id="before" title="What you need before you start">
             <p className={`${p} mb-4`}>You need five things before the first test call, and none of them takes long:</p>

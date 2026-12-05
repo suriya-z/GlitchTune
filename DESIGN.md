@@ -141,6 +141,18 @@ FOOTER    still, no motion, one screen on a desktop. Night ground:
 - The share image (`public/og.png`) is a 1200 by 630 capture of the home page's first screen. Retake
   it when the hero or the logo changes.
 
+## Long reads: blog posts, privacy, terms, security, about
+
+- One layout (`.lf` in `site.css`, contents list in `src/components/LongformToc.tsx`). The title runs from
+  column 1 like every inner page. From 1024px the contents list stays in view on columns 1-3 and marks the
+  section being read with an amber tick; the text sits on columns 5-11, about 75 characters a line.
+  Narrower, it is one column with the contents in a box above the text.
+- Every h2 in the body has an id; a page passes its contents as `[id, label]` pairs (documents build them
+  from their section headings).
+- These pages lay out all their sections up front (no `content-visibility: auto`), so a contents link lands
+  on its heading; `scrollToTarget` re-measures the page before every in-page jump.
+- Replaced at the client's request: a single 768px column centred on the page, which left wide empty margins.
+
 ## Footer: compact and still
 
 The client's brief, after five rejected footers (generic columns; a tuning scale; a field of signal

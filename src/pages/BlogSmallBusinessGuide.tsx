@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, X } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import LongformToc from '../components/LongformToc';
 
 interface Props {
   onCtaClick: () => void;
@@ -40,6 +41,15 @@ const faqs: [string, string][] = [
   ['Can it replace my receptionist?', 'It can take the repetitive calls off their plate: bookings, reschedules, hours and directions. Many small businesses keep a person for the calls that need judgement and let the agent cover the rest, plus nights and weekends.'],
 ];
 
+const toc = [
+  ['what-it-does', 'What an AI phone agent does'],
+  ['worth-it', 'Is it worth it for your business?'],
+  ['cost', 'What it costs'],
+  ['checks', 'Eight things to check before you buy'],
+  ['roll-out', 'How to roll it out'],
+  ['faq', 'Frequently asked questions'],
+] as const;
+
 const p = 'text-ink-2 text-base leading-[1.8]';
 const h2 = 'text-white text-2xl md:text-3xl mb-6';
 const a = 'text-amber hover:text-[#ffd000] transition-colors underline underline-offset-4 decoration-amber/30';
@@ -61,7 +71,7 @@ export default function BlogSmallBusinessGuide({ onCtaClick }: Props) {
         }) }}
       />
 
-      <article className="max-w-3xl mx-auto px-6">
+      <article className="lf">
         <Link reloadDocument
           to="/blog"
           className="inline-flex items-center gap-2 min-h-11 text-ink-2 hover:text-white transition-colors text-sm mb-12"
@@ -88,9 +98,11 @@ export default function BlogSmallBusinessGuide({ onCtaClick }: Props) {
           </p>
         </header>
 
-        <div className="prose-custom">
+        <LongformToc items={toc} label="In this article" />
+
+        <div className="prose-custom lf__body">
           <section className="mb-16">
-            <h2 className={h2} data-d="">What an AI phone agent does</h2>
+            <h2 id="what-it-does" className={h2} data-d="">What an AI phone agent does</h2>
             <p className={`${p} mb-4`}>
               An AI phone agent answers your business line in a natural voice. It works out what the caller wants and handles the routine part: booking or moving an appointment, answering questions about hours, prices and location, taking a message or qualifying a new enquiry.
             </p>
@@ -103,7 +115,7 @@ export default function BlogSmallBusinessGuide({ onCtaClick }: Props) {
           </section>
 
           <section className="mb-16">
-            <h2 className={h2} data-d="">Is it worth it for your business?</h2>
+            <h2 id="worth-it" className={h2} data-d="">Is it worth it for your business?</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="bg-night-1 border border-line p-5">
                 <p className="text-white text-sm font-medium mb-4">Likely a good fit if</p>
@@ -135,7 +147,7 @@ export default function BlogSmallBusinessGuide({ onCtaClick }: Props) {
           </section>
 
           <section className="mb-16">
-            <h2 className={h2} data-d="">What it costs</h2>
+            <h2 id="cost" className={h2} data-d="">What it costs</h2>
             <p className={`${p} mb-4`}>
               Prices are usually made of three parts: a one-time setup fee for building and testing the agent, a monthly fee that includes a number of call minutes, and a per-minute rate for anything above that.
             </p>
@@ -149,7 +161,7 @@ export default function BlogSmallBusinessGuide({ onCtaClick }: Props) {
           </section>
 
           <section className="mb-16">
-            <h2 className={h2} data-d="">Eight things to check before you buy</h2>
+            <h2 id="checks" className={h2} data-d="">Eight things to check before you buy</h2>
             <ol className="space-y-6">
               {checks.map(([title, text], i) => (
                 <li key={title} className="flex gap-5 border-b border-line pb-6">
@@ -164,7 +176,7 @@ export default function BlogSmallBusinessGuide({ onCtaClick }: Props) {
           </section>
 
           <section className="mb-16">
-            <h2 className={h2} data-d="">How to roll it out</h2>
+            <h2 id="roll-out" className={h2} data-d="">How to roll it out</h2>
             <p className={`${p} mb-4`}>
               Start small. Pick one kind of call, such as bookings or after-hours calls, and let the agent take only those. Read the transcripts in the first weeks and correct anything it gets wrong.
             </p>
@@ -178,7 +190,7 @@ export default function BlogSmallBusinessGuide({ onCtaClick }: Props) {
           </section>
 
           <section className="mb-16">
-            <h2 className={`${h2} mb-8`} data-d="">Frequently asked questions</h2>
+            <h2 id="faq" className={`${h2} mb-8`} data-d="">Frequently asked questions</h2>
             <div className="space-y-6">
               {faqs.map(([q, ans]) => (
                 <div key={q} className="border-b border-line pb-6">
