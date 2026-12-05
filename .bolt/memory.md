@@ -15,7 +15,8 @@
 - Design expectation: beautiful, distinctive, production-quality UIs.
 - Preference: no text expanding/stretching/zoom effects anywhere. Removed: heading "widen into place" entrance animation, homepage headline mouse-proximity distortion, and all hover text-widening (buttons, menu links, FAQ questions, demo voice names, cards, calendar slots).
 - Kept interactions: arrows sliding and colour changes on hover; section slide-up and wipe-in entrance animations.
-- Hero call animation (right side of homepage hero): sound-bar visual now slowed ~3x, with neighbouring bars moving coherently (one-voice feel) instead of random fast flicker; swells on speech, settles near-flat during pauses.
+- Hero call animation (right side of homepage hero, desktop only): sound-bar visual slowed ~3x, coherent neighbouring bars (one-voice feel); swells on speech, settles near-flat during pauses.
+- Responsive: hero call animation is hidden below small-laptop width (phones/tablets/mobile) — hero there shows only headline, intro text, buttons; animation doesn't run at all on those viewports (keeps page lighter).
 
 ## Decisions, constraints & rationale
 
@@ -27,5 +28,6 @@
 ## Open questions & assumptions
 
 - Unresolved: healthcare page meta description is 175 chars (may be truncated by Google); user hasn't confirmed whether to shorten it.
-- Unresolved: user hasn't yet reviewed the slowed hero call bars after publishing — may need further tuning of speed/liveliness.
+- Unresolved: hero animation on desktop after slowing — not yet reviewed post-publish; may need further tuning.
+- Unresolved: hero animation removal on mobile/tablet not yet verified on real devices.
 - Assumption: GitHub ↔ Bolt sync and Netlify deploys from the same repo remain the source of truth.
