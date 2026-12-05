@@ -35,6 +35,8 @@ function pageHtml({ path, lastmod }, head, body) {
   html = swap(html, /<meta property="og:description" content="[^"]*"/, `<meta property="og:description" content="${esc(ogDescription)}"`, 'og:description');
   html = swap(html, /<meta property="og:url" content="[^"]*"/, `<meta property="og:url" content="${url}"`, 'og:url');
   html = swap(html, /<meta property="og:type" content="[^"]*"/, `<meta property="og:type" content="${head.ogType || 'website'}"`, 'og:type');
+  // a page with its own share image (a blog post's hero, 1200x630 like the default) uses it
+  if (head.ogImage) html = swap(html, /<meta property="og:image" content="[^"]*"/, `<meta property="og:image" content="${esc(head.ogImage)}"`, 'og:image');
   const webPage = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',

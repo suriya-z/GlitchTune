@@ -9,6 +9,14 @@ interface Props {
 
 const posts = [
   {
+    slug: '/blog/test-ai-receptionist-before-you-pay',
+    title: 'How to Test an AI Receptionist on Real Calls Before You Pay',
+    excerpt: 'Write pass rules, make 12 scripted test calls, then send only after-hours or overflow calls to the agent for a week and read every transcript.',
+    date: '2026-12-06',
+    readTime: '12 min read',
+    category: 'Buyer’s Guide',
+  },
+  {
     slug: '/blog/ai-phone-agent-for-small-business',
     title: 'AI Phone Agent for Small Business: A Buyer\u2019s Guide',
     excerpt: 'What an AI phone agent does for a small business, what it costs, what to check before you buy, and when it is not the right fit.',
@@ -49,6 +57,12 @@ export default function Blog({ onCtaClick }: Props) {
         page={{
           '@type': 'CollectionPage',
           hasPart: [
+            {
+              '@type': 'BlogPosting',
+              '@id': 'https://glitchtune.com/blog/test-ai-receptionist-before-you-pay#article',
+              headline: 'How to Test an AI Receptionist on Real Calls Before You Pay',
+              url: 'https://glitchtune.com/blog/test-ai-receptionist-before-you-pay',
+            },
             {
               '@type': 'BlogPosting',
               '@id': 'https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls#article',

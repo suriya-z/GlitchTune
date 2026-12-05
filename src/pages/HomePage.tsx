@@ -125,7 +125,7 @@ const questions = [
   },
   {
     q: 'Is there a free trial of the agent?',
-    a: 'Yes. After a free consultation we build a proof-of-concept agent for your use case, and you test it on real calls before committing.',
+    a: 'Yes. After a free consultation we build a test agent for your use case. It takes your after-hours or overflow calls for one week, you keep your number, and if you decide not to go ahead you owe nothing.',
   },
 ];
 

@@ -64,6 +64,7 @@ Glitchtune works with 13 industries:
 - [Blog](https://glitchtune.com/blog): Articles on phone operations and AI voice agents.
 - [Why businesses still lose customers after the first missed call](https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls): What happens to callers who reach voicemail, and how an agent that answers every call changes it.
 - [AI phone agent for small business: a buyer's guide](https://glitchtune.com/blog/ai-phone-agent-for-small-business): What an AI phone agent does, what it costs, what to check before you buy and when it is not the right fit.
+- [How to test an AI receptionist on real calls before you pay](https://glitchtune.com/blog/test-ai-receptionist-before-you-pay): Eight steps: pass rules, 12 scripted test calls, after-hours or overflow forwarding first, transcript review, the hand-off test and a worked cost estimate.
 
 ## Company
 

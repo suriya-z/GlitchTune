@@ -171,6 +171,10 @@ export default function BlogSmallBusinessGuide({ onCtaClick }: Props) {
             <p className={p}>
               Once it handles that kind of call well, add the next. Keep a clear way for callers to reach a person throughout. A slower rollout costs you little and catches problems before your customers do.
             </p>
+            <p className={`${p} mt-4`}>
+              For the full test plan, with the 12 calls to make and how to work out the real monthly cost, see{' '}
+              <Link reloadDocument to="/blog/test-ai-receptionist-before-you-pay" className={a}>how to test an AI receptionist on real calls before you pay</Link>.
+            </p>
           </section>
 
           <section className="mb-16">
@@ -215,7 +219,7 @@ export default function BlogSmallBusinessGuide({ onCtaClick }: Props) {
               author: { '@type': 'Person', '@id': 'https://glitchtune.com/about#suriya', name: 'Suriya', jobTitle: 'Founder', url: 'https://glitchtune.com/about' },
               publisher: { '@type': 'Organization', '@id': 'https://glitchtune.com/#organization', name: 'Glitchtune', logo: { '@type': 'ImageObject', url: 'https://glitchtune.com/apple-touch-icon.png', width: 180, height: 180 } },
               datePublished: PUBLISHED,
-              dateModified: PUBLISHED,
+              dateModified: '2026-12-06',
               inLanguage: 'en',
               mainEntityOfPage: { '@id': `${URL}#webpage` },
               image: 'https://glitchtune.com/og.png',

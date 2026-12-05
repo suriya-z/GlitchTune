@@ -47,7 +47,7 @@ const faqData: FAQCategory[] = [
       },
       {
         question: 'Is there a free trial available?',
-        answer: 'Yes. We offer a free consultation where we build a proof-of-concept agent for your specific use case. You can test it with real calls and measure performance before committing. This lets you evaluate quality, latency, and accuracy with zero financial risk.',
+        answer: 'Yes. After a free consultation we build a test agent for your use case and run it on your after-hours or overflow calls for one week. You keep your number, we share every transcript, and if you decide not to go ahead you owe nothing. Our guide on how to test an AI receptionist before you pay sets out the full test.',
       },
       {
         question: 'What\'s included in the setup?',

@@ -21,6 +21,7 @@ const CompareReceptionistVsAnsweringService = page('/compare/ai-receptionist-vs-
 const Blog = page('/blog', () => import('./pages/Blog'));
 const BlogMissedCalls = page('/blog/why-businesses-still-lose-customers-after-missed-calls', () => import('./pages/BlogMissedCalls'));
 const BlogSmallBusinessGuide = page('/blog/ai-phone-agent-for-small-business', () => import('./pages/BlogSmallBusinessGuide'));
+const BlogTestAIReceptionist = page('/blog/test-ai-receptionist-before-you-pay', () => import('./pages/BlogTestAIReceptionist'));
 const Pricing = page('/pricing', () => import('./pages/Pricing'));
 const Solutions = page('/solutions', () => import('./pages/Solutions'));
 const About = page('/about', () => import('./pages/About'));
@@ -89,6 +90,7 @@ function App() {
           <Route path="/blog" element={<Inner><Blog onCtaClick={openContact} /></Inner>} />
           <Route path="/blog/why-businesses-still-lose-customers-after-missed-calls" element={<Inner><BlogMissedCalls onCtaClick={openContact} /></Inner>} />
           <Route path="/blog/ai-phone-agent-for-small-business" element={<Inner><BlogSmallBusinessGuide onCtaClick={openContact} /></Inner>} />
+          <Route path="/blog/test-ai-receptionist-before-you-pay" element={<Inner><BlogTestAIReceptionist onCtaClick={openContact} /></Inner>} />
           <Route path="/solutions" element={<Shell><Solutions onCtaClick={openContact} /></Shell>} />
           <Route path="/about" element={<Inner><About onCtaClick={openContact} /></Inner>} />
           <Route path="/security" element={<Inner><Security onCtaClick={openContact} /></Inner>} />
