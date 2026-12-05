@@ -2412,7 +2412,7 @@ html:not(.motion) .band:not(.is-shown) {
   }
 }
 
-/* ---- the voice demo: five calls down the left; on the right a take sheet. While a voice speaks, its
+/* ---- the voice demo: five calls down the left; on the right the sheet. While a voice speaks, its
    words come up in ink and its own print is drawn across the sheet, left behind when it ends. ---- */
 .demo {
   display: grid;
@@ -2497,11 +2497,6 @@ html:not(.motion) .band:not(.is-shown) {
   color: rgb(10 10 10 / 0.6);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-}
-.demo__label b {
-  margin-right: 0.6em;
-  font-weight: inherit;
-  color: #0a0a0a;
 }
 /* the line, and over it a copy whose words come up in ink as they are spoken */
 .demo__lines {
@@ -2673,10 +2668,6 @@ html:not(.motion) .band:not(.is-shown) {
   }
   .demo__sheet {
     min-height: 22rem;
-  }
-  .demo__label {
-    flex-direction: column;
-    gap: 0.35rem;
   }
   .demo__print canvas {
     height: 3.75rem;

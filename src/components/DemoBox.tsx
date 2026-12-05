@@ -6,17 +6,28 @@ import { track } from '../lib/analytics';
 
 const MAX_CHARS = 500;
 
-// Five calls a business gets or makes every week. Each voice is one of Cartesia's emotive or most
-// realistic voices; `emotion` is sent with the line (one of Cartesia's emotion values) and the reader
-// sees the plain word in `tone`. `level` evens out voices that come back louder than others, measured
-// from generated takes. `bars` is the voice's still mark in the list and the shape of its resting print.
+// Five calls a business gets or makes every week. Each voice is one of Cartesia's featured voices, picked
+// by ear and by how much the read moves in pitch (a flat read sounds robotic). `emotion` is sent with the
+// line (one of Cartesia's emotion values) and the reader sees the plain word in `tone`. `level` evens out
+// voices that come back louder than others, measured from generated takes. `bars` is the voice's still
+// mark in the list and the shape of its resting print.
 const voices = [
+  {
+    id: 'support',
+    name: 'Customer support',
+    tone: 'Sympathetic',
+    direction: 'Inbound',
+    voiceId: '6ccbfb76-1fc6-48f7-b71d-91ac6298247b', // Tessa
+    emotion: 'sympathetic',
+    level: 0.7,
+    line: 'Oh no, I’m so sorry it arrived broken. That’s really frustrating. I’ve sent a new one out today, and, um, you don’t need to send the old one back.',
+    bars: [38, 50, 62, 70, 74, 68, 58, 64, 72, 62, 50, 40],
+  },
   {
     id: 'receptionist',
     name: 'Receptionist',
     tone: 'Warm',
     direction: 'Inbound',
-    when: 'Tue, 9:02 AM',
     voiceId: '9626c31c-bec5-4cca-baa8-f8ba9e84c8bc', // Jacqueline
     emotion: 'content',
     level: 0.6,
@@ -24,26 +35,13 @@ const voices = [
     bars: [34, 52, 70, 62, 80, 66, 48, 72, 84, 58, 44, 30],
   },
   {
-    id: 'after-hours',
-    name: 'After-hours',
-    tone: 'Calm',
-    direction: 'Inbound',
-    when: 'Sat, 11:48 PM',
-    voiceId: '47c38ca4-5f35-497b-b1a3-415245fb35e1', // Daniel
-    emotion: 'calm',
-    level: 0.6,
-    line: 'Okay, I hear you. Water on the floor at midnight is no fun. Turn the valve under the sink to the right for me, and our on-call plumber will be with you within the hour.',
-    bars: [40, 46, 54, 60, 56, 50, 58, 64, 58, 50, 44, 38],
-  },
-  {
     id: 'lead-follow-up',
     name: 'Lead follow-up',
     tone: 'Enthusiastic',
     direction: 'Outbound',
-    when: 'Two minutes after the form',
-    voiceId: '6776173b-fd72-460d-89b3-d85812ee518d', // Jace
+    voiceId: 'a5136bf9-224c-4d76-b823-52bd5efcffcc', // Jameson
     emotion: 'enthusiastic',
-    level: 1,
+    level: 0.55,
     line: 'Hi Sarah, it’s Riverside Realty! You asked about the three-bedroom on Oak Street a few minutes ago. It’s still available. Would Saturday morning work for a viewing?',
     bars: [30, 62, 88, 54, 96, 70, 42, 84, 100, 60, 76, 46],
   },
@@ -52,7 +50,6 @@ const voices = [
     name: 'Reminder',
     tone: 'Friendly',
     direction: 'Outbound',
-    when: 'The day before',
     voiceId: 'db6b0ed5-d5d3-463d-ae85-518a07d3c2b4', // Skylar
     emotion: 'happy',
     level: 0.35,
@@ -60,16 +57,15 @@ const voices = [
     bars: [44, 66, 58, 78, 62, 70, 52, 74, 60, 68, 50, 40],
   },
   {
-    id: 'support',
-    name: 'Customer support',
-    tone: 'Sympathetic',
+    id: 'after-hours',
+    name: 'After-hours',
+    tone: 'Calm',
     direction: 'Inbound',
-    when: 'Mon, 2:15 PM',
-    voiceId: '6ccbfb76-1fc6-48f7-b71d-91ac6298247b', // Tessa
-    emotion: 'sympathetic',
-    level: 0.7,
-    line: 'Oh no, I’m so sorry it arrived broken. That’s really frustrating. I’ve sent a new one out today, and, um, you don’t need to send the old one back.',
-    bars: [38, 50, 62, 70, 74, 68, 58, 64, 72, 62, 50, 40],
+    voiceId: '30894953-bcce-41fe-892c-15ce19c843ff', // Parker
+    emotion: 'calm',
+    level: 0.75,
+    line: 'Okay, I hear you. Water on the floor at midnight is no fun. Turn the valve under the sink to the right for me, and our on-call plumber will be with you within the hour.',
+    bars: [40, 46, 54, 60, 56, 50, 58, 64, 58, 50, 44, 38],
   },
 ];
 type Voice = (typeof voices)[number];
@@ -273,7 +269,7 @@ export default function DemoBox() {
       <div className={`demo__sheet${playing ? ' is-playing' : ''}`}>
         <label className="demo__label data" htmlFor="demo-text">
           <span>
-            <b>Take 0{at + 1}</b> {voice.direction}, {voice.when}
+            {voice.name}, {voice.tone.toLowerCase()}
           </span>
           <span>Edit the line</span>
         </label>
