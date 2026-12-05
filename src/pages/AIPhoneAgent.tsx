@@ -89,7 +89,7 @@ export default function AIPhoneAgent({ onCtaClick }: Props) {
           {[
             { metric: '24/7', label: 'Answered at any hour' },
             { metric: '2', label: 'Directions, inbound and outbound' },
-            { metric: '$297', label: 'A month, Starter plan' },
+            { metric: '$297', label: 'A month on Starter, plus $997 setup' },
             { metric: '2–4 wks', label: 'From kickoff to live calls' },
           ].map((item) => (
             <div key={item.label} className="bg-night-1 border border-line rounded-none p-5 text-center">

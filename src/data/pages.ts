@@ -33,8 +33,8 @@ export const pages: SitePage[] = [
 
 /** The home page's head: index.html carries it, and inner pages restore it when the visitor goes back home. */
 export const HOME_HEAD = {
-  title: 'Done-for-You AI Voice Agents, from $297 a Month | Glitchtune',
+  title: 'Done-for-You AI Voice Agents for Business Calls | Glitchtune',
   description:
-    'Done-for-you AI voice agents that answer, book and follow up on every business call. From $297 a month, and you test a free agent on real calls first.',
+    'Done-for-you AI voice agents that answer, book and follow up on business calls. $297 a month plus $997 setup, and you test a free agent on real calls first.',
   canonical: 'https://glitchtune.com/',
 };

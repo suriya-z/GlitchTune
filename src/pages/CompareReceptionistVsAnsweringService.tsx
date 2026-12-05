@@ -7,7 +7,7 @@ interface Props {
 const features = [
   { name: 'Availability', glitchtune: '24/7/365', competitor: 'Business hours or limited after-hours' },
   { name: 'Answer Speed', glitchtune: 'First ring', competitor: 'Depends on how busy the operators are' },
-  { name: 'Cost per Month', glitchtune: 'From $297 a month, 1,000 minutes included', competitor: 'Varies; usually per minute or per message' },
+  { name: 'Cost per Month', glitchtune: 'From $297 a month plus $997 setup, 1,000 minutes included', competitor: 'Varies; usually per minute or per message' },
   { name: 'Call Capacity', glitchtune: 'Many calls at once', competitor: 'Limited by operators on shift' },
   { name: 'Appointment Booking', glitchtune: 'Real-time calendar sync', competitor: 'Manual entry, delays' },
   { name: 'Caller Context', glitchtune: 'Instant CRM lookup', competitor: 'Script-only, no history' },
@@ -104,7 +104,7 @@ export default function CompareReceptionistVsAnsweringService({ onCtaClick }: Pr
             Answering services price in different ways: per minute, per call or per message, sometimes with extra charges for after-hours, other languages or booking. Prices vary a lot between services, so compare quotes for your own call volume.
           </p>
           <p>
-            Glitchtune's AI receptionist starts at $297 a month with 1,000 minutes included, plus a one-time setup fee. Extra minutes cost $0.42 on Starter, $0.28 on Growth and $0.19 on Scale. After-hours coverage and appointment booking come with every plan, CRM sync comes with Growth and above, and additional languages are available on the Custom plan.
+            Glitchtune's AI receptionist starts at $297 a month with 1,000 minutes included, plus a one-time $997 setup fee. Extra minutes cost $0.42 on Starter, $0.28 on Growth and $0.19 on Scale. After-hours coverage and appointment booking come with every plan, CRM sync comes with Growth and above, and additional languages are available on the Custom plan.
           </p>
           <p>
             The price is only half of it. Count what happens to the calls themselves: how many get booked on the spot, how many wait for a call back, and how many callers hang up while they wait.

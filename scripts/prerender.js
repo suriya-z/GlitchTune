@@ -75,7 +75,9 @@ for (const page of pages) {
   if (seen.has(head.title)) throw new Error(`${page.path} has the same title as ${seen.get(head.title)}: "${head.title}"`);
   seen.set(head.title, page.path);
 
-  const out = page.path === '/' ? join(distDir, 'index.html') : join(distDir, page.path, 'index.html');
+  // a flat file per page (/pricing -> pricing.html): Netlify serves it at /pricing and itself answers
+  // /pricing/ and /pricing.html with a 301 to /pricing, the canonical address
+  const out = page.path === '/' ? join(distDir, 'index.html') : join(distDir, `${page.path}.html`);
   mkdirSync(dirname(out), { recursive: true });
   const html = pageHtml(page, head, body);
   writeFileSync(out, html);
@@ -107,13 +109,15 @@ writeFileSync(
 );
 console.log(`Wrote sitemap.xml with ${urls.length} URLs`);
 
-// _redirects: each page is served from its folder at the address without a trailing slash (the canonical form),
-// rather than Netlify's default redirect to the slashed address. Netlify matches a rule with or without the
-// trailing slash, so a slash-removing 301 here would loop: the canonical tag settles the slashed form instead.
-// The rewrites are forced (200!): /pricing/index.html exists, so Netlify would otherwise treat the rule as
-// shadowed by that file and answer /pricing with its own 301 to /pricing/ (seen live on 2026-12-04).
+// _redirects: next to no rules. Each page is a flat file (pricing.html), which Netlify serves at /pricing and
+// reaches from /pricing/ and /pricing.html by its own 301. A slash-removing rule here would loop, because
+// Netlify matches a rule with or without the trailing slash. A page that shares its name with a folder
+// (/solutions, /blog) gets a forced rewrite to its file, so the folder is never looked at for it.
 // Unknown addresses fall through to 404.html.
-const redirects = ['/index.html  /  301!', ...pages.filter((p) => p.path !== '/').map((p) => `${p.path}  ${p.path}/index.html  200!`)];
+const redirects = [
+  '/index.html  /  301!',
+  ...pages.filter((p) => p.path !== '/' && existsSync(join(distDir, p.path))).map((p) => `${p.path}  ${p.path}.html  200!`),
+];
 writeFileSync(join(distDir, '_redirects'), `${redirects.join('\n')}\n`);
 console.log('Wrote _redirects');
 

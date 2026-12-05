@@ -13,7 +13,8 @@ export type AnalyticsEvent =
   | 'contact_open' // a call-to-action opened the contact form
   | 'click_to_call' // the phone number was tapped
   | 'demo_play' // the voice demo was played
-  | 'calculator_use'; // the missed-call calculator was used
+  | 'calculator_use' // the missed-call calculator was used
+  | 'calculator_embed_copy'; // its embed code was copied
 
 export function track(event: AnalyticsEvent, params: Record<string, string | number> = {}) {
   if (typeof window === 'undefined') return;

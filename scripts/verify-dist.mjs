@@ -16,14 +16,13 @@ const warn = (page, msg) => warnings.push(`${page}: ${msg}`);
 const decode = (s) =>
   s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ');
 const text = (html) => decode(html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
-const fileFor = (path) => (path === '/' ? join(dist, 'index.html') : join(dist, path, 'index.html'));
+const fileFor = (path) => (path === '/' ? join(dist, 'index.html') : join(dist, `${path}.html`));
 
 const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf-8');
 const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(ORIGIN, '') || '/');
 const pathSet = new Set(paths.map((p) => (p === '/' ? '/' : p.replace(/\/$/, ''))));
 if (paths.length < 30) fail('sitemap.xml', `only ${paths.length} URLs`);
 
-const redirects = existsSync(join(dist, '_redirects')) ? readFileSync(join(dist, '_redirects'), 'utf-8') : '';
 const titles = new Map();
 const descriptions = new Map();
 const rows = [];
@@ -105,7 +104,8 @@ for (const path of paths) {
     else if (norm !== path) inbound.set(norm, (inbound.get(norm) ?? 0) + 1);
   }
 
-  if (path !== '/' && !redirects.includes(`${path}  ${path}/index.html  200!`)) fail(path, 'no rule in _redirects');
+  // a folder index here would make Netlify 301 the canonical /path to /path/
+  if (path !== '/' && existsSync(join(dist, path, 'index.html'))) fail(path, 'a folder index.html as well as the flat file');
   rows.push({ path, words, title: title.length, desc: desc.length, schema: [...new Set(types)].length });
 }
 

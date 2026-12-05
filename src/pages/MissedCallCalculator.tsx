@@ -13,6 +13,28 @@ const DESCRIPTION =
 const STARTER = 297;
 const WEEKS_PER_MONTH = 52 / 12;
 
+const EMBED = `<div id="glitchtune-missed-call-calculator"></div>
+<script src="https://glitchtune.com/embed/missed-call-calculator.js" async></script>
+<p>Missed call cost calculator by <a href="https://glitchtune.com/tools/missed-call-calculator">Glitchtune</a></p>`;
+
+// Published figures for a sense of scale, with what each one does and does not show.
+const sources = [
+  {
+    name: 'CallRail, "How missed calls are costing your business more than you think"',
+    date: 'September 11, 2025',
+    url: 'https://www.callrail.com/blog/missed-calls-costing-your-business',
+    finding: 'On average, 28% of calls to businesses go unanswered.',
+    caveat: 'Measured on CallRail’s own customers’ calls, not an independent sample of all businesses.',
+  },
+  {
+    name: 'Moneypenny, small business call report',
+    date: 'November 21, 2016',
+    url: 'https://moneypenny.com/us/resources/news/small-business-call-report/',
+    finding: '69% of callers who reached voicemail hung up without leaving a message.',
+    caveat: 'A survey of 300 micro businesses plus call data from 10,000 businesses; an older study, commissioned by an answering service.',
+  },
+];
+
 const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
 const num = (n: number) => (n < 10 ? n.toFixed(1).replace(/\.0$/, '') : Math.round(n).toLocaleString('en-US'));
 
@@ -62,7 +84,7 @@ const faqs: [string, string][] = [
   ],
   [
     'Is this calculator free to use and share?',
-    'Yes. There is no sign-up, nothing you type leaves your browser, and you are welcome to link to it.',
+    'Yes. There is no sign-up, nothing you type leaves your browser, and you are welcome to link to it or embed it in your own article with the code on this page.',
   ],
 ];
 
@@ -73,6 +95,16 @@ export default function MissedCallCalculator({ onCtaClick }: Props) {
     value: 600,
   });
   const [touched, setTouched] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMBED);
+      setCopied(true);
+      track('calculator_embed_copy', { tool: 'missed_call' });
+    } catch {
+      setCopied(false);
+    }
+  };
   const set = (id: Id, raw: string) => {
     const f = fields.find((x) => x.id === id)!;
     const n = Math.min(f.max, Math.max(f.min, Number(raw) || 0));
@@ -184,7 +216,7 @@ export default function MissedCallCalculator({ onCtaClick }: Props) {
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-ink-2">Glitchtune Starter plan</dt>
-                  <dd className="text-white tabular-nums">{usd(STARTER)} a month</dd>
+                  <dd className="text-white tabular-nums">{usd(STARTER)} a month + {usd(997)} setup</dd>
                 </div>
               </dl>
               <p className="text-ink-2 text-sm leading-relaxed mb-6">
@@ -203,10 +235,20 @@ export default function MissedCallCalculator({ onCtaClick }: Props) {
           </div>
         </section>
 
-        <section className="mb-14">
+        <section className="mb-14 mt-14 scroll-mt-28" id="method">
           <h2 className={h2} data-d="">
             How the number is worked out
           </h2>
+          <pre className="bg-night-1 border border-line p-5 mb-5 text-ink-2 text-sm leading-relaxed whitespace-pre-wrap font-mono">
+            {`missed calls a month    = missed calls a week × 52 ÷ 12
+customers lost a month  = missed calls a month × conversion rate
+revenue lost a month    = customers lost a month × customer value
+revenue lost a year     = revenue lost a month × 12`}
+          </pre>
+          <p className={`${p} mb-4`}>
+            Worked example, with the numbers the calculator starts on: 15 missed calls a week is 65 a month. At a 30% conversion
+            rate that is 19.5 customers lost a month, and at $600 a customer it is $11,700 a month, or $140,400 a year.
+          </p>
           <p className={`${p} mb-4`}>
             Missed calls a week, times 52 weeks, divided by 12 months, gives your missed calls a month. Multiply by the share of
             callers who would have become customers, and you have the customers lost each month. Multiply that by what a customer
@@ -216,6 +258,70 @@ export default function MissedCallCalculator({ onCtaClick }: Props) {
             It is deliberately simple. It leaves out callers who try again later, and it also leaves out the longer cost: a caller
             who reaches a competitor may never try you again, and may tell others where they went.
           </p>
+          <h3 className="text-white text-lg mt-8 mb-3">What it assumes</h3>
+          <ul className="list-disc pl-6 space-y-2">
+            <li className={p}>
+              A missed caller converts at the same rate as a caller you answer. Some missed callers were never going to buy, which
+              your own conversion rate already allows for.
+            </li>
+            <li className={p}>A month is 52 ÷ 12 weeks, about 4.33, so short and long months even out over the year.</li>
+            <li className={p}>
+              Callers who try again and get through are not subtracted. If your log shows many repeat callers, count each person
+              once.
+            </li>
+            <li className={p}>Customer value is revenue, not profit. Use your margin instead if you want the profit you lose.</li>
+          </ul>
+        </section>
+
+        <section className="mb-14" aria-labelledby="mc-src">
+          <h2 className={h2} id="mc-src" data-d="">
+            Sources
+          </h2>
+          <p className={`${p} mb-4`}>
+            The calculator uses only your numbers. These published figures give a sense of scale, with what each one does and does
+            not show.
+          </p>
+          <ol className="list-decimal pl-6 space-y-4">
+            {sources.map((src) => (
+              <li className={p} key={src.url}>
+                <a className={a} href={src.url} rel="noopener">
+                  {src.name}
+                </a>{' '}
+                ({src.date}). {src.finding} <span className="text-ink-3">{src.caveat}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="mb-14" aria-labelledby="mc-embed">
+          <h2 className={h2} id="mc-embed" data-d="">
+            Embed this calculator
+          </h2>
+          <p className={`${p} mb-4`}>
+            Writing about missed calls, front desks or lead response? Paste this into your page and your readers get the same
+            calculator. It sets no cookies, sends nothing anywhere and keeps the credit link to this page.
+          </p>
+          <label htmlFor="mc-embed-code" className="block text-white text-sm font-medium mb-2">
+            Embed code
+          </label>
+          <textarea
+            id="mc-embed-code"
+            readOnly
+            rows={4}
+            value={EMBED}
+            onFocus={(e) => e.currentTarget.select()}
+            className="w-full bg-night-1 border border-line p-4 text-ink-2 text-sm font-mono leading-relaxed mb-3"
+          />
+          <button
+            type="button"
+            onClick={copy}
+            className="min-h-11 px-6 border border-line-2 text-white hover:border-amber transition-colors"
+          >
+            {copied ? 'Copied' : 'Copy the code'}
+          </button>
+          <span className="sr-only" aria-live="polite">
+            {copied ? 'Embed code copied' : ''}
+          </span>
         </section>
 
         <section className="mb-14">
@@ -252,7 +358,7 @@ export default function MissedCallCalculator({ onCtaClick }: Props) {
             covers what happens to callers who reach voicemail.
           </p>
           <p className={p}>
-            Glitchtune plans start at $297 a month with 1,000 minutes included, and every plan is on the{' '}
+            Glitchtune plans start at $297 a month with 1,000 minutes included, plus a one-time $997 setup, and every plan is on the{' '}
             <a className={a} href="/pricing">
               pricing page
             </a>

@@ -46,7 +46,7 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
             { icon: Clock, title: '24/7/365 Availability', desc: 'Never miss a call again. Our agents operate around the clock without fatigue, mood fluctuations, or scheduling constraints.' },
             { icon: BarChart3, title: 'Real-Time Analytics', desc: 'Monitor call quality, sentiment trends, resolution rates, and conversion metrics through a comprehensive dashboard updated in real time.' },
             { icon: Shield, title: 'Enterprise Security', desc: 'End-to-end encryption, PII handling protocols, and configurable data retention policies. Security documentation is available on request.' },
-            { icon: Users, title: 'Unlimited Concurrency', desc: 'Handle 10 or 10,000 simultaneous calls with identical quality. Scale instantly for seasonal peaks without provisioning or hiring.' },
+            { icon: Users, title: 'Calls Answered in Parallel', desc: 'Several callers at once are answered together, with the same quality. Scale for seasonal peaks without provisioning or hiring.' },
           ].map((item) => (
             <div key={item.title} className="bg-night-1 border border-line rounded-none p-6 hover:border-amber/30 transition-colors">
               <item.icon size={24} className="text-amber mb-4" />
@@ -115,7 +115,7 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            Whether an agent pays for itself depends on your call volume and on what a missed or slow call costs you. The comparison is simple because both sides are priced by time: a person is paid by the hour, and a Glitchtune plan by the minute, from $297 a month with 1,000 minutes included.
+            Whether an agent pays for itself depends on your call volume and on what a missed or slow call costs you. The comparison is simple because both sides are priced by time: a person is paid by the hour, and a Glitchtune plan by the minute, from $297 a month with 1,000 minutes included, plus a one-time $997 setup.
           </p>
           <p>
             Cost is only part of it. An agent answers on the first ring at any hour, follows the same process on every call and never puts a caller on hold, so calls that used to reach voicemail end with a booking or a logged request.
@@ -147,7 +147,7 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
                 ['Wait to reach someone', 'None, picked up at once', 'Menu options first', 'Hold queue when busy'],
                 ['Availability', '24/7/365', '24/7 (limited paths)', 'Shift-dependent'],
                 ['Languages', 'English; more on Custom plan', 'Pre-recorded menus', 'Hiring-dependent'],
-                ['Scalability', 'Unlimited instant', 'Fixed capacity', 'Weeks to hire/train'],
+                ['Scalability', 'Answers calls in parallel', 'Fixed capacity', 'Weeks to hire/train'],
                 ['Consistency', 'Works from your approved script', 'High (rigid)', 'Variable'],
                 ['Pricing', 'Per minute, after included plan minutes', 'Licence or per-port fees', 'Wages per agent hour'],
               ].map(([cap, gt, ivr, human]) => (

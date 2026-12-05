@@ -90,7 +90,7 @@ export default function AIReceptionist({ onCtaClick }: Props) {
           {[
             { metric: 'Every', label: 'Call picked up', desc: 'Several callers at once are answered together, so nobody waits in a queue or reaches voicemail.' },
             { metric: '24/7', label: 'Always on', desc: 'Nights, weekends and holidays at the same price as office hours.' },
-            { metric: '$297', label: 'A month to start', desc: 'Starter plan with 1,000 minutes. Compare it with what your missed calls cost.' },
+            { metric: '$297', label: 'A month to start', desc: 'Starter plan with 1,000 minutes, plus a one-time $997 setup. Compare it with what your missed calls cost.' },
           ].map((item) => (
             <div key={item.label} className="bg-night-1 border border-line rounded-none p-6 text-center">
               <span className="text-amber text-4xl font-black block mb-2">{item.metric}</span>

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SEOHead from '../SEOHead';
 import Btn from '../Btn';
+import { forService, trustLinks, type PageLink } from '../../data/crossLinks';
 
 const SERVICE_PAGES = [
   { path: '/ai-voice-agent-services', label: 'AI Voice Agent Services' },
@@ -73,6 +74,15 @@ export default function ServicePageLayout({
   };
 
   const relatedPages = SERVICE_PAGES.filter((p) => p.path !== location.pathname);
+  const fit = forService(location.pathname.replace(/(.)\/+$/, '$1'));
+  const fitGroups: [string, PageLink[]][] = fit
+    ? [
+        ['Industries', fit.industries],
+        ['Use cases', fit.useCases],
+        ['Read first', fit.posts],
+        ['Before you buy', trustLinks],
+      ]
+    : [];
 
   return (
     <div className="pt-12">
@@ -122,6 +132,34 @@ export default function ServicePageLayout({
           {definition}
         </p>
         {children}
+
+        {/* Where this service fits: industries, use cases, articles, pricing and security */}
+        {fit && (
+          <section className="mt-20 pt-12 border-t border-line" aria-labelledby="fit-h">
+            <h2 id="fit-h" className="text-white text-2xl md:text-3xl mb-8" data-d="">
+              Where it fits
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {fitGroups.map(([name, links]) => (
+                <div key={name}>
+                  <h3 className="text-ink-3 text-xs uppercase tracking-wider mb-2">{name}</h3>
+                  <ul>
+                    {links.map((l) => (
+                      <li key={l.path}>
+                        <a
+                          href={l.path}
+                          className="flex items-center min-h-11 py-2 text-ink-2 text-sm hover:text-amber transition-colors"
+                        >
+                          {l.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Internal cross-links */}
         <section className="mt-20 pt-12 border-t border-line">

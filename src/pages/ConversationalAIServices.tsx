@@ -145,7 +145,7 @@ export default function ConversationalAIServices({ onCtaClick }: Props) {
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { metric: '$297', label: 'A month to start' },
+            { metric: '$297', label: 'A month, plus $997 setup' },
             { metric: '24/7', label: 'Availability' },
             { metric: '2-4 wks', label: 'To go live' },
             { metric: '2', label: 'Channels, voice and text' },

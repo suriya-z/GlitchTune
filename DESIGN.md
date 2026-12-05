@@ -90,6 +90,8 @@ NAV       [ logo ]   [ Services v   Resources v   Pricing ]   [ Book an intro ca
           at the client's request) and comes back at the top. The bar is three grid columns, so the
           stations do not move when it folds. The needle and tick-scale dial were replaced at the
           client's request.
+          Phones of 400px and under show the menu button as the burger alone, and at 350px and under
+          the name stays folded, so the logo never touches the call button.
 HERO      [ Every call / answered. / Every lead / called. / By AI voice / agents. (amber) ]  [ the live call scene ]
           [ lead, one button (1-5) ]             [ phone card | calendar (paper) | CRM (6-12) ]
           The headline says what the buyer's phones look like afterwards; the lead says what Glitchtune is.

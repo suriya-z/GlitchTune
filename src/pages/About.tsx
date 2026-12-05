@@ -4,8 +4,16 @@ const sections: DocSection[] = [
   {
     h: 'Who runs Glitchtune',
     p: [
-      'Glitchtune was founded by Suriya, who runs it today.',
+      'Glitchtune was founded by Suriya, who runs it today and works on every engagement: the first consultation, the call flows, the test calls and the reviews after launch. Glitchtune is a small, founder-led company, so the person you talk to first is the person who builds your agent.',
+      'Suriya also writes the Glitchtune [blog](/blog), including our [buyer’s guide to AI phone agents for small business](/blog/ai-phone-agent-for-small-business) and our piece on [what happens after a missed call](/blog/why-businesses-still-lose-customers-after-missed-calls).',
       'Write to Suriya directly at [303suriya@gmail.com](mailto:303suriya@gmail.com) or call [+1 (205) 964-1201](tel:+12059641201).',
+    ],
+  },
+  {
+    h: 'Why Glitchtune exists',
+    p: [
+      'Most businesses do not lose customers on the phone because they handle calls badly. They lose them because nobody is free to pick up: the dentist is with a patient, the plumber is on a job, the agent is at a viewing. The caller tries the next name on the list.',
+      'An AI voice agent can pick up every call and finish the job on the spot: book the visit, take the details, call the lead back. Most owners have no time to build one, connect it to their systems and keep it accurate. Glitchtune exists to do that work for them. You can work out what unanswered calls cost your own business with our [missed call calculator](/tools/missed-call-calculator).',
     ],
   },
   {
@@ -22,6 +30,22 @@ const sections: DocSection[] = [
       'A free proof-of-concept agent built for your calls, which you try on real calls before you commit.',
       'Two to four weeks from kickoff to live calls. An agent that only books appointments can go live in under a week.',
       'After launch we read the transcripts with you, fix what the agent got wrong and update it as your services and prices change.',
+    ],
+  },
+  {
+    h: 'What done-for-you includes',
+    list: [
+      'Call mapping. We go through how your calls go today and write the call flows, questions and hand-off rules with you.',
+      'Voice and wording. We choose a voice and write what the agent says in your business’s tone. You can [hear the voices](/#voice) first.',
+      'Connections. Your calendar, CRM, helpdesk and phone numbers. Your numbers stay yours.',
+      'Testing. We run test calls, awkward ones included, before a real caller reaches the agent.',
+      'Running it. We read transcripts, fix mistakes and update the agent when your services, hours or prices change. Ongoing tuning is part of your [monthly plan](/pricing).',
+    ],
+  },
+  {
+    h: 'What the agent will not do',
+    p: [
+      'It will not give medical, legal, financial or insurance advice, take card numbers out loud without a secure method you have approved, or guess at an answer it does not have. Those calls go to your team with the conversation so far. The full list is on our [security page](/security).',
     ],
   },
   {
@@ -47,6 +71,23 @@ const sections: DocSection[] = [
   },
 ];
 
+const ORG = { '@id': 'https://glitchtune.com/#organization' };
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'AboutPage', '@id': 'https://glitchtune.com/about', url: 'https://glitchtune.com/about', name: 'About Glitchtune', about: ORG, mainEntity: ORG },
+    {
+      '@type': 'Person',
+      '@id': 'https://glitchtune.com/about#suriya',
+      name: 'Suriya',
+      jobTitle: 'Founder',
+      url: 'https://glitchtune.com/about',
+      worksFor: ORG,
+      knowsAbout: ['AI voice agents', 'AI receptionists', 'Call automation'],
+    },
+  ],
+};
+
 export default function About() {
   return (
     <DocPage
@@ -58,6 +99,7 @@ export default function About() {
       updated="2026-12-04"
       intro="Founded by Suriya, Glitchtune builds and runs AI voice agents that answer and make calls for businesses, so no caller reaches voicemail and your team takes only the calls that need a person."
       sections={sections}
+      schema={schema}
     />
   );
 }

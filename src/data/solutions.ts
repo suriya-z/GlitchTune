@@ -27,7 +27,7 @@ export type Solution = SolutionLink & Detail & { guide: Guide };
 const detail: Record<string, Detail> = {
   healthcare: {
     title: 'AI voice agents for healthcare',
-    lead: 'An agent that answers the clinic phone, books and moves visits, and reminds patients the day before. Every change lands in your calendar while the caller is still on the line.',
+    lead: 'An agent that answers the clinic phone, books and moves visits, and reminds patients the day before. Each change lands in your calendar during the call.',
     callsTitle: 'The calls a clinic gets',
     calls: [
       ['Book a visit', 'New and returning patients get a slot that fits the provider, the visit type and their week.'],
@@ -54,7 +54,7 @@ const detail: Record<string, Detail> = {
   },
   dental: {
     title: 'AI voice agents for dental practices',
-    lead: 'An agent that answers the practice phone, books cleanings and new-patient exams, calls patients who are due for recall and gets dental emergencies to a person fast.',
+    lead: 'An agent that answers the practice phone, books cleanings and new-patient exams, calls patients due for recall and gets dental emergencies to a person fast.',
     callsTitle: 'The calls a dental practice gets',
     calls: [
       ['New patients', 'Name, contact details, insurance carrier and the reason for the visit, then the first open exam slot.'],

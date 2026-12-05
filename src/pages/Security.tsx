@@ -40,6 +40,12 @@ const sections: DocSection[] = [
     ],
   },
   {
+    h: 'Where this applies',
+    p: [
+      'The same handling applies on every [plan](/pricing), whether your agent is an [AI receptionist](/ai-receptionist), an [AI phone agent](/ai-phone-agent) or [outbound call automation](/ai-call-automation). For lines with extra rules, the [healthcare](/solutions/healthcare), [dental](/solutions/dental), [insurance](/solutions/insurance) and [law firm](/solutions/legal) pages say which calls the agent hands to your staff.',
+    ],
+  },
+  {
     h: 'Ask for the documents',
     p: [
       'We share our security documentation on request, as part of any deal. Email [303suriya@gmail.com](mailto:303suriya@gmail.com) with your questions or your security questionnaire. How this website handles your own information is in our [privacy policy](/privacy).',

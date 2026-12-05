@@ -70,7 +70,7 @@ const PLANS: Plan[] = [
     minutes: null,
     overage: null,
     bestFor: 'Large teams with custom requirements',
-    gets: 'Full custom multi-language, multi-channel, white-label, unlimited everything',
+    gets: 'Multi-language, multi-channel or white-label, built to your requirements',
     tagline: 'Multi-language, multi-channel or white-label, priced to your volume.',
     blurb: 'Languages, channels and volume shaped around your operation.',
   },
@@ -121,10 +121,10 @@ export default function Pricing({ onCtaClick }: PricingProps) {
     <div className="pt-12 bg-night-0 min-h-screen">
       <SEOHead
         title="AI Voice Agent Pricing & Plans | Glitchtune"
-        description="AI voice agent plans from $297 a month with minutes included, plus a one-time setup you pay only after testing a free agent. See which plan fits your volume."
+        description="AI voice agent plans from $297 a month with minutes included, plus a one-time setup from $997, paid only after you test a free agent. See which plan fits."
         canonical={canonicalUrl}
-        ogTitle="AI voice agent pricing: plans from $297 a month"
-        ogDescription="Plans from $297 a month with minutes included. Test a free agent on real calls before you pay for setup or a plan."
+        ogTitle="AI voice agent pricing: from $297 a month plus $997 setup"
+        ogDescription="Plans from $297 a month with minutes included, plus a one-time setup from $997. Test a free agent on real calls before you pay for setup or a plan."
       />
 
 
@@ -139,7 +139,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
             className="text-white text-4xl md:text-5xl lg:text-6xl leading-[1.1] mb-6"
             data-d=""
           >
-            AI voice agent pricing, from $297 a month
+            AI voice agent pricing: from $297 a month, plus $997 setup
           </h1>
           <p className="text-ink-2 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-4">
             Human-like AI voice agents that never sleep, never complain, and never inflate your budget.
@@ -333,7 +333,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
                 <ul className="space-y-2.5 mb-6 text-sm">
                   <li className="flex items-start gap-2 text-ink-2">
                     <Check size={15} className="text-amber mt-0.5 shrink-0" />
-                    <span>{plan.minutes !== null ? `${plan.minutes.toLocaleString()} included minutes` : 'Unlimited* minutes'}</span>
+                    <span>{plan.minutes !== null ? `${plan.minutes.toLocaleString()} included minutes` : 'Minutes priced to your volume'}</span>
                   </li>
                   <li className="flex items-start gap-2 text-ink-2">
                     <Check size={15} className="text-amber mt-0.5 shrink-0" />
@@ -395,6 +395,14 @@ export default function Pricing({ onCtaClick }: PricingProps) {
               </tbody>
             </table>
           </div>
+          <p className="text-ink-2 text-sm mt-6 leading-relaxed">
+            What the plans run:{' '}
+            <a className="text-amber underline underline-offset-4 decoration-amber/30 inline-block py-2" href="/ai-receptionist">AI receptionist</a>,{' '}
+            <a className="text-amber underline underline-offset-4 decoration-amber/30 inline-block py-2" href="/ai-phone-agent">AI phone agent</a>,{' '}
+            <a className="text-amber underline underline-offset-4 decoration-amber/30 inline-block py-2" href="/ai-call-automation">call automation</a> and the{' '}
+            <a className="text-amber underline underline-offset-4 decoration-amber/30 inline-block py-2" href="/solutions">industries we work with</a>. How call data is protected on every plan is on the{' '}
+            <a className="text-amber underline underline-offset-4 decoration-amber/30 inline-block py-2" href="/security">security page</a>.
+          </p>
         </div>
       </section>
 

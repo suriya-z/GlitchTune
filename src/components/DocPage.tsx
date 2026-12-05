@@ -16,6 +16,8 @@ type Props = {
   updated: string;
   intro: string;
   sections: DocSection[];
+  /** JSON-LD for the page, if it has any */
+  schema?: object;
 };
 
 const p = 'text-ink-2 text-base leading-[1.8]';
@@ -41,11 +43,12 @@ function Text({ children }: { children: string }) {
 }
 
 /** A plain document: the company, privacy, terms and security pages. */
-export default function DocPage({ path, title, seoTitle, description, kicker, updated, intro, sections }: Props) {
+export default function DocPage({ path, title, seoTitle, description, kicker, updated, intro, sections, schema }: Props) {
   const date = new Date(`${updated}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   return (
     <div className="min-h-screen bg-night-0 pt-20 pb-24">
       <SEOHead title={`${seoTitle ?? title} | Glitchtune`} description={description} canonical={`https://glitchtune.com${path}`} />
+      {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />}
       <article className="max-w-3xl mx-auto px-6">
         <header className="mb-14">
           <div className="flex items-center gap-3 mb-6">

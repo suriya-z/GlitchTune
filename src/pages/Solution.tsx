@@ -4,6 +4,7 @@ import Btn from '../components/Btn';
 import SEOHead from '../components/SEOHead';
 import SolutionCard from '../components/SolutionCard';
 import { solutions } from '../data/solutions';
+import { forSolution, trustLinks, type PageLink } from '../data/crossLinks';
 import NotFound from './NotFound';
 
 // The same on every solution page: what holds for any line the agent answers.
@@ -30,6 +31,13 @@ export default function Solution() {
   const kin = solutions.filter((x) => x.kind === s.kind);
   const here = kin.indexOf(s);
   const more = [1, 2, 3].map((n) => kin[(here + n) % kin.length]);
+  const rel = forSolution(s);
+  const relGroups: [string, PageLink[]][] = [
+    ['Services', rel.services],
+    [s.kind === 'industry' ? 'Use cases' : 'Industries', rel.other],
+    ['Read first', rel.posts],
+    ['Before you buy', trustLinks],
+  ];
   const crumbs = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -238,6 +246,21 @@ export default function Solution() {
               <SolutionCard key={item.path} item={item} />
             ))}
           </ul>
+          {/* the same calls from the other side: the services that run them, the other group, pricing and security */}
+          <nav className="sol-rel" aria-label="Related pages">
+            {relGroups.map(([name, links]) => (
+              <div key={name}>
+                <p className="sol-rel__name data">{name}</p>
+                <ul>
+                  {links.map((l) => (
+                    <li key={l.path}>
+                      <a href={l.path}>{l.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
       </section>
     </main>
