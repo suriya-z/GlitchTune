@@ -40,7 +40,8 @@ Deno.serve(async (req: Request) => {
     }
 
     const body: Record<string, unknown> = {
-      model_id: "sonic-3",
+      // Cartesia's most natural model; reads written pauses (uh, um) the way a person does
+      model_id: "sonic-3.6",
       transcript: text,
       voice: {
         mode: "id",

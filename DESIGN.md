@@ -97,9 +97,13 @@ HERO      [ Every call / answered. / Every lead / called. / By AI voice / agents
           Phone: headline, lead, buttons, then the scene laid flat.
           No figures here: the pickup time, languages and price live further down.
 VOICE     [ h2 (1-7)                              text + link (9-12)     ]
-          [ ~~~ line ~~~ ]  [ five voices as ruled rows (1-5) | the line on a paper sheet, play disc (6-12) ]
-          The demo shows plain words: the engine's emotion markup is sent with the line, never shown.
-          Phone: the voices become a row of pills over the sheet.
+          [ ~~~ line ~~~ ]  [ five calls as ruled rows (1-5) | the take sheet (6-12) ]
+          Five calls a business gets or makes every week (receptionist, after-hours, lead follow-up,
+          reminder, support), each on one of Cartesia's emotive or most realistic voices, with a level
+          that evens out their loudness. The take sheet: a slate line (take, inbound or outbound, when),
+          the line, the voice's print, and the play button cut as the Glitchtune mark. While a voice
+          speaks, its words come up in ink and the print is drawn from the live audio; it stays after.
+          The emotion is sent with the line, never shown. Phone: the calls become pills over the sheet.
 JOBS      paper: [ h2 (1-8) text (10-12) ]  index rows (1-7) | the row's sample call (9-12)
 PRICING   paper: [ h2 | text ]  three columns, the middle one black
 SETUP     paper, about one screen, still: [ label / h2 / text, centred ]

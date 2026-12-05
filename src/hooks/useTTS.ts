@@ -11,6 +11,8 @@ interface GenerationConfig {
 interface TTSOptions {
   voice_id?: string;
   generation_config?: GenerationConfig;
+  /** playback level, 0 to 1: evens out voices that come back louder than others */
+  volume?: number;
 }
 
 interface UseTTSReturn {
@@ -18,6 +20,8 @@ interface UseTTSReturn {
   progress: number;
   play: (text: string, options?: TTSOptions) => Promise<void>;
   stop: () => void;
+  /** the element playing now, if any: lets a caller listen to the audio as it plays */
+  getAudio: () => HTMLAudioElement | null;
 }
 
 export function useTTS(): UseTTSReturn {
@@ -93,6 +97,7 @@ export function useTTS(): UseTTSReturn {
         urlRef.current = url;
 
         const audio = new Audio(url);
+        audio.volume = Math.min(1, Math.max(0, options?.volume ?? 1));
         audioRef.current = audio;
 
         audio.onended = () => {
@@ -116,5 +121,7 @@ export function useTTS(): UseTTSReturn {
     [cleanup, trackProgress]
   );
 
-  return { state, progress, play, stop };
+  const getAudio = useCallback(() => audioRef.current, []);
+
+  return { state, progress, play, stop, getAudio };
 }

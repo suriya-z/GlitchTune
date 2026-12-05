@@ -2412,8 +2412,8 @@ html:not(.motion) .band:not(.is-shown) {
   }
 }
 
-/* ---- the voice demo: five voices down the left, the line on a paper sheet, one play button.
-   Still, apart from the meter filling while the audio plays. ---- */
+/* ---- the voice demo: five calls down the left; on the right a take sheet. While a voice speaks, its
+   words come up in ink and its own print is drawn across the sheet, left behind when it ends. ---- */
 .demo {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -2485,7 +2485,7 @@ html:not(.motion) .band:not(.is-shown) {
 .demo__sheet {
   display: flex;
   flex-direction: column;
-  min-height: 24rem;
+  min-height: 27rem;
   padding: clamp(1.25rem, 2.6vw, 2.5rem);
   background: #f1efe9;
   color: #0a0a0a;
@@ -2498,18 +2498,35 @@ html:not(.motion) .band:not(.is-shown) {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-.demo__text {
+.demo__label b {
+  margin-right: 0.6em;
+  font-weight: inherit;
+  color: #0a0a0a;
+}
+/* the line, and over it a copy whose words come up in ink as they are spoken */
+.demo__lines {
+  display: grid;
+  margin-top: 1.25rem;
+}
+.demo__text,
+.demo__said {
+  grid-area: 1 / 1;
   display: block;
   width: 100%;
-  margin-top: 1.25rem;
+  margin: 0;
+  padding: 0;
   border: 0;
-  background: none;
-  color: inherit;
   font: inherit;
   font-size: clamp(1.3rem, 0.95rem + 1.3vw, 2.15rem);
   line-height: 1.2;
   letter-spacing: -0.03em;
   font-variation-settings: 'wdth' 100, 'wght' 560;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.demo__text {
+  background: none;
+  color: inherit;
   caret-color: #0a0a0a;
   resize: none;
   overflow: hidden;
@@ -2521,33 +2538,76 @@ html:not(.motion) .band:not(.is-shown) {
   outline: none;
   box-shadow: 0 2px 0 #0a0a0a;
 }
+.demo__said {
+  visibility: hidden;
+  pointer-events: none;
+  color: rgb(10 10 10 / 0.26);
+}
+.demo__said span {
+  transition: color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.demo__said .is-said,
+.demo__said .is-now {
+  color: #0a0a0a;
+}
+.demo__said .is-now {
+  box-shadow: inset 0 -0.14em 0 #ffb800;
+}
+.demo__sheet.is-playing .demo__said {
+  visibility: visible;
+}
+.demo__sheet.is-playing .demo__text {
+  color: transparent;
+}
+/* the print: the voice's own shape, faint at rest, drawn in ink as it is heard */
+.demo__print {
+  margin-top: auto;
+  padding-top: 2rem;
+}
+.demo__print canvas {
+  display: block;
+  width: 100%;
+  height: 4.75rem;
+}
 .demo__foot {
   display: flex;
   align-items: center;
   gap: clamp(1rem, 2vw, 1.5rem);
-  margin-top: auto;
-  padding-top: 2rem;
+  margin-top: 1.25rem;
 }
+/* the play button is the Glitchtune mark itself */
 .demo__play {
+  position: relative;
   flex: none;
   display: grid;
   place-items: center;
   width: 4.5rem;
   height: 4.5rem;
-  border-radius: 50%;
-  background: #ffb800;
   color: #0a0a0a;
-  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), scale 0.3s var(--ease);
+  transition: color 0.3s var(--ease), scale 0.3s var(--ease);
 }
-.demo__play svg {
-  width: 1.35rem;
-  height: 1.35rem;
+.demo__disc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #ffb800;
+  transition: fill 0.3s var(--ease);
+}
+.demo__play > svg:not(.demo__disc) {
+  position: relative;
+  width: 1.25rem;
+  height: 1.25rem;
+  translate: 0.12rem 0;
 }
 .demo__play:hover,
 .demo__play:focus-visible {
-  background: #0a0a0a;
   color: #ffb800;
   scale: 1.06;
+}
+.demo__play:hover .demo__disc,
+.demo__play:focus-visible .demo__disc {
+  fill: #0a0a0a;
 }
 .demo__play:active {
   scale: 0.96;
@@ -2567,29 +2627,13 @@ html:not(.motion) .band:not(.is-shown) {
     rotate: 360deg;
   }
 }
-.demo__meter {
+.demo__status {
   flex: 1;
   min-width: 0;
-}
-/* the meter is a strip of the tuning scale; the audio's place on it is a solid rule */
-.demo__track {
-  position: relative;
-  height: 0.9rem;
-  background: repeating-linear-gradient(90deg, rgb(10 10 10 / 0.38) 0 1px, transparent 1px 8px);
-}
-.demo__track span {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 100%;
-  background: #0a0a0a;
-}
-.demo__meter p {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.25rem 1rem;
-  margin-top: 0.6rem;
   color: rgb(10 10 10 / 0.6);
 }
 @media (max-width: 899px) {
@@ -2597,7 +2641,7 @@ html:not(.motion) .band:not(.is-shown) {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 1.25rem;
   }
-  /* on a narrow screen the voices are a row of pills over the sheet */
+  /* on a narrow screen the calls are a row of pills over the sheet */
   .demo__voices {
     display: flex;
     flex-wrap: wrap;
@@ -2613,6 +2657,7 @@ html:not(.motion) .band:not(.is-shown) {
     border-radius: 999px;
   }
   .demo__voice > .data,
+  .demo__voice .demo__tone,
   .demo__bars {
     display: none;
   }
@@ -2627,7 +2672,14 @@ html:not(.motion) .band:not(.is-shown) {
     color: var(--bg);
   }
   .demo__sheet {
-    min-height: 19rem;
+    min-height: 22rem;
+  }
+  .demo__label {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .demo__print canvas {
+    height: 3.75rem;
   }
   .demo__play {
     width: 4rem;
