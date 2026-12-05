@@ -1,4 +1,4 @@
-import SEOHead from './SEOHead';
+import SEOHead, { type SEOHeadProps } from './SEOHead';
 
 /** One block of a document page: a heading, then paragraphs and/or a list. Text may hold a link as [label](href). */
 export type DocSection = { h: string; p?: string[]; list?: string[] };
@@ -18,6 +18,8 @@ type Props = {
   sections: DocSection[];
   /** JSON-LD for the page, if it has any */
   schema?: object;
+  /** passed to SEOHead: the page node's type and subject */
+  page?: SEOHeadProps['page'];
 };
 
 const p = 'text-ink-2 text-base leading-[1.8]';
@@ -43,11 +45,11 @@ function Text({ children }: { children: string }) {
 }
 
 /** A plain document: the company, privacy, terms and security pages. */
-export default function DocPage({ path, title, seoTitle, description, kicker, updated, intro, sections, schema }: Props) {
+export default function DocPage({ path, title, seoTitle, description, kicker, updated, intro, sections, schema, page }: Props) {
   const date = new Date(`${updated}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   return (
     <div className="min-h-screen bg-night-0 pt-20 pb-24">
-      <SEOHead title={`${seoTitle ?? title} | Glitchtune`} description={description} canonical={`https://glitchtune.com${path}`} />
+      <SEOHead title={`${seoTitle ?? title} | Glitchtune`} description={description} canonical={`https://glitchtune.com${path}`} page={page} />
       {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />}
       <article className="max-w-3xl mx-auto px-6">
         <header className="mb-14">

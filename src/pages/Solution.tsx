@@ -38,6 +38,19 @@ export default function Solution() {
     ['Read first', rel.posts],
     ['Before you buy', trustLinks],
   ];
+  // what the page offers: the agent for this industry (its audience) or for this kind of call (its service type)
+  const service = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: s.title,
+    serviceType: s.kind === 'industry' ? 'AI voice agent' : s.name,
+    description: s.lead,
+    url,
+    provider: { '@id': 'https://glitchtune.com/#organization' },
+    isRelatedTo: { '@id': 'https://glitchtune.com/#service' },
+    ...(s.kind === 'industry' ? { audience: { '@type': 'BusinessAudience', audienceType: s.name } } : {}),
+  };
   const crumbs = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -50,7 +63,8 @@ export default function Solution() {
 
   return (
     <main id="main" className="s" tabIndex={-1}>
-      <SEOHead title={`${s.title} | Glitchtune`} description={s.lead} canonical={url} ogTitle={s.title} ogDescription={s.lead} />
+      <SEOHead title={`${s.title} | Glitchtune`} description={s.lead} canonical={url} ogTitle={s.title} ogDescription={s.lead} page={{ mainEntity: { '@id': `${url}#service` } }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
 
       {/* The first screen: what it is for, and beside it this line's voiceprint with what one call left behind. */}

@@ -13,6 +13,7 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
         title="Why Businesses Lose Customers After a Missed Call | Glitchtune"
         description="Most businesses never realize how many opportunities disappear between 'we missed your call' and the customer moving on. Here's what's actually happening."
         canonical="https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls"
+        page={{ mainEntity: { '@id': 'https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls#article' } }}
       />
       <script
         type="application/ld+json"
@@ -22,7 +23,7 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glitchtune.com/' },
             { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://glitchtune.com/blog' },
-            { '@type': 'ListItem', position: 3, name: 'Why Businesses Still Lose Customers After Missed Calls', item: 'https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls' },
+            { '@type': 'ListItem', position: 3, name: 'Why Businesses Still Lose Customers After the First Missed Call', item: 'https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls' },
           ],
         }) }}
       />
@@ -280,13 +281,15 @@ export default function BlogMissedCalls({ onCtaClick }: Props) {
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'BlogPosting',
+              '@id': 'https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls#article',
               headline: 'Why Businesses Still Lose Customers After the First Missed Call',
               description: 'Most businesses never realize how many opportunities disappear between "we missed your call" and the customer moving on.',
               author: { '@type': 'Person', '@id': 'https://glitchtune.com/about#suriya', name: 'Suriya', jobTitle: 'Founder', url: 'https://glitchtune.com/about' },
-              publisher: { '@type': 'Organization', name: 'Glitchtune', logo: { '@type': 'ImageObject', url: 'https://glitchtune.com/apple-touch-icon.png', width: 180, height: 180 } },
+              publisher: { '@type': 'Organization', '@id': 'https://glitchtune.com/#organization', name: 'Glitchtune', logo: { '@type': 'ImageObject', url: 'https://glitchtune.com/apple-touch-icon.png', width: 180, height: 180 } },
               datePublished: '2026-05-19',
               dateModified: '2026-12-04',
-              mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls' },
+              inLanguage: 'en',
+              mainEntityOfPage: { '@id': 'https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls#webpage' },
               image: 'https://glitchtune.com/og.png',
             }),
           }}

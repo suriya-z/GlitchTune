@@ -9,6 +9,8 @@ export interface SEOHeadProps {
   ogDescription?: string;
   ogType?: string;
   ogImage?: string;
+  /** for the page node scripts/prerender.js writes: a narrower type (AboutPage, CollectionPage) and links such as mainEntity */
+  page?: { '@type'?: string } & Record<string, unknown>;
 }
 
 /**

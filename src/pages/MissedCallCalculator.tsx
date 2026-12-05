@@ -123,6 +123,7 @@ export default function MissedCallCalculator({ onCtaClick }: Props) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
+    '@id': `${URL}#app`,
     name: 'Missed call cost calculator',
     url: URL,
     description: DESCRIPTION,
@@ -144,6 +145,7 @@ export default function MissedCallCalculator({ onCtaClick }: Props) {
         description={DESCRIPTION}
         canonical={URL}
         ogTitle="Missed call cost calculator"
+        page={{ mainEntity: { '@id': `${URL}#app` } }}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 

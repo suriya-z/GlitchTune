@@ -31,19 +31,6 @@ export default function Blog({ onCtaClick }: Props) {
     window.scrollTo(0, 0);
   }, []);
 
-  const blogSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: 'AI Voice Agent Insights & Resources',
-    description: 'Expert analysis on AI voice technology, call automation, and customer experience optimization.',
-    url: 'https://glitchtune.com/blog',
-    publisher: {
-      '@type': 'Organization',
-      name: 'Glitchtune',
-      url: 'https://glitchtune.com/',
-    },
-  };
-
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -59,10 +46,23 @@ export default function Blog({ onCtaClick }: Props) {
         title="AI Voice Agent Insights & Resources | Glitchtune Blog"
         description="Expert analysis on AI voice technology, call automation ROI, and customer experience optimization for modern businesses."
         canonical="https://glitchtune.com/blog"
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
+        page={{
+          '@type': 'CollectionPage',
+          hasPart: [
+            {
+              '@type': 'BlogPosting',
+              '@id': 'https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls#article',
+              headline: 'Why Businesses Still Lose Customers After the First Missed Call',
+              url: 'https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls',
+            },
+            {
+              '@type': 'BlogPosting',
+              '@id': 'https://glitchtune.com/blog/ai-phone-agent-for-small-business#article',
+              headline: 'AI Phone Agent for Small Business: A Buyer’s Guide',
+              url: 'https://glitchtune.com/blog/ai-phone-agent-for-small-business',
+            },
+          ],
+        }}
       />
       <script
         type="application/ld+json"

@@ -85,7 +85,8 @@ for (const path of paths) {
       fail(path, `structured data does not parse: ${e.message}`);
     }
   }
-  if (!types.includes('WebPage')) fail(path, 'no WebPage structured data');
+  // WebPage or one of its subtypes (AboutPage, CollectionPage)
+  if (!types.some((t) => /^(WebPage|AboutPage|CollectionPage|ContactPage|FAQPage)$/.test(t))) fail(path, 'no WebPage structured data');
   if (path !== '/' && !types.includes('BreadcrumbList')) warn(path, 'no BreadcrumbList');
 
   for (const m of body.matchAll(/<img\b[^>]*>/g)) if (!/\balt="/.test(m[0])) fail(path, `image without alt: ${m[0].slice(0, 80)}`);

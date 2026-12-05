@@ -46,6 +46,12 @@ function pageHtml({ path, lastmod }, head, body) {
     dateModified: lastmod,
     isPartOf: { '@id': `${ORIGIN}/#website` },
     publisher: { '@id': `${ORIGIN}/#organization` },
+    ...(path === '/' ? { about: { '@id': `${ORIGIN}/#organization` } } : {}),
+    // the page may narrow its type and name its subject; it cannot change its address
+    ...(head.page ?? {}),
+    '@context': 'https://schema.org',
+    '@id': `${url}#webpage`,
+    url,
   };
   const blocks = [webPage];
   // a page one level down that does not describe its own trail gets Home > page

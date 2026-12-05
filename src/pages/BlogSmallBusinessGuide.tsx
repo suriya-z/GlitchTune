@@ -47,7 +47,7 @@ const a = 'text-amber hover:text-[#ffd000] transition-colors underline underline
 export default function BlogSmallBusinessGuide({ onCtaClick }: Props) {
   return (
     <div className="min-h-screen bg-night-0 pt-20 pb-24">
-      <SEOHead title={`${TITLE} | Glitchtune`} description={DESCRIPTION} canonical={URL} />
+      <SEOHead title={`${TITLE} | Glitchtune`} description={DESCRIPTION} canonical={URL} page={{ mainEntity: { '@id': `${URL}#article` } }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify({
@@ -209,13 +209,15 @@ export default function BlogSmallBusinessGuide({ onCtaClick }: Props) {
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'BlogPosting',
+              '@id': `${URL}#article`,
               headline: TITLE,
               description: DESCRIPTION,
               author: { '@type': 'Person', '@id': 'https://glitchtune.com/about#suriya', name: 'Suriya', jobTitle: 'Founder', url: 'https://glitchtune.com/about' },
-              publisher: { '@type': 'Organization', name: 'Glitchtune', logo: { '@type': 'ImageObject', url: 'https://glitchtune.com/apple-touch-icon.png', width: 180, height: 180 } },
+              publisher: { '@type': 'Organization', '@id': 'https://glitchtune.com/#organization', name: 'Glitchtune', logo: { '@type': 'ImageObject', url: 'https://glitchtune.com/apple-touch-icon.png', width: 180, height: 180 } },
               datePublished: PUBLISHED,
               dateModified: PUBLISHED,
-              mainEntityOfPage: { '@type': 'WebPage', '@id': URL },
+              inLanguage: 'en',
+              mainEntityOfPage: { '@id': `${URL}#webpage` },
               image: 'https://glitchtune.com/og.png',
             }),
           }}

@@ -74,18 +74,13 @@ const sections: DocSection[] = [
 const ORG = { '@id': 'https://glitchtune.com/#organization' };
 const schema = {
   '@context': 'https://schema.org',
-  '@graph': [
-    { '@type': 'AboutPage', '@id': 'https://glitchtune.com/about', url: 'https://glitchtune.com/about', name: 'About Glitchtune', about: ORG, mainEntity: ORG },
-    {
-      '@type': 'Person',
-      '@id': 'https://glitchtune.com/about#suriya',
-      name: 'Suriya',
-      jobTitle: 'Founder',
-      url: 'https://glitchtune.com/about',
-      worksFor: ORG,
-      knowsAbout: ['AI voice agents', 'AI receptionists', 'Call automation'],
-    },
-  ],
+  '@type': 'Person',
+  '@id': 'https://glitchtune.com/about#suriya',
+  name: 'Suriya',
+  jobTitle: 'Founder',
+  url: 'https://glitchtune.com/about',
+  worksFor: ORG,
+  knowsAbout: ['AI voice agents', 'AI receptionists', 'Call automation'],
 };
 
 export default function About() {
@@ -100,6 +95,7 @@ export default function About() {
       intro="Founded by Suriya, Glitchtune builds and runs AI voice agents that answer and make calls for businesses, so no caller reaches voicemail and your team takes only the calls that need a person."
       sections={sections}
       schema={schema}
+      page={{ '@type': 'AboutPage', about: ORG, mainEntity: ORG }}
     />
   );
 }

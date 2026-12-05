@@ -46,14 +46,11 @@ export default function ServicePageLayout({
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: title,
-    description: metaDescription,
-    provider: {
-      '@type': 'Organization',
-      '@id': 'https://glitchtune.com/#organization',
-      name: 'Glitchtune',
-      url: 'https://glitchtune.com/',
-    },
+    '@id': `${canonicalUrl}#service`,
+    name: heroKeyword,
+    description: definition,
+    provider: { '@id': 'https://glitchtune.com/#organization' },
+    isRelatedTo: { '@id': 'https://glitchtune.com/#service' },
     url: canonicalUrl,
     serviceType: heroKeyword,
     areaServed: [
@@ -92,6 +89,7 @@ export default function ServicePageLayout({
         canonical={canonicalUrl}
         ogTitle={title}
         ogDescription={metaDescription}
+        page={{ mainEntity: { '@id': `${canonicalUrl}#service` } }}
       />
       <script
         type="application/ld+json"
