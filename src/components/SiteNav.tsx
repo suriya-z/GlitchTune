@@ -33,8 +33,9 @@ type BandId = (typeof bands)[number]['id'];
 export function Logo({ href }: { href: string }) {
   return (
     <a className="nav__logo" href={href} aria-label="Glitchtune, home">
-      <svg viewBox="0 0 28 24" fill="none" aria-hidden="true">
-        <path d="M2 12h4l3-7 4 14 3.5-9.5 2.5 5.5H26" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      {/* The mark: a G that is stepped pixels on the glitch side and a true curve on the tune side. */}
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3H8v2H6v2H4v2H3v6h1v2h2v2h2v2h4A9 9 0 0 0 20.797 10.1H11.8V13.9H15.857A4.3 4.3 0 1 1 12 7.7V6.7H19.274A9 9 0 0 0 12 3Z" />
       </svg>
       Glitchtune
     </a>

@@ -119,6 +119,19 @@ FOOTER    still, no motion, one screen on a desktop. Night ground:
 404       [ The number you dialed is not in service ]  [ static, never tunes ]
 ```
 
+## Logo
+
+- **The mark:** a solid G in amber. Its left side is stepped like screen pixels (glitch), its right side a
+  true curve (tune). One outline path, no masks: `Logo` in `src/components/SiteNav.tsx`.
+- **Chosen from thirty** drawn concepts; wave lines, phone icons, speech bubbles, level bars and sliced
+  letters were rejected as generic or derivative. The client picked it from the final five.
+- **Small sizes:** the favicon (`public/favicon.svg`, and the 16 and 32 px PNGs) uses a heavier cut of
+  the same G (smaller counter, wider bar) so it holds at tab size. The app icon is a full square;
+  iOS rounds it.
+- **No hover motion** on the mark: the earlier stretch-and-wave hover belonged to the old pulse line.
+- The share image (`public/og.png`) is a 1200 by 630 capture of the home page's first screen. Retake
+  it when the hero or the logo changes.
+
 ## Footer: compact and still
 
 The client's brief, after five rejected footers (generic columns; a tuning scale; a field of signal

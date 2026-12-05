@@ -375,26 +375,9 @@ html.lenis body {
 }
 .nav__logo svg {
   flex: none;
-  width: 1.7rem;
-  height: auto;
-  stroke: var(--accent);
-}
-.nav__logo svg {
-  transition: scale 0.45s var(--ease);
-}
-.nav__logo:hover svg,
-.nav__logo:focus-visible svg {
-  scale: 1.1 1.45; /* the mark speaks up */
-}
-.nav__logo:hover svg path,
-.nav__logo:focus-visible svg path {
-  animation: wave 0.7s steps(4) 1;
-}
-@keyframes wave {
-  0%, 100% { d: path('M2 12h4l3-7 4 14 3.5-9.5 2.5 5.5H26'); }
-  25% { d: path('M2 12h3l3 5 4-12 4 13 3-9.5H26'); }
-  50% { d: path('M2 12h5l2-4 4 9 3-13 3 11H26'); }
-  75% { d: path('M2 12h4l3 6 4-10 3.5 8 2.5-6H26'); }
+  width: 1.4em;
+  height: 1.4em;
+  fill: var(--accent);
 }
 .nav__links {
   display: flex;
