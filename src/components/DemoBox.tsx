@@ -11,7 +11,7 @@ const MAX_CHARS = 500;
 // people talk on the phone: short turns, a question answered, a written pause (uh, um) where a person
 // would think. `emotion`, when set, is sent with the line (one of Cartesia's emotion values); left empty,
 // the voice takes its tone from the words, which reads more natural for these two. The reader sees `tone`. `level` evens out
-// voices that come back louder than others, measured from generated takes. `bars` is the voice's still
+// voices that come back louder than others, measured from takes generated on Sonic 3.6. `bars` is the voice's still
 // mark in the list and the shape of its resting print.
 const voices = [
   {
@@ -21,7 +21,7 @@ const voices = [
     direction: 'Inbound',
     voiceId: '6ccbfb76-1fc6-48f7-b71d-91ac6298247b', // Tessa
     emotion: 'sympathetic',
-    level: 0.7,
+    level: 0.6,
     line: 'Oh no, I’m so sorry it arrived broken. That’s really frustrating. I’ve sent a new one out today, and, um, you don’t need to send the old one back.',
     bars: [38, 50, 62, 70, 74, 68, 58, 64, 72, 62, 50, 40],
   },
@@ -43,7 +43,7 @@ const voices = [
     direction: 'Outbound',
     voiceId: '630ed21c-2c5c-41cf-9d82-10a7fd668370', // Corey
     emotion: '',
-    level: 0.4,
+    level: 0.45,
     line: 'Hi, is this Sarah? Hey Sarah, it’s Mike from Riverside Realty. You were just looking at the three-bed on Oak Street, right? So, good news, it’s still available. Um, I’ve got a couple of slots Saturday morning, if you’d like to see it.',
     bars: [30, 62, 88, 54, 96, 70, 42, 84, 100, 60, 76, 46],
   },
@@ -54,7 +54,7 @@ const voices = [
     direction: 'Outbound',
     voiceId: 'db6b0ed5-d5d3-463d-ae85-518a07d3c2b4', // Skylar
     emotion: 'happy',
-    level: 0.35,
+    level: 0.33,
     line: 'Hi James! Just a quick reminder, your service at Summit Auto is tomorrow at 8 AM, and we’ve got a loaner car ready for you. Still good, or should I move it?',
     bars: [44, 66, 58, 78, 62, 70, 52, 74, 60, 68, 50, 40],
   },
@@ -65,7 +65,7 @@ const voices = [
     direction: 'Inbound',
     voiceId: '30894953-bcce-41fe-892c-15ce19c843ff', // Parker
     emotion: '',
-    level: 0.75,
+    level: 0.88,
     line: 'Hey, okay, I’ve got you. Is the water still running? Alright. There’s a little valve under the sink, just turn it to the right until it stops. Got it? Good. Our plumber’s on call tonight, so, uh, he can be there in about forty minutes.',
     bars: [40, 46, 54, 60, 56, 50, 58, 64, 58, 50, 44, 38],
   },
