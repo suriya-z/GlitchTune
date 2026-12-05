@@ -3460,3 +3460,22 @@ html:not(.motion) .band:not(.is-shown) {
     min-width: 2.75rem;
   }
 }
+
+/* long text sections: the heading holds its place while the text beside it scrolls */
+@media (min-width: 1024px) {
+  .sol-guide__title,
+  .tw.gt-inner > div > .max-w-5xl > section > h2 {
+    position: sticky;
+    top: calc(var(--nav-h) + var(--dial-h) + 2rem);
+    align-self: start;
+  }
+  .tw.gt-inner > div > .max-w-5xl > section {
+    row-gap: 0;
+  }
+  .tw.gt-inner > div > .max-w-5xl > section > h2 {
+    grid-row: 1 / span 40;
+  }
+  .tw.gt-inner > div > .max-w-5xl > section > :not(h2) + :not(h2) {
+    margin-top: 1.5rem;
+  }
+}
