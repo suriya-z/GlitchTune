@@ -230,14 +230,17 @@ export function startScene() {
         .call(() => play(n), [], 0.24);
     };
 
-    // the voice: bars that follow whoever is speaking; neighbours move together so it reads as one voice
+    // the voice: each bar keeps its own rhythm, shaped by syllable pulses so it reads as speech
+    const rate = bars.map((_, i) => 4.2 + ((i * 37) % 11) * 0.38);
+    const phase = bars.map((_, i) => (i * 2.39) % (Math.PI * 2));
+    const shape = bars.map((_, i) => 0.55 + 0.45 * Math.sin((i / Math.max(1, bars.length - 1)) * Math.PI));
     const draw = (t: number) => {
       if (!onScreen || held) return;
       const a = voice.amp;
+      const syllable = 0.55 + 0.45 * Math.abs(Math.sin(t * 3.1) * 0.7 + Math.sin(t * 5.3) * 0.3);
       for (let i = 0; i < bars.length; i++) {
-        const env = 0.3 + 0.7 * Math.abs(Math.sin(i * 0.16 - t * 1.1));
-        const tone = 0.5 + 0.5 * Math.abs(Math.sin(i * 0.38 + t * 2.4) * 0.7 + Math.sin(i * 0.85 - t * 3.2) * 0.3);
-        const h = 0.05 + a * env * tone * 0.9 + (1 - a) * 0.03 * (0.5 + 0.5 * Math.sin(i * 0.6 + t * 1.4));
+        const tone = 0.2 + 0.8 * Math.abs(Math.sin(t * rate[i] + phase[i]) * 0.75 + Math.sin(t * rate[i] * 0.53 + i) * 0.25);
+        const h = 0.06 + a * shape[i] * syllable * tone * 0.92 + (1 - a) * 0.03 * Math.abs(Math.sin(t * 1.6 + phase[i]));
         bars[i].style.transform = `scaleY(${h.toFixed(3)})`;
       }
       root.style.setProperty('--amp', a.toFixed(2));
