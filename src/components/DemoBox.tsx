@@ -7,8 +7,10 @@ import { track } from '../lib/analytics';
 const MAX_CHARS = 500;
 
 // Five calls a business gets or makes every week. Each voice is one of Cartesia's featured voices, picked
-// by ear and by how much the read moves in pitch (a flat read sounds robotic). `emotion` is sent with the
-// line (one of Cartesia's emotion values) and the reader sees the plain word in `tone`. `level` evens out
+// by ear and by how much the read moves in pitch (a flat read sounds robotic). Lines are written the way
+// people talk on the phone: short turns, a question answered, a written pause (uh, um) where a person
+// would think. `emotion`, when set, is sent with the line (one of Cartesia's emotion values); left empty,
+// the voice takes its tone from the words, which reads more natural for these two. The reader sees `tone`. `level` evens out
 // voices that come back louder than others, measured from generated takes. `bars` is the voice's still
 // mark in the list and the shape of its resting print.
 const voices = [
@@ -37,12 +39,12 @@ const voices = [
   {
     id: 'lead-follow-up',
     name: 'Lead follow-up',
-    tone: 'Enthusiastic',
+    tone: 'Upbeat',
     direction: 'Outbound',
-    voiceId: 'a5136bf9-224c-4d76-b823-52bd5efcffcc', // Jameson
-    emotion: 'enthusiastic',
-    level: 0.55,
-    line: 'Hi Sarah, it’s Riverside Realty! You asked about the three-bedroom on Oak Street a few minutes ago. It’s still available. Would Saturday morning work for a viewing?',
+    voiceId: '630ed21c-2c5c-41cf-9d82-10a7fd668370', // Corey
+    emotion: '',
+    level: 0.4,
+    line: 'Hi, is this Sarah? Hey Sarah, it’s Mike from Riverside Realty. You were just looking at the three-bed on Oak Street, right? So, good news, it’s still available. Um, I’ve got a couple of slots Saturday morning, if you’d like to see it.',
     bars: [30, 62, 88, 54, 96, 70, 42, 84, 100, 60, 76, 46],
   },
   {
@@ -62,9 +64,9 @@ const voices = [
     tone: 'Calm',
     direction: 'Inbound',
     voiceId: '30894953-bcce-41fe-892c-15ce19c843ff', // Parker
-    emotion: 'calm',
+    emotion: '',
     level: 0.75,
-    line: 'Okay, I hear you. Water on the floor at midnight is no fun. Turn the valve under the sink to the right for me, and our on-call plumber will be with you within the hour.',
+    line: 'Hey, okay, I’ve got you. Is the water still running? Alright. There’s a little valve under the sink, just turn it to the right until it stops. Got it? Good. Our plumber’s on call tonight, so, uh, he can be there in about forty minutes.',
     bars: [40, 46, 54, 60, 56, 50, 58, 64, 58, 50, 44, 38],
   },
 ];
@@ -232,7 +234,8 @@ export default function DemoBox() {
     }
     reset(voice);
     track('demo_play', { voice: voice.id });
-    play(`<emotion value="${voice.emotion}"/> ${text.trim()}`, { voice_id: voice.voiceId, volume: voice.level });
+    const cue = voice.emotion ? `<emotion value="${voice.emotion}"/> ` : '';
+    play(`${cue}${text.trim()}`, { voice_id: voice.voiceId, volume: voice.level });
   };
 
   // the words come up in ink as they are spoken: each word's place in the line, against the audio's place
