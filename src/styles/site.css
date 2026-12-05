@@ -499,7 +499,8 @@ html.lenis body {
   justify-items: start;
 }
 .hero__title {
-  font-size: clamp(2.6rem, 4.55vw, 5.2rem);
+  /* six lines: on a short window the height sets the size, so the button stays on the first screen */
+  font-size: clamp(2.6rem, min(4.55vw, 8.5svh), 5.2rem);
   line-height: 0.92;
   letter-spacing: -0.045em;
   font-variation-settings: var(--set-mega);

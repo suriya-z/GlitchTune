@@ -138,14 +138,15 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
         <div className="hero__stage w g">
           <div className="hero__copy">
             <h1 className="hero__title" id="hero-h" data-tune data-intro>
-              AI voice
-              <br /> agents that
-              <br /> <span className="hero__hot">answer every</span>
-              <br /> business call
+              Every call
+              <br /> answered.
+              <br /> Every lead
+              <br /> called.
+              <br /> <span className="hero__hot">By AI voice</span>
+              <br /> <span className="hero__hot">agents.</span>
             </h1>
             <p className="lead hero__lead" data-reveal data-intro data-delay="0.35">
-              Glitchtune builds a voice agent for your phone line. It picks up on the first ring, books the
-              appointment and logs the call in your CRM.
+              The done-for-you voice system that books, sells and supports for your business, around the clock.
             </p>
             <div className="hero__actions" data-reveal data-intro data-delay="0.5">
               <Btn label="CALL NOW" onClick={onStartCall} />

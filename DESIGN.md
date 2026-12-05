@@ -86,9 +86,10 @@ NAV       [ logo ]   [ Services v   Resources v   Pricing ]   [ Book an intro ca
           [ ' ' ' | ' ' ' | ' ' dial, the needle is the reader's place ' ' | ' ' ' ]
           Services and Resources open an amber band under the dial: the pages as stations on a
           scale. The needle swings to the station in hand. Phone: the stations are a second row.
-HERO      [ AI voice / agents that / answer every (amber) / business call ]  [ the live call scene ]
-          [ lead, two buttons (1-5) ]            [ phone card | calendar (paper) | CRM (6-12) ]
-          The scene is composed at 620 by 600 and scaled to its column (`src/motion/scene.ts`).
+HERO      [ Every call / answered. / Every lead / called. / By AI voice / agents. (amber) ]  [ the live call scene ]
+          [ lead, one button (1-5) ]             [ phone card | calendar (paper) | CRM (6-12) ]
+          The headline says what the buyer's phones look like afterwards; the lead says what Glitchtune is.
+          The scene is composed at 620 by 600, scaled to its column and centred in it (`src/motion/scene.ts`).
           Phone: headline, lead, buttons, then the scene laid flat.
           No figures here: the pickup time, languages and price live further down.
 VOICE     [ h2 (1-7)                              text + link (9-12)     ]

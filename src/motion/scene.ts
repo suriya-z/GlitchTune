@@ -105,8 +105,8 @@ export function startScene() {
         return;
       }
       const s = Math.min(box.clientWidth / W, box.clientHeight / H, 1.15);
-      const side = matchMedia('(min-width: 1024px)').matches; // beside the headline: against the right margin
-      gsap.set(root, { scale: s, x: side ? box.clientWidth - W * s : 0, y: (box.clientHeight - H * s) / 2 });
+      const side = matchMedia('(min-width: 1024px)').matches; // beside the headline: centred in its column
+      gsap.set(root, { scale: s, x: side ? (box.clientWidth - W * s) / 2 : 0, y: (box.clientHeight - H * s) / 2 });
     };
     fit();
     const ro = new ResizeObserver(fit);
