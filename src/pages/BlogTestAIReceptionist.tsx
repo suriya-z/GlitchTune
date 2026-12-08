@@ -219,7 +219,7 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
               height={630}
               alt="Glitchtune's voice demo mid-call: the spoken words highlighted in ink and the voice's waveform drawn across a paper sheet"
               className="w-full h-auto border border-line"
-              fetchPriority="high"
+              {...{ fetchpriority: 'high' }}
             />
           </figure>
 

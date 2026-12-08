@@ -141,6 +141,10 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
       <section className="hero" data-hero data-theme="night" aria-labelledby="hero-h">
         <div className="hero__stage w g">
           <div className="hero__copy">
+            <p className="data hero__live" data-reveal data-intro>
+              <span className="hero__live-dot" aria-hidden="true" />
+              Line open, answering 24/7
+            </p>
             <h1 className="hero__title" id="hero-h" data-tune data-intro>
               Every call
               <br /> answered.
