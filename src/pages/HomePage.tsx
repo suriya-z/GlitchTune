@@ -322,7 +322,6 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
           </ul>
         </div>
       </section>
-      <canvas className="signal divider" data-signal="divider" aria-hidden="true" />
 
       {/* Prices, as published. */}
       <section className="sec plans" id="pricing" data-theme="paper" aria-labelledby="pricing-h" tabIndex={-1}>
@@ -364,7 +363,6 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
           </div>
         </div>
       </section>
-      <canvas className="signal divider" data-signal="divider" aria-hidden="true" />
 
       {/* How it goes live: the four steps as tabs, each with its own cards. */}
       <section className="sec how" id="setup" data-theme="paper" aria-labelledby="setup-h" tabIndex={-1}>
@@ -379,7 +377,6 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
           <HowItWorks />
         </div>
       </section>
-      <canvas className="signal divider" data-signal="divider" aria-hidden="true" />
 
       {/* The buyer's last questions. */}
       <section className="sec faq" id="questions" data-theme="night" aria-labelledby="questions-h" tabIndex={-1}>
