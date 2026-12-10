@@ -4,6 +4,7 @@ import Btn from '../components/Btn';
 import SEOHead from '../components/SEOHead';
 import SolutionCard from '../components/SolutionCard';
 import { solutions } from '../data/solutions';
+import { pages } from '../data/pages';
 import NotFound from './NotFound';
 
 // The same on every solution page: what holds for any line the agent answers.
@@ -26,6 +27,10 @@ export default function Solution() {
   if (at < 0) return <NotFound />;
   const s = solutions[at];
   const url = `https://glitchtune.com${s.path}`;
+  const lastmod = pages.find((x) => x.path === s.path)?.lastmod;
+  const updated = lastmod
+    ? new Date(`${lastmod}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+    : null;
   // three more of the same kind, in order after this one
   const kin = solutions.filter((x) => x.kind === s.kind);
   const here = kin.indexOf(s);
@@ -60,8 +65,8 @@ export default function Solution() {
             <p className="lead">{s.lead}</p>
             <div className="sol-hero__actions">
               <Btn href="/#booking" label="Book a Demo" />
-              <a className="link" href="/#voice">
-                Hear the voice
+              <a className="link" href="/demo">
+                Hear the agent
               </a>
             </div>
           </div>
@@ -126,6 +131,9 @@ export default function Solution() {
             <h2 className="h-xl" id="sol-talk-h" data-tune>
               One call on the {s.desk.toLowerCase()}
             </h2>
+            <p className="muted">
+              Scripted example, not a recording. <a className="link" href="/demo">Talk to the agent live</a>.
+            </p>
             <div className="sol-talk__rule">
               <p className="data">Goes to a person</p>
               <p>{s.handoff}</p>
@@ -208,6 +216,22 @@ export default function Solution() {
             </h2>
             <p className="muted">Thirty minutes is enough to see whether an agent fits your line.</p>
             <Btn href="/#booking" label="Book a Demo" />
+            <ul className="sol-proof">
+              <li>
+                <a className="link" href="/proof-of-fit">Test a free agent on your calls first</a>
+              </li>
+              <li>
+                <a className="link" href="/reliability">What happens when a call goes wrong</a>
+              </li>
+              <li>
+                <a className="link" href="/integrations">What the agent connects to</a>
+              </li>
+            </ul>
+            {updated && (
+              <p className="muted sol-updated">
+                Updated <time dateTime={lastmod}>{updated}</time>
+              </p>
+            )}
           </div>
           <div className="faq__list">
             {[...s.faq, ...shared].map(([q, a], i) => (

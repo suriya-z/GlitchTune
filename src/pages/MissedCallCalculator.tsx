@@ -11,6 +11,12 @@ const TITLE = 'Missed call cost calculator';
 const DESCRIPTION =
   'Work out what unanswered calls cost your business each month and year, from your own missed calls, conversion rate and customer value. Free, no sign-up.';
 const STARTER = 297;
+// the published plans, as on /pricing: change both together
+const PLANS = [
+  { name: 'Starter', monthly: 297, setup: 997 },
+  { name: 'Growth', monthly: 697, setup: 2497 },
+  { name: 'Scale', monthly: 1497, setup: 4997 },
+];
 const WEEKS_PER_MONTH = 52 / 12;
 
 const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
@@ -192,6 +198,27 @@ export default function MissedCallCalculator({ onCtaClick }: Props) {
                   ? 'Enter what a customer is worth to see how many saved calls would cover the plan.'
                   : `Winning back ${breakEven} ${breakEven === 1 ? 'customer' : 'customers'} a month would cover the Starter plan's monthly fee.`}
               </p>
+              {v.value > 0 && (
+                <table className="w-full text-sm mb-6">
+                  <caption className="text-ink-3 text-xs text-left mb-2">Customers you would need to win back, by plan</caption>
+                  <thead>
+                    <tr className="text-ink-3 text-xs">
+                      <th scope="col" className="text-left font-medium pb-2">Plan</th>
+                      <th scope="col" className="text-right font-medium pb-2">To cover the monthly fee</th>
+                      <th scope="col" className="text-right font-medium pb-2">To repay the setup, once</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {PLANS.map((plan) => (
+                      <tr key={plan.name} className="border-t border-line">
+                        <th scope="row" className="text-left text-ink-2 font-normal py-2">{plan.name}</th>
+                        <td className="text-right text-white tabular-nums py-2">{Math.ceil(plan.monthly / v.value)} a month</td>
+                        <td className="text-right text-white tabular-nums py-2">{Math.ceil(plan.setup / v.value)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
               <button
                 type="button"
                 onClick={onCtaClick}
@@ -226,6 +253,13 @@ export default function MissedCallCalculator({ onCtaClick }: Props) {
             <li className={p}>
               Missed calls: most phone systems and carriers show missed and abandoned calls. Look at a normal week, and check how
               many came after closing time.
+            </li>
+            <li className={p}>
+              Not sure how many calls you miss? Ask for a{' '}
+              <a className={a} href="/mystery-call-audit">
+                free mystery-call check
+              </a>
+              : we call your line at the moments calls are usually missed and tell you what happened.
             </li>
             <li className={p}>Conversion rate: of the callers your team did speak to last month, how many booked or bought?</li>
             <li className={p}>

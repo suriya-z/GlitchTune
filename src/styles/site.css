@@ -2776,6 +2776,17 @@ html:not(.motion) .band:not(.is-shown) {
 .sol-sys__grid .sol-call p {
   max-width: 42ch;
 }
+/* the proof links and the updated date under the questions heading on a solution page */
+.sol-proof {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sol-updated {
+  font-size: 0.875rem;
+}
 .sol-sys__note {
   max-width: 62ch;
   margin-top: 1.5rem;

@@ -50,10 +50,16 @@ Every plan works in English. Additional languages are available on the Custom pl
 
 - [AI voice agents vs call centers](https://glitchtune.com/compare/ai-voice-agents-vs-call-centers): Coverage, hold times, go-live time and per-minute pricing compared with a staffed call center.
 - [AI receptionist vs answering service](https://glitchtune.com/compare/ai-receptionist-vs-answering-service): Booking, call capacity, transcripts and pricing compared with a traditional answering service, and when a human answering service is the better fit.
+- [Build vs buy an AI receptionist](https://glitchtune.com/compare/build-vs-buy-ai-receptionist): Itemised platform fees for building a voice agent on Vapi, Retell or Bland, the cost of upkeep, and when building it yourself is the better choice.
 
 ## Resources
 
 - [Missed call cost calculator](https://glitchtune.com/tools/missed-call-calculator): Works out what unanswered calls cost a business each month and year from its own missed calls, conversion rate and customer value.
+- [Demo](https://glitchtune.com/demo): Talk to a live voice agent in the browser, and scripted example calls showing what the agent does in your systems and when it hands a call to a person.
+- [How it works](https://glitchtune.com/how-it-works): The five steps from free consultation to a live agent, and what you decide versus what Glitchtune handles.
+- [Proof of fit](https://glitchtune.com/proof-of-fit): The free test agent: built for your use case, judged on measures agreed in advance, before you pay anything.
+- [Sample monthly report](https://glitchtune.com/sample-report): An illustrative example, with invented figures, of the monthly review a managed agent gets.
+- [Free mystery-call check](https://glitchtune.com/mystery-call-audit): At the owner's request, five short calls to a business line at the moments calls are usually missed, with a one-page summary.
 
 - [FAQ](https://glitchtune.com/faq): Setup time, languages, integrations, data security, HIPAA and GDPR, and what happens when the agent cannot handle a call.
 - [Blog](https://glitchtune.com/blog): Articles on phone operations and AI voice agents.
@@ -64,6 +70,11 @@ Every plan works in English. Additional languages are available on the Custom pl
 
 - [About Glitchtune](https://glitchtune.com/about): What Glitchtune does, how an engagement runs from free consultation to live agent, and who it works with.
 - [Security and data handling](https://glitchtune.com/security): How call recordings and transcripts are protected, what the agent will not do on a call, and how HIPAA, GDPR and calling rules are handled.
+- [Reliability](https://glitchtune.com/reliability): How the agent hands calls to a person instead of guessing, how it is tested before launch, and how every call can be checked.
+- [Integrations](https://glitchtune.com/integrations): The calendars, CRMs, helpdesks, phone systems and practice software the agent connects to, and what each connection really takes.
+- [Languages](https://glitchtune.com/languages): English on every plan; other languages and mid-call switching confirmed per project on the Custom plan.
+- [Compliance by region](https://glitchtune.com/compliance): Calling and data rules for AI voice agents in the US, EU, UK, India and UAE, with primary sources.
+- [Partners](https://glitchtune.com/partners): Referral and delivery partnerships for agencies, IT providers and consultants.
 - [Privacy policy](https://glitchtune.com/privacy): What this website collects and how to have it deleted.
 - [Terms of use](https://glitchtune.com/terms): Terms for using the website.
 

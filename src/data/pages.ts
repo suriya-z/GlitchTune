@@ -5,12 +5,12 @@ import { solutionLinks } from './solutionLinks';
 
 export type SitePage = { path: string; lastmod: string };
 
-// every solution page gained its own guide section on 2026-12-04
+// every solution page gained its own guide section on 2026-12-04, and proof links and labels on 2026-12-10
 const SOLUTIONS_LASTMOD: Record<string, string> = {};
 
 export const pages: SitePage[] = [
   { path: '/', lastmod: '2026-11-29' },
-  { path: '/pricing', lastmod: '2026-11-29' },
+  { path: '/pricing', lastmod: '2026-12-10' },
   { path: '/ai-voice-agent-services', lastmod: '2026-12-04' },
   { path: '/ai-phone-agent', lastmod: '2026-12-04' },
   { path: '/ai-receptionist', lastmod: '2026-12-04' },
@@ -22,13 +22,24 @@ export const pages: SitePage[] = [
   { path: '/blog', lastmod: '2026-11-29' },
   { path: '/blog/why-businesses-still-lose-customers-after-missed-calls', lastmod: '2026-12-04' },
   { path: '/blog/ai-phone-agent-for-small-business', lastmod: '2026-11-29' },
-  { path: '/tools/missed-call-calculator', lastmod: '2026-12-04' },
+  { path: '/tools/missed-call-calculator', lastmod: '2026-12-10' },
   { path: '/about', lastmod: '2026-12-04' },
-  { path: '/security', lastmod: '2026-12-04' },
+  { path: '/security', lastmod: '2026-12-10' },
   { path: '/privacy', lastmod: '2026-12-04' },
   { path: '/terms', lastmod: '2026-12-04' },
   { path: '/solutions', lastmod: '2026-12-04' },
-  ...solutionLinks.map((s) => ({ path: s.path, lastmod: SOLUTIONS_LASTMOD[s.path] ?? '2026-12-04' })),
+  { path: '/how-it-works', lastmod: '2026-12-10' },
+  { path: '/proof-of-fit', lastmod: '2026-12-10' },
+  { path: '/reliability', lastmod: '2026-12-10' },
+  { path: '/integrations', lastmod: '2026-12-10' },
+  { path: '/languages', lastmod: '2026-12-10' },
+  { path: '/compliance', lastmod: '2026-12-10' },
+  { path: '/sample-report', lastmod: '2026-12-10' },
+  { path: '/mystery-call-audit', lastmod: '2026-12-10' },
+  { path: '/partners', lastmod: '2026-12-10' },
+  { path: '/demo', lastmod: '2026-12-10' },
+  { path: '/compare/build-vs-buy-ai-receptionist', lastmod: '2026-12-10' },
+  ...solutionLinks.map((s) => ({ path: s.path, lastmod: SOLUTIONS_LASTMOD[s.path] ?? '2026-12-10' })),
 ];
 
 /** The home page's head: index.html carries it, and inner pages restore it when the visitor goes back home. */

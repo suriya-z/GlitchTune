@@ -13,6 +13,15 @@ const sections: DocSection[] = [
     ],
   },
   {
+    h: 'Your number and your data',
+    list: [
+      'Your phone numbers stay yours. The agent answers on your existing numbers through number porting, SIP trunking or direct carrier integration.',
+      'You choose how long recordings and transcripts are kept.',
+      'Your call data is never used to train models for other customers.',
+      'Callers in the EU or UK: deletion on request and data processing terms are agreed with you before launch.',
+    ],
+  },
+  {
     h: 'What the agent will not do',
     list: [
       'Discuss an existing account, booking or claim before the caller passes the identity checks you define.',
@@ -55,9 +64,14 @@ export default function Security() {
       seoTitle="Security and Data Handling"
       description="How Glitchtune protects call recordings and transcripts, what the voice agent will not do, and how HIPAA, GDPR and calling rules are handled."
       kicker="Trust"
-      updated="2026-12-04"
+      updated="2026-12-10"
       intro="How we protect the calls our agents handle, what an agent will never do on a call, and how we work through HIPAA, GDPR and calling rules with you."
       sections={sections}
+      related={[
+        { href: '/compliance', label: 'Calling and data rules by region' },
+        { href: '/reliability', label: 'What happens when a call goes wrong' },
+        { href: '/integrations', label: 'What the agent connects to' },
+      ]}
     />
   );
 }

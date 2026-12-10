@@ -11,9 +11,12 @@ export const serviceLinks = [
 ];
 
 export const resourceLinks = [
+  { path: '/demo', label: 'Hear the agent', line: 'Talk to it live, read example calls' },
+  { path: '/how-it-works', label: 'How it works', line: 'From discovery to live calls' },
   { path: '/faq', label: 'FAQ', line: 'Setup, security, pricing' },
   { path: '/blog', label: 'Blog', line: 'Notes on missed calls' },
   { path: '/tools/missed-call-calculator', label: 'Missed call calculator', line: 'What unanswered calls cost' },
+  { path: '/compare/build-vs-buy-ai-receptionist', label: 'Build vs buy', line: 'DIY platforms or done for you' },
   { path: '/compare/ai-voice-agents-vs-call-centers', label: 'Agents vs call centers', line: 'Cost and coverage compared' },
   { path: '/compare/ai-receptionist-vs-answering-service', label: 'AI vs answering service', line: 'What each one handles' },
 ];

@@ -423,7 +423,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
           <dl className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
             {[
               ['When you pay it', 'Once, when you go ahead after testing the free agent. It is not charged again each month.'],
-              ['What the monthly plan covers', 'Your included minutes, hosting of the agent and ongoing tuning as your business changes.'],
+              ['What the monthly plan covers', 'Your included minutes, hosting of the agent, a transcript of every call, changes to scripts, hours and hand-off rules, and ongoing tuning as your business changes.'],
               ['Busy months', `Minutes above your plan are billed at your plan\u2019s overage rate. The calculator above shows the estimate.`],
             ].map(([term, text]) => (
               <div key={term} className="border-l-2 border-amber/60 pl-4">
@@ -445,6 +445,13 @@ export default function Pricing({ onCtaClick }: PricingProps) {
             You test a free agent on real calls before you pay for setup or a plan.
           </h2>
           <p className="text-ink-2 text-lg">Most agents are live in two to four weeks. Appointment booking alone can go live in under a week.</p>
+          <p className="text-ink-2 text-base mt-6">
+            <a className="text-amber underline underline-offset-4 decoration-amber/30 hover:text-[#ffd000]" href="/proof-of-fit">How the free test agent works</a>
+            <span className="text-ink-3" aria-hidden="true"> &middot; </span>
+            <a className="text-amber underline underline-offset-4 decoration-amber/30 hover:text-[#ffd000]" href="/how-it-works">The five steps to go live</a>
+            <span className="text-ink-3" aria-hidden="true"> &middot; </span>
+            <a className="text-amber underline underline-offset-4 decoration-amber/30 hover:text-[#ffd000]" href="/sample-report">A sample monthly report</a>
+          </p>
         </div>
       </section>
 

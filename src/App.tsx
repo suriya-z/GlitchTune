@@ -27,6 +27,17 @@ const About = page('/about', () => import('./pages/About'));
 const Security = page('/security', () => import('./pages/Security'));
 const Privacy = page('/privacy', () => import('./pages/Privacy'));
 const Terms = page('/terms', () => import('./pages/Terms'));
+const HowWeWork = page('/how-it-works', () => import('./pages/HowWeWork'));
+const ProofOfFit = page('/proof-of-fit', () => import('./pages/ProofOfFit'));
+const Reliability = page('/reliability', () => import('./pages/Reliability'));
+const Integrations = page('/integrations', () => import('./pages/Integrations'));
+const Languages = page('/languages', () => import('./pages/Languages'));
+const Compliance = page('/compliance', () => import('./pages/Compliance'));
+const SampleReport = page('/sample-report', () => import('./pages/SampleReport'));
+const MysteryCallAudit = page('/mystery-call-audit', () => import('./pages/MysteryCallAudit'));
+const Partners = page('/partners', () => import('./pages/Partners'));
+const Demo = page('/demo', () => import('./pages/Demo'));
+const CompareBuildVsBuy = page('/compare/build-vs-buy-ai-receptionist', () => import('./pages/CompareBuildVsBuy'));
 const MissedCallCalculator = page('/tools/missed-call-calculator', () => import('./pages/MissedCallCalculator'));
 // every solution is the same page, found by its address
 const solutionPages = solutionLinks.map((s) => ({ path: s.path, Page: page(s.path, () => import('./pages/Solution')) }));
@@ -95,6 +106,17 @@ function App() {
           <Route path="/privacy" element={<Inner><Privacy onCtaClick={openContact} /></Inner>} />
           <Route path="/terms" element={<Inner><Terms onCtaClick={openContact} /></Inner>} />
           <Route path="/tools/missed-call-calculator" element={<Inner><MissedCallCalculator onCtaClick={openContact} /></Inner>} />
+          <Route path="/how-it-works" element={<Inner><HowWeWork onCtaClick={openContact} /></Inner>} />
+          <Route path="/proof-of-fit" element={<Inner><ProofOfFit onCtaClick={openContact} /></Inner>} />
+          <Route path="/reliability" element={<Inner><Reliability onCtaClick={openContact} /></Inner>} />
+          <Route path="/integrations" element={<Inner><Integrations onCtaClick={openContact} /></Inner>} />
+          <Route path="/languages" element={<Inner><Languages onCtaClick={openContact} /></Inner>} />
+          <Route path="/compliance" element={<Inner><Compliance onCtaClick={openContact} /></Inner>} />
+          <Route path="/sample-report" element={<Inner><SampleReport onCtaClick={openContact} /></Inner>} />
+          <Route path="/mystery-call-audit" element={<Inner><MysteryCallAudit onCtaClick={openContact} /></Inner>} />
+          <Route path="/partners" element={<Inner><Partners onCtaClick={openContact} /></Inner>} />
+          <Route path="/demo" element={<Inner><Demo onCtaClick={openContact} /></Inner>} />
+          <Route path="/compare/build-vs-buy-ai-receptionist" element={<Inner><CompareBuildVsBuy onCtaClick={openContact} /></Inner>} />
           {solutionPages.map(({ path, Page }) => (
             <Route key={path} path={path} element={<Shell><Page onCtaClick={openContact} /></Shell>} />
           ))}

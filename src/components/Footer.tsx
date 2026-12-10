@@ -23,7 +23,15 @@ function Footer() {
     { name: 'Resources', stops: resourceLinks.filter((s) => s.path !== '/blog').map(page) },
     {
       name: 'Company',
-      stops: [{ path: '/solutions', label: 'Solutions' }, { path: '/pricing', label: 'Pricing' }, ...blog, { path: '/about', label: 'About' }, { path: '/security', label: 'Security' }].map(page),
+      stops: [
+        { path: '/solutions', label: 'Solutions' },
+        { path: '/pricing', label: 'Pricing' },
+        ...blog,
+        { path: '/about', label: 'About' },
+        { path: '/security', label: 'Security' },
+        { path: '/compliance', label: 'Compliance' },
+        { path: '/partners', label: 'Partners' },
+      ].map(page),
     },
   ];
 
