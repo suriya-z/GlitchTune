@@ -17,7 +17,7 @@ export const pages: SitePage[] = [
   { path: '/ai-voice-agent-services', lastmod: '2026-12-05' },
   { path: '/ai-phone-agent', lastmod: '2026-12-05' },
   { path: '/ai-receptionist', lastmod: '2026-12-05' },
-  { path: '/ai-call-automation', lastmod: '2026-12-05' },
+  { path: '/ai-call-automation', lastmod: '2026-12-10' },
   { path: '/conversational-ai-services', lastmod: '2026-12-05' },
   { path: '/faq', lastmod: '2026-12-05' },
   { path: '/compare/ai-voice-agents-vs-call-centers', lastmod: '2026-12-05' },

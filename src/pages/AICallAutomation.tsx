@@ -10,27 +10,40 @@ export default function AICallAutomation({ onCtaClick }: Props) {
     <ServicePageLayout
       title="AI Call Automation Without Hiring More Staff"
       definition="AI call automation means handing repetitive phone calls to an AI voice agent: order status, appointment reminders, rescheduling, account changes and follow-ups. The agent handles each call from start to finish and records the result in your systems, so your staff only take the calls that need a person. Glitchtune maps, builds and runs those calls for you."
-      subtitle="Eliminate repetitive call workflows, take the hold queue out of routine calls, and scale your voice operations without adding headcount. Purpose-built automation for high-volume call environments."
-      metaDescription="Stop hiring for call volume you can automate. AI call automation handles routing, follow-ups and workflows, so your team takes the calls that need a person."
+      seoTitle="AI Call Automation for Business Phone Calls"
+      subtitle="Automate appointment changes, order updates and routine follow-ups. We build the phone workflows around your team and define when a call needs a person."
+      metaDescription="See how done-for-you AI call automation handles appointment changes, order updates and follow-ups, and routes exceptions to your team."
       heroKeyword="AI Call Automation"
       onCtaClick={onCtaClick}
     >
-      {/* Introduction */}
-      <section className="mb-20">
-        <h2 className="text-white text-3xl md:text-4xl mb-6" data-d="">
-          Automate the calls that drain your team
+      <section className="mb-20" aria-labelledby="example-call-flow">
+        <p className="text-amber text-xs uppercase tracking-wider mb-3">Example workflow</p>
+        <h2 id="example-call-flow" className="text-white text-3xl md:text-4xl mb-4" data-d="">
+          What happens when a caller needs to reschedule?
         </h2>
-        <div className="text-ink-2 text-base leading-relaxed space-y-4">
-          <p>
-            In many contact centers, a large share of calls follow predictable patterns: password resets, order status checks, appointment confirmations, account balance inquiries, and basic troubleshooting. These calls are necessary but repetitive, they consume agent time without requiring the creativity, empathy, or judgment that humans uniquely provide.
-          </p>
-          <p>
-            AI call automation targets exactly these interactions. By identifying and automating repetitive workflows, you free human agents to focus on complex, high-value conversations while simultaneously reducing wait times, operating costs, and error rates across your entire call operation.
-          </p>
-          <p>
-            Glitchtune's automation platform goes beyond simple scripts. It understands caller intent through natural conversation, executes multi-step processes across your backend systems, handles edge cases gracefully, and learns from every interaction to improve over time. The result is a phone operation that can take more calls without hiring in step with them.
-          </p>
-        </div>
+        <p className="text-ink-2 text-base leading-relaxed mb-6">
+          Say a customer calls after hours to move an appointment. Here is how we would set up that call, including what happens if the calendar is unavailable.
+        </p>
+        <ol className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <li className="bg-night-1 border border-line p-5">
+            <h3 className="text-white font-semibold mb-2">1. Check the booking</h3>
+            <p className="text-ink-2 text-sm leading-relaxed">The agent verifies the caller using your rules before looking up or changing an appointment.</p>
+          </li>
+          <li className="bg-night-1 border border-line p-5">
+            <h3 className="text-white font-semibold mb-2">2. Confirm the change</h3>
+            <p className="text-ink-2 text-sm leading-relaxed">With a connected calendar, it offers available slots and confirms only after the new time is saved.</p>
+          </li>
+          <li className="bg-night-1 border border-line p-5">
+            <h3 className="text-white font-semibold mb-2">3. Hand off what it cannot finish</h3>
+            <p className="text-ink-2 text-sm leading-relaxed">If it cannot verify the caller, it hands off without sharing booking details. If the calendar is down, it routes the request to your team without promising a new slot.</p>
+          </li>
+        </ol>
+        <p className="mt-6 text-ink-2 text-sm leading-relaxed">
+          Want to see what this looks like with your calendar?{' '}
+          <a className="text-amber underline underline-offset-4" href="/use-cases/appointment-scheduling">Explore appointment scheduling</a>
+          {' '}or{' '}
+          <a className="text-amber underline underline-offset-4" href="/#booking">book a demo for your call flow</a>.
+        </p>
       </section>
 
       {/* What Gets Automated */}
