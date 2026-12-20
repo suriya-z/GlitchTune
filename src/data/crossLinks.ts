@@ -8,9 +8,13 @@ export type PageLink = { path: string; label: string };
 export const posts = {
   missed: { path: '/blog/why-businesses-still-lose-customers-after-missed-calls', label: 'Why businesses lose customers after a missed call' },
   guide: { path: '/blog/ai-phone-agent-for-small-business', label: 'AI phone agent for small business: a buyer’s guide' },
+  test: { path: '/blog/test-ai-receptionist-before-you-pay', label: 'How to test an AI receptionist before you pay' },
 } satisfies Record<string, PageLink>;
 
 export const trustLinks: PageLink[] = [
+  { path: '/ai-receptionist-cost', label: 'What an AI receptionist costs' },
+  { path: '/free-test-agent', label: 'The free test agent' },
+  { path: '/demo', label: 'Hear the agent' },
   { path: '/pricing', label: 'Pricing and plans' },
   { path: '/security', label: 'Security and call data' },
 ];
@@ -18,9 +22,9 @@ export const trustLinks: PageLink[] = [
 type Fit = { label: string; industries: string[]; useCases: string[]; posts: PageLink[] };
 
 const fits: Record<string, Fit> = {
-  '/ai-voice-agent-services': { label: 'AI voice agent services', industries: ['home-services', 'real-estate', 'retail'], useCases: ['inbound-calls', 'outbound-calls'], posts: [posts.missed, posts.guide] },
+  '/ai-voice-agent-services': { label: 'AI voice agent services', industries: ['home-services', 'real-estate', 'retail'], useCases: ['inbound-calls', 'outbound-calls'], posts: [posts.guide, posts.test] },
   '/ai-phone-agent': { label: 'AI phone agent', industries: ['real-estate', 'automotive', 'insurance'], useCases: ['inbound-calls', 'lead-qualification'], posts: [posts.guide, posts.missed] },
-  '/ai-receptionist': { label: 'AI receptionist', industries: ['healthcare', 'dental', 'legal'], useCases: ['appointment-scheduling', 'after-hours'], posts: [posts.missed, posts.guide] },
+  '/ai-receptionist': { label: 'AI receptionist service', industries: ['plumbing', 'hvac', 'legal', 'real-estate', 'healthcare', 'dental'], useCases: ['after-hours', 'appointment-scheduling'], posts: [posts.test, posts.missed] },
   '/ai-call-automation': { label: 'AI call automation', industries: ['logistics', 'retail', 'financial-services'], useCases: ['outbound-calls', 'customer-support'], posts: [posts.guide] },
   '/conversational-ai-services': { label: 'Conversational AI', industries: ['hospitality', 'recruiting', 'restaurants'], useCases: ['customer-support', 'lead-qualification'], posts: [posts.guide] },
 };

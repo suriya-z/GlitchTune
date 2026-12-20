@@ -1,32 +1,23 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { industryLinks, useCaseLinks } from '../data/solutionLinks';
+import { compareLinks, serviceLinks, tryLinks } from '../data/navLinks';
 
-export const serviceLinks = [
-  { path: '/ai-voice-agent-services', label: 'AI voice agents', line: 'Inbound and outbound calls' },
-  { path: '/ai-phone-agent', label: 'AI phone agents', line: 'Sales and support lines' },
-  { path: '/ai-receptionist', label: 'AI receptionist', line: 'Answers, books and routes' },
-  { path: '/ai-call-automation', label: 'AI call automation', line: 'Reminders and follow-ups' },
-  { path: '/conversational-ai-services', label: 'Conversational AI', line: 'Custom dialogue design' },
-];
+const named = (links: { path: string; label: string }[]) => links.map((l) => ({ path: l.path, name: l.label }));
 
-export const resourceLinks = [
-  { path: '/faq', label: 'FAQ', line: 'Setup, security, pricing' },
-  { path: '/blog', label: 'Blog', line: 'Notes on missed calls' },
-  { path: '/tools/missed-call-calculator', label: 'Missed call calculator', line: 'What unanswered calls cost' },
-  { path: '/compare/ai-voice-agents-vs-call-centers', label: 'Agents vs call centers', line: 'Cost and coverage compared' },
-  { path: '/compare/ai-receptionist-vs-answering-service', label: 'AI vs answering service', line: 'What each one handles' },
-];
-
-// Solutions is too long for the big station names: it opens as two short lists.
+// Solutions and Resources are too long for the big station names: each opens as two short lists.
 const solutionGroups = [
   { name: 'Industries', links: industryLinks },
   { name: 'Use cases', links: [...useCaseLinks, { path: '/solutions', name: 'All solutions' }] },
 ];
+const resourceGroups = [
+  { name: 'Cost and comparisons', links: named(compareLinks) },
+  { name: 'Before you buy', links: named(tryLinks) },
+];
 const bands = [
   { id: 'solutions', label: 'Solutions', groups: solutionGroups },
   { id: 'services', label: 'Services', links: serviceLinks },
-  { id: 'resources', label: 'Resources', links: resourceLinks },
+  { id: 'resources', label: 'Resources', groups: resourceGroups },
 ] as const;
 type BandId = (typeof bands)[number]['id'];
 
@@ -49,7 +40,7 @@ export function Logo({ href }: { href: string }) {
  * The tuner. Four stations: Solutions, Services and Resources each open a band under the bar, Pricing
  * is a page. Under the bar, the signal line tunes in as the page is read.
  */
-function SiteNav() {
+function SiteNav({ onCta }: { onCta: () => void }) {
   // /pricing/ is served the /pricing page: compare without the trailing slash, as the prerendered HTML does
   const pathname = useLocation().pathname.replace(/(.)\/+$/, '$1');
   const home = pathname === '/' || pathname === '/index.html';
@@ -144,9 +135,18 @@ function SiteNav() {
           </a>
         </nav>
         <div className="nav__actions">
-          <a className="btn btn--s nav__cta" href={home ? '#booking' : '/#booking'}>
-            <span className="btn__label" data-label="Book a Demo">
-              <span>Book a Demo</span>
+          {/* a link to the page that explains the test, so it works before the script loads; with it, the form opens here */}
+          <a
+            className="btn btn--s nav__cta"
+            href="/free-test-agent"
+            data-own-click
+            onClick={(e) => {
+              e.preventDefault();
+              onCta();
+            }}
+          >
+            <span className="btn__label" data-label="Free test agent">
+              <span>Free test agent</span>
             </span>
           </a>
           <button

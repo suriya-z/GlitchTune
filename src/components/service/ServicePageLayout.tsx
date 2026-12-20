@@ -6,11 +6,19 @@ import Btn from '../Btn';
 import { forService, trustLinks, type PageLink } from '../../data/crossLinks';
 
 const SERVICE_PAGES = [
-  { path: '/ai-voice-agent-services', label: 'AI Voice Agent Services' },
+  { path: '/ai-receptionist', label: 'AI Receptionist Service' },
   { path: '/ai-phone-agent', label: 'AI Phone Agent' },
-  { path: '/ai-receptionist', label: 'AI Receptionist' },
+  { path: '/ai-voice-agent-services', label: 'AI Voice Agent Services' },
   { path: '/ai-call-automation', label: 'AI Call Automation' },
   { path: '/conversational-ai-services', label: 'Conversational AI' },
+];
+
+// what a buyer checks next, whichever service they are reading about
+const DECISION_PAGES = [
+  { path: '/ai-receptionist-cost', label: 'What an AI Receptionist Costs' },
+  { path: '/compare/ai-receptionist-vs-answering-service', label: 'AI Receptionist vs Answering Service' },
+  { path: '/compare/build-vs-buy-ai-receptionist', label: 'Build It Yourself or Hire It Done' },
+  { path: '/compare/ai-voice-agents-vs-call-centers', label: 'AI Voice Agents vs Call Centers' },
 ];
 
 interface ServicePageLayoutProps {
@@ -118,8 +126,8 @@ export default function ServicePageLayout({
             {subtitle}
           </p>
           <div className="gt-actions">
-            <Btn label="Book an intro call" onClick={onCtaClick} />
-            <Btn href="/#voice" label="Hear the voice" variant="ghost" arrow={false} />
+            <Btn label="Get a free test agent" onClick={onCtaClick} />
+            <Btn href="/demo" label="Hear the agent" variant="ghost" arrow={false} />
           </div>
         </div>
       </header>
@@ -130,6 +138,20 @@ export default function ServicePageLayout({
           {definition}
         </p>
         {children}
+
+        {/* The one action: the free test agent, with the demo as the lower-commitment step */}
+        <aside className="border border-line bg-night-1 p-8 md:p-10">
+          <h2 className="text-white text-2xl md:text-3xl mb-3" data-d="">
+            Test a free agent on your own calls first
+          </h2>
+          <p className="text-ink-2 text-base leading-relaxed max-w-2xl mb-6">
+            We build a test agent for your business and it takes your after-hours or overflow calls for one week. You read every transcript, and if you decide not to go ahead you owe nothing.
+          </p>
+          <div className="gt-actions">
+            <Btn label="Get a free test agent" onClick={onCtaClick} />
+            <Btn href="/free-test-agent" label="How the test works" variant="ghost" arrow={false} />
+          </div>
+        </aside>
 
         {/* Where this service fits: industries, use cases, articles, pricing and security */}
         {fit && (
@@ -165,7 +187,7 @@ export default function ServicePageLayout({
             className="text-white text-2xl md:text-3xl mb-8"
             data-d=""
           >
-            Explore related solutions
+            Services, costs and comparisons
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {relatedPages.map((page) => (
@@ -180,24 +202,18 @@ export default function ServicePageLayout({
                 <ArrowRight size={14} className="text-ink-3 group-hover:text-amber transition-colors" />
               </Link>
             ))}
-            <Link reloadDocument
-              to="/compare/ai-voice-agents-vs-call-centers"
-              className="group flex items-center justify-between bg-night-1 border border-line rounded-none px-6 py-4 hover:border-amber/30 transition-colors"
-            >
-              <span className="text-ink-2 group-hover:text-white transition-colors text-sm font-medium">
-                AI Voice Agents vs Call Centers
-              </span>
-              <ArrowRight size={14} className="text-ink-3 group-hover:text-amber transition-colors" />
-            </Link>
-            <Link reloadDocument
-              to="/compare/ai-receptionist-vs-answering-service"
-              className="group flex items-center justify-between bg-night-1 border border-line rounded-none px-6 py-4 hover:border-amber/30 transition-colors"
-            >
-              <span className="text-ink-2 group-hover:text-white transition-colors text-sm font-medium">
-                AI Receptionist vs Answering Service
-              </span>
-              <ArrowRight size={14} className="text-ink-3 group-hover:text-amber transition-colors" />
-            </Link>
+            {DECISION_PAGES.map((page) => (
+              <Link reloadDocument
+                key={page.path}
+                to={page.path}
+                className="group flex items-center justify-between bg-night-1 border border-line rounded-none px-6 py-4 hover:border-amber/30 transition-colors"
+              >
+                <span className="text-ink-2 group-hover:text-white transition-colors text-sm font-medium">
+                  {page.label}
+                </span>
+                <ArrowRight size={14} className="text-ink-3 group-hover:text-amber transition-colors" />
+              </Link>
+            ))}
           </div>
         </section>
       </div>

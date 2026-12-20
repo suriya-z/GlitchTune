@@ -1,28 +1,33 @@
 // The solution pages by name: what the nav and the index need. The pages' own content is in
 // solutions.ts, which only the solution pages load.
 export type SolutionKind = 'industry' | 'use-case';
-export type SolutionLink = { kind: SolutionKind; slug: string; path: string; name: string; line: string };
+/** `image` names the photograph to use when the page has none of its own (a trade page uses its parent industry's). */
+export type SolutionLink = { kind: SolutionKind; slug: string; path: string; name: string; line: string; image?: string };
 
-const link = (kind: SolutionKind, slug: string, name: string, line: string): SolutionLink => ({
+const link = (kind: SolutionKind, slug: string, name: string, line: string, image?: string): SolutionLink => ({
   kind,
   slug,
   path: `${kind === 'industry' ? '/solutions' : '/use-cases'}/${slug}`,
   name,
   line,
+  ...(image ? { image } : {}),
 });
 
+// The trades with the clearest buying signals come first: the nav and the index list them in this order.
 export const industryLinks = [
-  link('industry', 'healthcare', 'Healthcare', 'Visits booked, moved and reminded'),
-  link('industry', 'dental', 'Dental practices', 'Cleanings, recalls and emergencies'),
+  link('industry', 'plumbing', 'Plumbers', 'Nights and weekends answered, leaks dispatched', 'home-services'),
+  link('industry', 'hvac', 'HVAC companies', 'No-heat and no-cool calls answered and booked', 'home-services'),
+  link('industry', 'home-services', 'Home services', 'Jobs booked, emergencies dispatched'),
+  link('industry', 'legal', 'Law firms', 'Intake screened, consultations booked'),
   link('industry', 'real-estate', 'Real estate', 'Enquiries qualified, viewings booked'),
+  link('industry', 'healthcare', 'Medical offices', 'Visits booked, moved and reminded'),
+  link('industry', 'dental', 'Dental offices', 'Cleanings, recalls and emergencies'),
   link('industry', 'restaurants', 'Restaurants', 'Orders and tables, taken by phone'),
   link('industry', 'automotive', 'Automotive', 'Service bays and test drives filled'),
   link('industry', 'hospitality', 'Travel and hospitality', 'Reservations and guest requests'),
   link('industry', 'financial-services', 'Financial services', 'Routine calls handled, the rest routed'),
   link('industry', 'insurance', 'Insurance', 'Quotes started, claims logged'),
   link('industry', 'retail', 'Retail and e-commerce', 'Order status, returns and stock'),
-  link('industry', 'home-services', 'Home services', 'Jobs booked, emergencies dispatched'),
-  link('industry', 'legal', 'Legal', 'Intake screened, consultations booked'),
   link('industry', 'recruiting', 'Recruiting', 'Candidates screened and scheduled'),
   link('industry', 'logistics', 'Logistics', 'Shipments tracked, deliveries rebooked'),
 ];

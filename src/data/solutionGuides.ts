@@ -130,6 +130,34 @@ export const guides: Record<string, Guide> = {
       "Reshipments the agent made, checked against the limits you set"
     ]
   },
+  "plumbing": {
+    "title": "What a plumbing company settles before the agent answers",
+    "paras": [
+      "Plumbing calls do not wait for office hours. A pipe bursts at night, a water heater fails on a Sunday, a drain backs up before guests arrive. During the day the people who could answer are under a sink or driving between jobs. The call that costs most is the homeowner with water on the floor: they ring the next plumber in the search results straight away, and that job is gone. Callers want to know when someone will arrive, not that a message was taken.",
+      "Before kickoff you give us your service area by zip code or postcode, the jobs you take and the ones you turn down, and how long each kind of visit blocks a plumber. Tell us who is on call each night and weekend and how they want to be reached. Give us the questions that sort an emergency from a job for the morning, such as whether water is still running, whether the main valve is off and whether sewage is involved. If you charge an after-hours call-out fee, tell us the amount and whether the agent may quote it.",
+      "After every call you get the transcript and the caller's name, number, address and problem by text or email, so nothing waits in a voicemail box. The agent reads only the safety instructions you approve, such as shutting off the main valve, and for a gas smell it tells the caller to leave the building and call the gas company or emergency services, then transfers the call. It does not talk callers through repairs and gives no price you have not set in advance. A sensible start is after-hours and overflow calls only, widening it once you have read a few weeks of transcripts."
+    ],
+    "measure": [
+      "Night and weekend calls answered, against the voicemails you had before",
+      "Calls sorted correctly into emergency and next-morning jobs",
+      "On-call transfers that reached the plumber on the first attempt",
+      "Booked jobs that fell inside your service area and job list"
+    ]
+  },
+  "hvac": {
+    "title": "Getting an HVAC phone line ready for the first cold snap",
+    "paras": [
+      "HVAC calls follow the weather. The first cold night of autumn and the first hot week of summer bring more calls in a day than the office can pick up, and many arrive after closing, when someone gets home to a house that will not heat or cool. Between those peaks the phone is quiet, which makes staffing for the peak expensive. The call that costs most is a no-heat or no-cool call that reaches voicemail, because the caller rings the next company on the list straight away.",
+      "Before kickoff you give us your service area, the brands and systems you work on, and how long a diagnostic, a tune-up and an install each block a technician. You set the rule for what counts as urgent: for example, no heat below a set outdoor temperature, or any call from a home with an elderly person, an infant or someone unwell. Tell us who is on call, how to reach them, your diagnostic fee if the agent may quote it, and how many emergency slots you hold back each day.",
+      "After every call you get the transcript and the caller's details by text or email. For a gas or burning smell or a carbon monoxide alarm, the agent tells the caller to leave the home and call the gas company or emergency services, using the wording you approve, then transfers the call. It does not diagnose a system over the phone or promise an arrival time you have not given it. Maintenance reminders and follow-ups on quotes are outbound calls, so you settle consent and call hours with your own counsel first. A sensible start is after-hours and overflow calls, adding daytime calls before the next season."
+    ],
+    "measure": [
+      "Calls answered on the busiest day of the month, against a normal day",
+      "No-heat and no-cool calls sorted correctly by your urgency rule",
+      "On-call transfers that reached the technician on the first attempt",
+      "Tune-ups booked without a call back from the office"
+    ]
+  },
   "home-services": {
     "title": "Before your service business puts an agent on the phone",
     "paras": [

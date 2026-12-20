@@ -1,55 +1,73 @@
-import { Phone, Calendar, Clock, MessageSquare, Users, Building } from 'lucide-react';
+import { Phone, Calendar, Clock, MessageSquare, UserCheck, Building } from 'lucide-react';
 import ServicePageLayout from '../components/service/ServicePageLayout';
 
 interface Props {
   onCtaClick: () => void;
 }
 
+// The managed-service page: for an owner who wants an AI receptionist set up and kept working for them.
+// Every capability and price here is already stated on /pricing, /faq or /about: change them together.
+const handles = [
+  { icon: Phone, title: 'Answering and routing', desc: 'Picks up on the first ring, works out what the caller needs and either handles it or puts the call through to the right person.' },
+  { icon: Calendar, title: 'Appointment booking', desc: 'Checks your calendar during the call, books, moves and cancels appointments, and sends the caller a confirmation. Works with Google Calendar, Calendly and Acuity.' },
+  { icon: MessageSquare, title: 'Messages you can read', desc: 'When nobody is free, it takes the caller’s name, number, reason and urgency and sends them to you by email, text or Slack, with the transcript.' },
+  { icon: Clock, title: 'After-hours and overflow', desc: 'Nights, weekends, holidays and the calls that arrive while your line is busy. It can take every call or only the hours you choose.' },
+  { icon: Building, title: 'Front desk questions', desc: 'Hours, location, services, parking and the prices you approve, answered from the information you give us.' },
+  { icon: UserCheck, title: 'A person when it matters', desc: 'You define what counts as urgent or sensitive. Those calls are transferred to your team with the conversation so far.' },
+];
+
+const compare: [string, string, string, string][] = [
+  ['Who sets it up', 'We do: call flows, wording, voice and connections', 'You do, from a dashboard', 'The service, from the script you write'],
+  ['Who fixes it when a call goes wrong', 'We do. Ongoing tuning is part of the monthly plan', 'You do', 'You update the script and brief the service'],
+  ['Books into your calendar during the call', 'Yes', 'Depends on the app and how you set it up', 'Some do; many take a message'],
+  ['Who answers', 'An AI agent, with hand-off to your team', 'An AI agent', 'A person'],
+  ['Price', '$297 a month plus $997 one-time setup', 'A lower monthly fee, usually no setup fee', 'Usually per minute or per call'],
+  ['Test before paying', 'A free test agent on your own calls for a week', 'Often a free trial', 'Varies'],
+];
+
+const questions = [
+  { q: 'Does it book the appointment, or only take a message?', a: 'It books. The agent checks your calendar during the call, takes the slot and sends the confirmation. Where it cannot write to a system directly, it sends the request to your team to confirm, and tells the caller so.' },
+  { q: 'Who fixes it when it gets a call wrong?', a: 'We do. After launch we read the transcripts with you, fix what the agent got wrong and update it when your services, hours or prices change. That tuning is part of your monthly plan, not an extra charge.' },
+  { q: 'Will callers know it is an AI?', a: 'Many will not notice from the voice alone. If a caller asks, the agent can say it is an AI assistant, and we recommend it does. You can talk to it yourself on the demo page before you speak to us.' },
+  { q: 'Do I keep my phone number?', a: 'Yes. The agent works on your existing numbers through number porting, SIP trunking or direct carrier integration. Your numbers stay yours.' },
+  { q: 'How long does setup take?', a: 'Most agents are live in two to four weeks from kickoff. Appointment booking alone can go live in under a week.' },
+  { q: 'What are the contract terms?', a: 'Prices are published on the pricing page. The term, billing and cancellation terms are in the written service agreement, which you read before you sign anything. You test a free agent first, and booking a consultation puts you under no obligation.' },
+  { q: 'What happens in a real emergency?', a: 'You define the emergencies. The agent recognises them from the questions you write, and connects the caller to your on-call person or reads the instructions you approved.' },
+];
+
 export default function AIReceptionist({ onCtaClick }: Props) {
   return (
     <ServicePageLayout
-      title="Never Miss Another Business Call With an AI Receptionist"
-      seoTitle="AI Receptionist: Never Miss a Business Call"
-      definition="An AI receptionist is an AI voice agent that answers your front desk phone. It greets callers, answers common questions, books and moves appointments in your calendar, takes messages and puts urgent calls through to the right person, day and night. Glitchtune builds it around your services, hours and booking rules, then keeps it running."
-      subtitle="A virtual receptionist that answers every call with warmth and professionalism, books appointments, handles inquiries, and routes calls, around the clock, without breaks or sick days."
-      metaDescription="Every missed call is a missed opportunity. An AI receptionist that answers, books, and routes -- instantly, professionally, and without lunch breaks."
-      heroKeyword="AI Receptionist"
+      title="AI receptionist service, set up and managed for you"
+      seoTitle="AI Receptionist Service: Set Up and Managed for You"
+      definition="An AI receptionist service answers your business phone with an AI agent that books appointments, takes messages and passes urgent calls to a person. With Glitchtune the service is managed: we set the agent up around your calls, connect your calendar and phone line, and keep it working after it goes live."
+      subtitle="For owners who want the phone answered and the appointment booked, without building or maintaining anything. You test a free agent on your own calls before you pay."
+      metaDescription="A managed AI receptionist service: we set it up, connect your calendar and keep it working. $297 a month plus $997 setup, after a free test on your own calls."
+      heroKeyword="AI Receptionist Service"
       onCtaClick={onCtaClick}
     >
-      {/* Introduction */}
       <section className="mb-20">
         <h2 className="text-white text-3xl md:text-4xl mb-6" data-d="">
-          Your front desk, reimagined
+          Who this service is for
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            The receptionist is often the first human touchpoint for your business. They set the tone, create first impressions, and determine whether a caller becomes a customer or hangs up in frustration. But traditional reception has inherent limitations: lunch breaks, after-hours calls, high turnover, and the physical impossibility of handling multiple calls simultaneously.
+            Most owners who come to us are replacing something. A human answering service that takes messages but cannot book. A self-serve AI app that worked in the trial and that nobody has had time to keep up to date. Or voicemail, after a weekend of missed calls showed what it costs.
           </p>
           <p>
-            Glitchtune's AI receptionist eliminates every one of these constraints. It answers every call on the first ring, at 3 AM, during lunch rush, on holidays, with the same warm, professional demeanor your brand demands. It books appointments directly into your calendar system, answers common questions from your knowledge base, captures detailed messages, and routes urgent calls to the right team member.
-          </p>
-          <p>
-            For medical offices, dental practices, law firms, salons, and service businesses of all sizes, an AI receptionist means zero missed calls, zero hold times, and a dramatically better first impression. Your human staff is freed to focus on in-person interactions and complex tasks that require physical presence.
+            If you want to build and tune an agent yourself, a self-serve app costs less each month, and our <a className="text-amber underline underline-offset-4 decoration-amber/30" href="/compare/build-vs-buy-ai-receptionist">build or buy comparison</a> shows the numbers. If nearly every call you get needs human judgement, a <a className="text-amber underline underline-offset-4 decoration-amber/30" href="/compare/ai-receptionist-vs-answering-service">human answering service</a> is the better fit. This service is for the business in between: plenty of routine calls, a calendar to book into, and nobody with spare hours to run the phone system.
           </p>
         </div>
       </section>
 
-      {/* Core Functions */}
       <section className="mb-20">
         <h2 className="text-white text-3xl md:text-4xl mb-10" data-d="">
           What your AI receptionist handles
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {[
-            { icon: Phone, title: 'Call Answering & Routing', desc: 'Greets callers by name when recognized, understands their needs through natural conversation, and routes to the appropriate person or department. Handles overflow during busy periods.' },
-            { icon: Calendar, title: 'Appointment Scheduling', desc: 'Integrates with Google Calendar, Calendly, Acuity, and custom scheduling systems. Checks availability in real time, books appointments, sends confirmations, and manages rescheduling and cancellations.' },
-            { icon: MessageSquare, title: 'Message Taking', desc: 'When team members are unavailable, captures detailed messages with caller name, contact info, reason for calling, and urgency level. Delivers via email, SMS, or Slack based on your preferences.' },
-            { icon: Clock, title: 'After-Hours Coverage', desc: 'Provides full reception service outside business hours. Handles emergencies according to your protocols, books next-day appointments, and ensures nothing slips through the cracks overnight.' },
-            { icon: Users, title: 'Multi-Location Support', desc: 'A single AI receptionist can serve multiple locations, each with its own greeting, team roster, service menu, and scheduling rules. Perfect for multi-office practices and franchise operations.' },
-            { icon: Building, title: 'FAQ & Information', desc: 'Answers questions about hours, location, services, pricing, insurance acceptance, parking, and any other information in your knowledge base: without putting callers on hold.' },
-          ].map((item) => (
+          {handles.map((item) => (
             <div key={item.title} className="bg-night-1 border border-line rounded-none p-6 hover:border-amber/30 transition-colors">
-              <item.icon size={24} className="text-amber mb-4" />
+              <item.icon size={24} className="text-amber mb-4" aria-hidden="true" />
               <h3 className="text-white text-lg font-semibold mb-2">{item.title}</h3>
               <p className="text-ink-2 text-sm leading-relaxed">{item.desc}</p>
             </div>
@@ -57,62 +75,98 @@ export default function AIReceptionist({ onCtaClick }: Props) {
         </div>
       </section>
 
-      {/* Industries Best Fit */}
       <section className="mb-20">
         <h2 className="text-white text-3xl md:text-4xl mb-6" data-d="">
-          Built for appointment-driven businesses
+          What &ldquo;managed&rdquo; means
         </h2>
-        <div className="text-ink-2 text-base leading-relaxed space-y-4 mb-10">
-          <p>
-            <strong className="text-white">Medical & dental offices:</strong> Careful handling of patient information, insurance verification questions, appointment preparation instructions, and emergency triage protocols. Reminder calls the day before, with an easy way to move the visit.
-          </p>
-          <p>
-            <strong className="text-white">Law firms:</strong> Professional intake screening, conflict checks, urgency assessment, and routing to the right attorney or paralegal. Captures case details accurately for follow-up.
-          </p>
-          <p>
-            <strong className="text-white">Salons and spas:</strong> Service selection assistance, stylist/therapist matching, wait-list management, and upselling opportunities. Handles same-day booking rushes without dropping calls.
-          </p>
-          <p>
-            <strong className="text-white">Home services:</strong> Captures job details, provides estimates based on your pricing matrix, schedules service windows, and sends technician assignments. Converts emergency calls into immediate dispatches.
-          </p>
-          <p>
-            <strong className="text-white">Real estate offices:</strong> Qualifies buyer inquiries, schedules viewings, provides property information from listings, and routes hot leads to available agents in real time.
-          </p>
-        </div>
+        <p className="text-ink-2 text-base leading-relaxed mb-8">
+          Setup is the part most owners never get to. We do it once, with you, and then keep the agent accurate as your business changes.
+        </p>
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-line border border-line mb-8">
+          {[
+            ['Call mapping', 'Your call types, questions, answers and hand-off rules, written down with you.'],
+            ['Connections', 'Your calendar, CRM and phone line, connected and checked.'],
+            ['Voice and wording', 'A voice and greeting that fit your business.'],
+            ['Test calls', 'Real test calls, awkward ones included, before a customer hears it.'],
+            ['Running it', 'Transcripts read with you, mistakes fixed, changes made when your hours or prices change.'],
+          ].map(([title, text], i) => (
+            <li key={title} className="bg-night-1 p-5">
+              <span className="text-amber text-xs font-semibold tabular-nums" aria-hidden="true">{`0${i + 1}`}</span>
+              <h3 className="text-white text-base font-semibold mt-3 mb-2">{title}</h3>
+              <p className="text-ink-2 text-sm leading-relaxed">{text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="text-ink-2 text-base leading-relaxed">
+          The first four steps are the one-time setup. The fifth is what the monthly plan pays for, along with your included minutes and hosting. The full process, step by step, is on <a className="text-amber underline underline-offset-4 decoration-amber/30" href="/how-it-works">how an agent goes live</a>.
+        </p>
       </section>
 
-      {/* Results */}
+      <section className="mb-20">
+        <h2 className="text-white text-3xl md:text-4xl mb-6" data-d="">
+          Managed service, self-serve app or answering service
+        </h2>
+        <div className="overflow-x-auto border border-line" tabIndex={0} role="region" aria-label="Three ways to get the phone answered, compared">
+          <table className="w-full text-left text-sm min-w-[640px]">
+            <thead className="bg-night-1">
+              <tr>
+                <th scope="col" className="p-3 text-ink-3 font-medium"></th>
+                <th scope="col" className="p-3 text-amber font-semibold">Glitchtune managed service</th>
+                <th scope="col" className="p-3 text-white font-semibold">Self-serve AI app</th>
+                <th scope="col" className="p-3 text-white font-semibold">Human answering service</th>
+              </tr>
+            </thead>
+            <tbody>
+              {compare.map(([row, us, app, human]) => (
+                <tr key={row} className="border-t border-line">
+                  <th scope="row" className="p-3 text-white font-medium align-top">{row}</th>
+                  <td className="p-3 text-ink-2 align-top">{us}</td>
+                  <td className="p-3 text-ink-2 align-top">{app}</td>
+                  <td className="p-3 text-ink-2 align-top">{human}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-ink-3 text-sm mt-3">
+          The other two columns describe the category, not one vendor. Dated prices for named services are in our <a className="text-amber underline underline-offset-4 decoration-amber/30" href="/ai-receptionist-cost">AI receptionist cost guide</a>.
+        </p>
+      </section>
+
       <section className="mb-20">
         <h2 className="text-white text-3xl md:text-4xl mb-10" data-d="">
-          What it covers and what it costs
+          What it costs
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { metric: 'Every', label: 'Call picked up', desc: 'Several callers at once are answered together, so nobody waits in a queue or reaches voicemail.' },
-            { metric: '24/7', label: 'Always on', desc: 'Nights, weekends and holidays at the same price as office hours.' },
-            { metric: '$297', label: 'A month to start', desc: 'Starter plan with 1,000 minutes, plus a one-time $997 setup. Compare it with what your missed calls cost.' },
+            { metric: '$297', label: 'A month', desc: 'Starter plan: 1,000 minutes, hosting and ongoing tuning. Extra minutes are $0.42 each.' },
+            { metric: '$997', label: 'One-time setup', desc: 'Paid once, only after you have tested a free agent on real calls and decided to go ahead.' },
+            { metric: '$4,561', label: 'First year, Starter', desc: 'Twelve months at $297 plus the $997 setup, if you stay within the included minutes.' },
           ].map((item) => (
             <div key={item.label} className="bg-night-1 border border-line rounded-none p-6 text-center">
               <span className="text-amber text-4xl font-black block mb-2">{item.metric}</span>
               <span className="text-white text-sm font-semibold block mb-2">{item.label}</span>
-              <span className="text-ink-3 text-xs">{item.desc}</span>
+              <span className="text-ink-2 text-xs leading-relaxed">{item.desc}</span>
             </div>
           ))}
         </div>
+        <p className="text-ink-2 text-base leading-relaxed mt-8">
+          Every plan and per-minute rate is on the <a className="text-amber underline underline-offset-4 decoration-amber/30" href="/pricing">pricing page</a>. To see what your unanswered calls are worth against that, use the <a className="text-amber underline underline-offset-4 decoration-amber/30" href="/tools/missed-call-calculator">missed call calculator</a>.
+        </p>
       </section>
 
-      {/* How It Sounds */}
       <section className="mb-20">
-        <h2 className="text-white text-3xl md:text-4xl mb-6" data-d="">
-          How it sounds in practice
+        <h2 className="text-white text-3xl md:text-4xl mb-3" data-d="">
+          How a call sounds
         </h2>
+        <p className="text-ink-3 text-sm mb-6">Scripted example, not a recording of a real call. To hear the voice, <a className="text-amber underline underline-offset-4 decoration-amber/30" href="/demo">talk to the demo agent</a>.</p>
         <div className="bg-night-1 border border-line rounded-none p-6 md:p-8 space-y-4">
           {[
-            { role: 'AI', text: 'Good morning, Westside Dental, this is Sarah. How can I help you today?' },
+            { role: 'AI', text: 'Good morning, Westside Dental. How can I help you today?' },
             { role: 'Caller', text: 'Hi, I need to schedule a cleaning. Preferably sometime next week.' },
-            { role: 'AI', text: 'I\'d be happy to help with that. I have openings on Tuesday at 10 AM or Thursday at 2 PM. Do either of those work for you?' },
+            { role: 'AI', text: 'I can help with that. I have Tuesday at 10 AM or Thursday at 2 PM. Does either work for you?' },
             { role: 'Caller', text: 'Thursday afternoon is perfect.' },
-            { role: 'AI', text: 'Great, I\'ve booked you for Thursday at 2 PM with Dr. Martinez. You\'ll receive a confirmation text shortly. Is there anything else I can help with?' },
+            { role: 'AI', text: 'You are booked for Thursday at 2 PM with Dr. Martinez. A confirmation text is on its way. Is there anything else I can help with?' },
           ].map((msg, i) => (
             <div key={i} className={`flex ${msg.role === 'Caller' ? 'justify-end' : 'justify-start'}`}>
               <div className={`max-w-[80%] px-4 py-3 rounded-none text-sm ${
@@ -130,18 +184,12 @@ export default function AIReceptionist({ onCtaClick }: Props) {
         </div>
       </section>
 
-      {/* FAQ */}
       <section className="mb-20">
         <h2 className="text-white text-3xl md:text-4xl mb-8" data-d="">
-          Common questions
+          Questions owners ask before they sign
         </h2>
         <div className="space-y-6">
-          {[
-            { q: 'Will callers know it\'s an AI?', a: 'Many will not notice: the voice uses natural pacing and intonation. If a caller asks, the agent can say it is an AI assistant, and we recommend it does. You can hear the voice for yourself in the demo on our homepage.' },
-            { q: 'Can it handle complex scheduling rules?', a: 'Yes, provider availability, service duration, buffer times, equipment requirements, insurance pre-authorization, and multi-step appointments are all supported. The AI respects every constraint in your calendar system.' },
-            { q: 'What happens during a true emergency?', a: 'You define emergency protocols. The AI recognizes urgency keywords and situations, immediately connects to your on-call staff, or provides emergency instructions, whatever your business requires.' },
-            { q: 'How quickly can we go live?', a: 'Most agents are live in two to four weeks, and appointment booking alone can go live in under a week. We configure your greeting, import your team roster, connect your calendar, and train the AI on your specific services and FAQ. No hardware installation required.' },
-          ].map((item) => (
+          {questions.map((item) => (
             <div key={item.q} className="border-b border-line pb-5">
               <h3 className="text-white text-base font-semibold mb-2">{item.q}</h3>
               <p className="text-ink-2 text-sm leading-relaxed">{item.a}</p>

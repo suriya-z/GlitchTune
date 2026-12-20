@@ -5,18 +5,19 @@ interface Props {
 }
 
 const features = [
-  { name: 'Availability', glitchtune: '24/7/365', competitor: 'Business hours or limited after-hours' },
+  { name: 'Availability', glitchtune: '24/7/365', competitor: '24/7 at the larger services; check smaller ones' },
   { name: 'Answer Speed', glitchtune: 'First ring', competitor: 'Depends on how busy the operators are' },
-  { name: 'Cost per Month', glitchtune: 'From $297 a month plus $997 setup, 1,000 minutes included', competitor: 'Varies; usually per minute or per message' },
+  { name: 'Cost per Month', glitchtune: 'From $297 a month plus $997 setup, 1,000 minutes included', competitor: 'Published plans from $99 for 50 minutes to about $1,500 for 1,000 minutes' },
   { name: 'Call Capacity', glitchtune: 'Many calls at once', competitor: 'Limited by operators on shift' },
-  { name: 'Appointment Booking', glitchtune: 'Real-time calendar sync', competitor: 'Manual entry, delays' },
+  { name: 'Appointment Booking', glitchtune: 'Real-time calendar sync', competitor: 'Some book into your calendar; some charge per booking' },
   { name: 'Caller Context', glitchtune: 'Instant CRM lookup', competitor: 'Script-only, no history' },
-  { name: 'Language Support', glitchtune: 'English; more on the Custom plan', competitor: 'English + 1 (if available)' },
+  { name: 'Language Support', glitchtune: 'English; more on the Custom plan', competitor: 'Often English and Spanish' },
   { name: 'Customization', glitchtune: 'Fully branded voice & logic', competitor: 'Your script, read by an operator' },
   { name: 'Message Capture', glitchtune: 'Word-for-word transcript', competitor: 'Operator notes' },
   { name: 'Empathy and judgement', glitchtune: 'Follows the rules you set, then hands off', competitor: 'A real person on every call' },
   { name: 'Transfer with Context', glitchtune: 'Full conversation summary', competitor: 'Message or warm transfer' },
   { name: 'Holiday/Sick Coverage', glitchtune: 'Automatic, no gaps', competitor: 'Depends on the service’s staffing' },
+  { name: 'Setup', glitchtune: '$997 once, after a free test agent', competitor: 'Usually no setup fee' },
   { name: 'Intake Forms', glitchtune: 'Dynamic, adaptive questions', competitor: 'Static script' },
 ];
 
@@ -35,8 +36,9 @@ export default function CompareReceptionistVsAnsweringService({ onCtaClick }: Pr
   return (
     <ComparisonPageLayout
       title="AI Receptionist vs Answering Service: Which Fits Your Business"
-      seoTitle="AI Receptionist vs Answering Service"
-      subtitle="What an AI receptionist does better, where a human answering service is still the better fit, and how the costs compare."
+      seoTitle="AI Receptionist vs Answering Service: Cost and Fit"
+      description="An AI receptionist against a human answering service: what each handles, published prices for both read on 20 December 2026, and when a person is the better fit."
+      subtitle="What an AI receptionist does better, where a human answering service is still the better fit, and how the published prices compare."
       heroKeyword="Comparison"
       competitorName="Answering Service"
       features={features}
@@ -101,7 +103,21 @@ export default function CompareReceptionistVsAnsweringService({ onCtaClick }: Pr
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            Answering services price in different ways: per minute, per call or per message, sometimes with extra charges for after-hours, other languages or booking. Prices vary a lot between services, so compare quotes for your own call volume.
+            Answering services price by the minute or by the call. On 20 December 2026 their own pricing pages showed:
+          </p>
+          <ul className="list-disc pl-6 space-y-2">
+            <li>
+              <a className="text-amber underline underline-offset-4 decoration-amber/30" href="https://www.patlive.com/pricing/" rel="noopener">PATLive</a>: $99 a month for 50 minutes, $349 for 200 and $1,499 for 1,000, with extra minutes at $1.69 to $2.29.
+            </li>
+            <li>
+              <a className="text-amber underline underline-offset-4 decoration-amber/30" href="https://www.ruby.com/plans-and-pricing/" rel="noopener">Ruby</a>: about $250 for 50 minutes, $720 to $740 for 200 and $1,725 to $1,770 for 500. Its overage rate is not published.
+            </li>
+            <li>
+              <a className="text-amber underline underline-offset-4 decoration-amber/30" href="https://smith.ai/pricing/receptionists" rel="noopener">Smith.ai Virtual Receptionists</a>: $300 a month for 30 calls, $810 for 90 and $2,100 for 300, with appointment booking at $1.50 a call.
+            </li>
+          </ul>
+          <p>
+            All three answer around the clock at those prices. Prices change, so check each page before you decide. Our pages on <a className="text-amber underline underline-offset-4 decoration-amber/30" href="/alternatives/ruby-receptionists">Ruby</a> and <a className="text-amber underline underline-offset-4 decoration-amber/30" href="/alternatives/smith-ai">Smith.ai</a> go through their terms, and the <a className="text-amber underline underline-offset-4 decoration-amber/30" href="/ai-receptionist-cost">AI receptionist cost guide</a> sets every option side by side.
           </p>
           <p>
             Glitchtune's AI receptionist starts at $297 a month with 1,000 minutes included, plus a one-time $997 setup fee. Extra minutes cost $0.42 on Starter, $0.28 on Growth and $0.19 on Scale. After-hours coverage and appointment booking come with every plan, CRM sync comes with Growth and above, and additional languages are available on the Custom plan.
@@ -141,7 +157,7 @@ export default function CompareReceptionistVsAnsweringService({ onCtaClick }: Pr
 
       <section className="mb-20">
         <h2 className="text-white text-3xl md:text-4xl mb-6" data-d="">
-          Perfect for these businesses
+          Where an AI receptionist tends to fit
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {[

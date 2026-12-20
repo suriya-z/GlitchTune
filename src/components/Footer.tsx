@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ArrowRight, ArrowUp, Mail, Phone } from 'lucide-react';
-import { resourceLinks, serviceLinks } from './SiteNav';
+import { compareLinks, serviceLinks } from '../data/navLinks';
 import { track } from '../lib/analytics';
 
 type Stop = { href: string; label: string; here?: boolean };
@@ -13,17 +13,23 @@ type Stop = { href: string; label: string; here?: boolean };
 function Footer() {
   // /pricing/ is served the /pricing page: compare without the trailing slash, as the prerendered HTML does
   const pathname = useLocation().pathname.replace(/(.)\/+$/, '$1');
-  const home = pathname === '/' || pathname === '/index.html';
-  const at = (id: string) => (home ? `#${id}` : `/#${id}`);
   const page = (s: { path: string; label: string }): Stop => ({ href: s.path, label: s.label, here: pathname === s.path });
-  const blog = resourceLinks.filter((s) => s.path === '/blog');
 
   const groups: { name: string; stops: Stop[] }[] = [
     { name: 'Services', stops: serviceLinks.map(page) },
-    { name: 'Resources', stops: resourceLinks.filter((s) => s.path !== '/blog').map(page) },
+    { name: 'Cost and comparisons', stops: compareLinks.map(page) },
     {
       name: 'Company',
-      stops: [{ path: '/solutions', label: 'Solutions' }, { path: '/pricing', label: 'Pricing' }, ...blog, { path: '/about', label: 'About' }, { path: '/security', label: 'Security' }].map(page),
+      stops: [
+        { path: '/solutions', label: 'Solutions' },
+        { path: '/pricing', label: 'Pricing' },
+        { path: '/how-it-works', label: 'How setup works' },
+        { path: '/tools/missed-call-calculator', label: 'Missed call calculator' },
+        { path: '/faq', label: 'FAQ' },
+        { path: '/blog', label: 'Blog' },
+        { path: '/about', label: 'About' },
+        { path: '/security', label: 'Security' },
+      ].map(page),
     },
   ];
 
@@ -33,7 +39,7 @@ function Footer() {
         <div className="foot__lead">
           <h2 className="foot__head">Let&rsquo;s automate your voice.</h2>
           <p className="foot__pitch">
-            AI voice agents that answer your calls, qualify leads and book appointments, around the clock.
+            An AI receptionist service that answers your calls, books appointments and follows up on leads, around the clock.
           </p>
           <ul className="foot__reach">
             <li>
@@ -49,8 +55,8 @@ function Footer() {
               </a>
             </li>
           </ul>
-          <a className="foot__cta" href={at('booking')}>
-            Book an intro call
+          <a className="foot__cta" href="/free-test-agent">
+            Get a free test agent
             <ArrowRight aria-hidden="true" />
           </a>
         </div>
@@ -69,9 +75,9 @@ function Footer() {
                 ))}
               </ul>
               {group.name === 'Company' && (
-                <a className="foot__demo" href={at('voice')}>
+                <a className="foot__demo" href="/demo">
                   <Phone aria-hidden="true" />
-                  Try the voice demo
+                  Hear the agent
                 </a>
               )}
             </div>

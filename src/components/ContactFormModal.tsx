@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, Send, Loader2, CheckCircle, Headphones, Globe, ShoppingCart, Heart, Gamepad2, Hotel, Users, Truck } from 'lucide-react';
+import { X, Send, Loader2, CheckCircle } from 'lucide-react';
 import { insertRow } from '../lib/supabase';
 import { track } from '../lib/analytics';
 
@@ -8,23 +8,25 @@ interface ContactFormModalProps {
   onClose: () => void;
 }
 
-const useCaseOptions = [
-  { value: 'customer-service', label: 'Customer Service', icon: Headphones },
-  { value: 'sales', label: 'Sales & Outreach', icon: ShoppingCart },
-  { value: 'healthcare', label: 'Healthcare', icon: Heart },
-  { value: 'gaming', label: 'Gaming NPCs', icon: Gamepad2 },
-  { value: 'hospitality', label: 'Hospitality', icon: Hotel },
-  { value: 'localization', label: 'Localization', icon: Globe },
-  { value: 'recruiting', label: 'Recruiting', icon: Users },
-  { value: 'logistics', label: 'Logistics', icon: Truck },
+// The request for a free test agent. The answers that qualify a lead (trade, what answers the phone today, how
+// they found us) travel in the message column, so the leads table needs no new columns.
+const trades = [
+  'Plumbing',
+  'HVAC',
+  'Electrical or other home services',
+  'Law firm',
+  'Real estate or property management',
+  'Dental or medical practice',
+  'Auto repair',
+  'Other',
 ];
 
-const companySizes = [
-  '1-10 employees',
-  '11-50 employees',
-  '51-200 employees',
-  '201-1000 employees',
-  '1000+ employees',
+const answeredBy = [
+  'Voicemail',
+  'Me or my staff, when we can',
+  'A human answering service',
+  'Another AI tool',
+  'Nobody after hours',
 ];
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error';
@@ -34,8 +36,9 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [companyName, setCompanyName] = useState('');
-  const [companySize, setCompanySize] = useState('');
-  const [useCase, setUseCase] = useState('');
+  const [trade, setTrade] = useState('');
+  const [today, setToday] = useState('');
+  const [heard, setHeard] = useState('');
   const [message, setMessage] = useState('');
   const [formState, setFormState] = useState<FormState>('idle');
 
@@ -53,8 +56,9 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
     setEmail('');
     setPhone('');
     setCompanyName('');
-    setCompanySize('');
-    setUseCase('');
+    setTrade('');
+    setToday('');
+    setHeard('');
     setMessage('');
     setFormState('idle');
   };
@@ -71,14 +75,24 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
 
     setFormState('submitting');
 
+    const page = window.location.pathname;
+    const details = [
+      'Request: free test agent',
+      trade && `Trade: ${trade}`,
+      today && `Calls answered today by: ${today}`,
+      heard.trim() && `Heard about us: ${heard.trim()}`,
+      `Page: ${page}`,
+      message.trim() && `Notes: ${message.trim()}`,
+    ].filter(Boolean);
+
     const { error } = await insertRow('leads', {
       full_name: fullName.trim(),
       email: email.trim(),
       phone: phone.trim() || null,
       company_name: companyName.trim(),
-      company_size: companySize || null,
-      use_case: useCase || null,
-      message: message.trim() || null,
+      company_size: null,
+      use_case: null,
+      message: details.join('\n'),
     });
 
     if (error) {
@@ -86,7 +100,7 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
       setTimeout(() => setFormState('idle'), 3000);
     } else {
       setFormState('success');
-      track('generate_lead', { form: 'contact' });
+      track('generate_lead', { form: 'test_agent', page, trade: trade || 'not given' });
     }
   };
 
@@ -100,13 +114,14 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
         <div className="sticky top-0 z-10 bg-night-0 border-b border-line px-6 py-5 flex items-center justify-between">
           <div>
             <h2 className="text-white text-xl font-semibold">
-              Let's talk
+              Get a free test agent
             </h2>
-            <p className="text-ink-2 text-sm mt-0.5">Tell us about your project</p>
+            <p className="text-ink-2 text-sm mt-0.5">Built for your calls. You pay nothing until you decide to go ahead.</p>
           </div>
           <button
             onClick={handleClose}
-            className="w-9 h-9 rounded-full bg-night-1 border border-line flex items-center justify-center text-ink-2 hover:text-white hover:border-moon-dim transition-all"
+            aria-label="Close"
+            className="w-11 h-11 rounded-full bg-night-1 border border-line flex items-center justify-center text-ink-2 hover:text-white hover:border-moon-dim transition-all"
           >
             <X size={16} />
           </button>
@@ -119,7 +134,7 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
             </div>
             <h3 className="text-white text-xl font-semibold mb-2">We'll be in touch</h3>
             <p className="text-ink-2 text-sm max-w-sm leading-relaxed">
-              Our team will review your details and reach out within 24 hours to discuss how GlitchTune can help.
+              We will review your details and reach out within 24 hours to set up a short call about your phone line. Your test agent is built after that call.
             </p>
             <button
               onClick={handleClose}
@@ -174,71 +189,79 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
               </div>
               <div>
                 <label className="block text-ink-2 text-xs font-medium mb-1.5 uppercase tracking-wider">
-                  Company *
+                  Business *
                 </label>
                 <input
                   type="text"
                   required
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
-                  placeholder="Acme Inc."
+                  placeholder="Your business name"
                   className="w-full bg-night-1 border border-line rounded-none px-4 py-3 text-white text-sm placeholder-ink-3 outline-none focus:border-amber transition-colors"
                 />
               </div>
             </div>
 
-            <div>
-              <label className="block text-ink-2 text-xs font-medium mb-1.5 uppercase tracking-wider">
-                Company Size
-              </label>
-              <select
-                value={companySize}
-                onChange={(e) => setCompanySize(e.target.value)}
-                className="w-full bg-night-1 border border-line rounded-none px-4 py-3 text-white text-sm outline-none focus:border-amber transition-colors appearance-none"
-                style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center' }}
-              >
-                <option value="" className="bg-night-1">Select size...</option>
-                {companySizes.map((size) => (
-                  <option key={size} value={size} className="bg-night-1">{size}</option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-ink-2 text-xs font-medium mb-2.5 uppercase tracking-wider">
-                Use Case
-              </label>
-              <div className="grid grid-cols-2 gap-2">
-                {useCaseOptions.map((uc) => {
-                  const Icon = uc.icon;
-                  const isSelected = useCase === uc.value;
-                  return (
-                    <button
-                      key={uc.value}
-                      type="button"
-                      onClick={() => setUseCase(isSelected ? '' : uc.value)}
-                      className={`flex items-center gap-2 px-3 py-2.5 rounded-none border text-sm text-left transition-all ${
-                        isSelected
-                          ? 'border-amber/50 bg-amber/8 text-white'
-                          : 'border-line bg-night-1 text-ink-2 hover:border-moon-dim hover:text-white'
-                      }`}
-                    >
-                      <Icon size={14} className={isSelected ? 'text-amber' : 'text-ink-3'} />
-                      {uc.label}
-                    </button>
-                  );
-                })}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="ta-trade" className="block text-ink-2 text-xs font-medium mb-1.5 uppercase tracking-wider">
+                  Your trade
+                </label>
+                <select
+                  id="ta-trade"
+                  value={trade}
+                  onChange={(e) => setTrade(e.target.value)}
+                  className="w-full bg-night-1 border border-line rounded-none px-4 py-3 text-white text-sm outline-none focus:border-amber transition-colors appearance-none"
+                  style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center' }}
+                >
+                  <option value="" className="bg-night-1">Select...</option>
+                  {trades.map((t) => (
+                    <option key={t} value={t} className="bg-night-1">{t}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="ta-today" className="block text-ink-2 text-xs font-medium mb-1.5 uppercase tracking-wider">
+                  Who answers your calls today
+                </label>
+                <select
+                  id="ta-today"
+                  value={today}
+                  onChange={(e) => setToday(e.target.value)}
+                  className="w-full bg-night-1 border border-line rounded-none px-4 py-3 text-white text-sm outline-none focus:border-amber transition-colors appearance-none"
+                  style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center' }}
+                >
+                  <option value="" className="bg-night-1">Select...</option>
+                  {answeredBy.map((t) => (
+                    <option key={t} value={t} className="bg-night-1">{t}</option>
+                  ))}
+                </select>
               </div>
             </div>
 
             <div>
-              <label className="block text-ink-2 text-xs font-medium mb-1.5 uppercase tracking-wider">
-                Tell us more
+              <label htmlFor="ta-heard" className="block text-ink-2 text-xs font-medium mb-1.5 uppercase tracking-wider">
+                How did you hear about us
+              </label>
+              <input
+                id="ta-heard"
+                type="text"
+                value={heard}
+                onChange={(e) => setHeard(e.target.value)}
+                placeholder="Google, ChatGPT, YouTube, a friend..."
+                className="w-full bg-night-1 border border-line rounded-none px-4 py-3 text-white text-sm placeholder-ink-3 outline-none focus:border-amber transition-colors"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="ta-notes" className="block text-ink-2 text-xs font-medium mb-1.5 uppercase tracking-wider">
+                Which calls should the agent take
               </label>
               <textarea
+                id="ta-notes"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="What are you looking to build? Any specific requirements?"
+                placeholder="For example: after-hours calls, new job bookings, overflow when the line is busy."
                 rows={3}
                 className="w-full bg-night-1 border border-line rounded-none px-4 py-3 text-white text-sm placeholder-ink-3 outline-none focus:border-amber transition-colors resize-none"
               />
@@ -261,7 +284,7 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
               ) : (
                 <>
                   <Send size={14} />
-                  Get in Touch
+                  Request my free test agent
                 </>
               )}
             </button>

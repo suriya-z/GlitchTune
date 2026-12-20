@@ -23,7 +23,8 @@ export function Engine() {
     const onClick = async (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element).closest?.('a');
-      if (!a || !a.href || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      // data-own-click: a link whose click the page handles itself (the nav button that opens the request form)
+      if (!a || !a.href || (a.target && a.target !== '_self') || a.hasAttribute('download') || a.hasAttribute('data-own-click')) return;
       const url = new URL(a.href, window.location.href);
       if (url.origin !== window.location.origin) return;
       if (/\.[a-z0-9]+$/i.test(url.pathname)) return; // a file, not a page

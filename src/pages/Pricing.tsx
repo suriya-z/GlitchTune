@@ -120,10 +120,10 @@ export default function Pricing({ onCtaClick }: PricingProps) {
   return (
     <div className="pt-12 bg-night-0 min-h-screen">
       <SEOHead
-        title="AI Voice Agent Pricing & Plans | Glitchtune"
-        description="AI voice agent plans from $297 a month with minutes included, plus a one-time setup from $997, paid only after you test a free agent. See which plan fits."
+        title="Pricing and Plans: AI Receptionist and Voice Agents | Glitchtune"
+        description="Managed AI receptionist and voice agent plans from $297 a month with minutes included, plus a one-time setup from $997, paid only after a free test agent."
         canonical={canonicalUrl}
-        ogTitle="AI voice agent pricing: from $297 a month plus $997 setup"
+        ogTitle="AI receptionist and voice agent pricing: from $297 a month plus $997 setup"
         ogDescription="Plans from $297 a month with minutes included, plus a one-time setup from $997. Test a free agent on real calls before you pay for setup or a plan."
       />
 
@@ -139,10 +139,10 @@ export default function Pricing({ onCtaClick }: PricingProps) {
             className="text-white text-4xl md:text-5xl lg:text-6xl leading-[1.1] mb-6"
             data-d=""
           >
-            AI voice agent pricing: from $297 a month, plus $997 setup
+            AI receptionist and voice agent pricing: from $297 a month, plus $997 setup
           </h1>
           <p className="text-ink-2 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-4">
-            Human-like AI voice agents that never sleep, never complain, and never inflate your budget.
+            Published prices for a managed service: we build the agent, connect it and keep it working. You test a free agent on real calls before you pay for setup or a plan.
           </p>
           <p className="text-ink-3 text-base leading-relaxed max-w-2xl mx-auto mb-10">
             Tell us your call volume and the calculator shows the plan that costs you least, overage included.
@@ -162,10 +162,10 @@ export default function Pricing({ onCtaClick }: PricingProps) {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8">
             <h2 className="text-white text-3xl md:text-4xl mb-3" data-d="">
-              Call Volume Calculator: Find Your Perfect Glitch
+              Call volume calculator: find the plan that costs you least
             </h2>
             <p className="text-ink-2 text-base md:text-lg">
-              Drag the slider. Watch the magic. No sales call required to know your number.
+              Set the slider to your monthly call minutes. No sales call needed to know your number.
             </p>
           </div>
 
@@ -271,7 +271,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
             )}
           </div>
           <p className="text-center text-ink-3 text-sm mt-4">
-            Most businesses stay under their included minutes, and we tell you before a busy month takes you over.
+            We tell you before a busy month takes you over your included minutes.
           </p>
         </div>
       </section>
@@ -300,7 +300,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
               >
                 {plan.featured && (
                   <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber text-black text-[10px] tracking-[0.15em] uppercase font-bold px-3 py-1 rounded-full">
-                    Most Popular
+                    Recommended
                   </span>
                 )}
                 <h3 className="text-white text-2xl mb-1" data-d="">
@@ -416,7 +416,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
             {[
               { icon: ShieldCheck, text: 'Transparent minutes. No \u201csurprise\u201d bills.' },
               { icon: Sparkles, text: 'We get paid more when you succeed: a monthly plan, plus overage only when you grow.' },
-              { icon: Gauge, text: 'Every agent is tuned like a Formula 1 car. Shorter calls mean lower cost for you.' },
+              { icon: Gauge, text: 'We tune every agent to keep calls short, and shorter calls cost you less.' },
               { icon: Check, text: 'The setup fee is paid once. Ongoing tuning is part of your monthly plan.' },
             ].map((item, i) => (
               <div key={i} className="flex items-start gap-4 bg-night-0 border border-line rounded-none p-5">
@@ -467,6 +467,34 @@ export default function Pricing({ onCtaClick }: PricingProps) {
         </div>
       </section>
 
+      {/* The billing questions buyers ask. Each answer repeats what this page, the FAQ or the terms already state. */}
+      <section id="billing" className="px-6 md:px-12 py-16 border-t border-line">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-white text-2xl md:text-3xl mb-8 text-center" data-d="">
+            Billing questions, answered up front
+          </h2>
+          <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+            {[
+              ['Is there a setup fee?', 'Yes, and it is published: $997 on Starter, $2,497 on Growth and $4,997 on Scale. You pay it once, only after you have tested a free agent and decided to go ahead.'],
+              ['What does a first year cost?', 'On Starter, twelve months at $297 plus the $997 setup is $4,561, if you stay within 1,000 minutes a month.'],
+              ['What if I go over my minutes?', 'Extra minutes are billed at your plan\u2019s published rate: $0.42 on Starter, $0.28 on Growth and $0.19 on Scale. We tell you before a busy month takes you over.'],
+              ['Is there a contract?', 'The term, billing and cancellation terms are set out in a written service agreement, which you read before you sign anything. Ask for it on the first call.'],
+              ['Who keeps the phone number?', 'You do. The agent works on your existing numbers, and they stay yours.'],
+              ['What if the test agent does not fit?', 'Then you owe nothing. The setup fee and the plan start only if you decide to go ahead.'],
+            ].map(([q, a]) => (
+              <div key={q}>
+                <dt className="text-white text-base font-semibold mb-2">{q}</dt>
+                <dd className="text-ink-2 text-sm leading-relaxed">{a}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-ink-2 text-sm mt-10 leading-relaxed text-center">
+            How these prices compare with self-serve apps and human answering services is in our{' '}
+            <a className="text-amber underline underline-offset-4 decoration-amber/30 inline-block py-2" href="/ai-receptionist-cost">AI receptionist cost guide</a>.
+          </p>
+        </div>
+      </section>
+
       {/* Before you pay: the free test agent */}
       <section className="px-6 md:px-12 py-16">
         <div className="max-w-3xl mx-auto text-center">
@@ -484,14 +512,14 @@ export default function Pricing({ onCtaClick }: PricingProps) {
       <section className="bg-night-0 border-t border-line py-20 px-6">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-white text-3xl md:text-4xl mb-8" data-d="">
-            Ready to stop losing calls and start glitching profit?
+            Ready to hear it on your own calls?
           </h2>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <button
               onClick={onCtaClick}
               className="inline-flex items-center gap-2 bg-amber text-black px-8 py-4 rounded-full text-base font-semibold hover:bg-amber-hot transition-all"
             >
-              Book Your Free System Audit Call
+              Get a free test agent
               <ArrowRight size={16} />
             </button>
             <button

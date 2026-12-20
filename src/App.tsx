@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage';
 import { Engine, PageReady } from './engine/react';
 import { page } from './routes';
 import { solutionLinks } from './data/solutionLinks';
+import { alternativeLinks } from './data/alternativeLinks';
 import { track } from './lib/analytics';
 
 const ContactFormModal = lazy(() => import('./components/ContactFormModal'));
@@ -18,6 +19,13 @@ const ConversationalAIServices = page('/conversational-ai-services', () => impor
 const FAQ = page('/faq', () => import('./pages/FAQ'));
 const CompareVoiceAgentsVsCallCenters = page('/compare/ai-voice-agents-vs-call-centers', () => import('./pages/CompareVoiceAgentsVsCallCenters'));
 const CompareReceptionistVsAnsweringService = page('/compare/ai-receptionist-vs-answering-service', () => import('./pages/CompareReceptionistVsAnsweringService'));
+const CompareBuildVsBuy = page('/compare/build-vs-buy-ai-receptionist', () => import('./pages/CompareBuildVsBuy'));
+const AIReceptionistCost = page('/ai-receptionist-cost', () => import('./pages/AIReceptionistCost'));
+const Demo = page('/demo', () => import('./pages/Demo'));
+const HowWeWork = page('/how-it-works', () => import('./pages/HowWeWork'));
+const FreeTestAgent = page('/free-test-agent', () => import('./pages/FreeTestAgent'));
+// every replacement page is the same page, found by its address
+const alternativePages = alternativeLinks.map((a) => ({ path: a.path, Page: page(a.path, () => import('./pages/Alternative')) }));
 const Blog = page('/blog', () => import('./pages/Blog'));
 const BlogMissedCalls = page('/blog/why-businesses-still-lose-customers-after-missed-calls', () => import('./pages/BlogMissedCalls'));
 const BlogSmallBusinessGuide = page('/blog/ai-phone-agent-for-small-business', () => import('./pages/BlogSmallBusinessGuide'));
@@ -72,7 +80,7 @@ function App() {
       <Engine />
       {/* the ground: one fixed layer whose colour travels between chapters */}
       <div id="ground" aria-hidden="true" />
-      <SiteNav />
+      <SiteNav onCta={openContact} />
       <Suspense fallback={<div className="wait" />}>
         <Routes>
           <Route path="/" element={home} />
@@ -87,6 +95,14 @@ function App() {
           <Route path="/pricing" element={<Inner><Pricing onCtaClick={openContact} /></Inner>} />
           <Route path="/compare/ai-voice-agents-vs-call-centers" element={<Inner><CompareVoiceAgentsVsCallCenters onCtaClick={openContact} /></Inner>} />
           <Route path="/compare/ai-receptionist-vs-answering-service" element={<Inner><CompareReceptionistVsAnsweringService onCtaClick={openContact} /></Inner>} />
+          <Route path="/compare/build-vs-buy-ai-receptionist" element={<Inner><CompareBuildVsBuy onCtaClick={openContact} /></Inner>} />
+          <Route path="/ai-receptionist-cost" element={<Inner><AIReceptionistCost onCtaClick={openContact} /></Inner>} />
+          <Route path="/demo" element={<Inner><Demo onCtaClick={openContact} /></Inner>} />
+          <Route path="/how-it-works" element={<Inner><HowWeWork onCtaClick={openContact} /></Inner>} />
+          <Route path="/free-test-agent" element={<Inner><FreeTestAgent onCtaClick={openContact} /></Inner>} />
+          {alternativePages.map(({ path, Page }) => (
+            <Route key={path} path={path} element={<Inner><Page onCtaClick={openContact} /></Inner>} />
+          ))}
           <Route path="/blog" element={<Inner><Blog onCtaClick={openContact} /></Inner>} />
           <Route path="/blog/why-businesses-still-lose-customers-after-missed-calls" element={<Inner><BlogMissedCalls onCtaClick={openContact} /></Inner>} />
           <Route path="/blog/ai-phone-agent-for-small-business" element={<Inner><BlogSmallBusinessGuide onCtaClick={openContact} /></Inner>} />

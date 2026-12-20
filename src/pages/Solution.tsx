@@ -21,7 +21,7 @@ const shared: [string, string][] = [
 ];
 
 /** One solution: an industry or a use case, found by the address of the page. */
-export default function Solution() {
+export default function Solution({ onCtaClick }: { onCtaClick: () => void }) {
   const path = useLocation().pathname.replace(/\/+$/, '');
   const at = solutions.findIndex((s) => s.path === path);
   if (at < 0) return <NotFound />;
@@ -44,7 +44,7 @@ export default function Solution() {
     '@type': 'Service',
     '@id': `${url}#service`,
     name: s.title,
-    serviceType: s.kind === 'industry' ? 'AI voice agent' : s.name,
+    serviceType: s.kind === 'industry' ? 'AI receptionist' : s.name,
     description: s.lead,
     url,
     provider: { '@id': 'https://glitchtune.com/#organization' },
@@ -81,16 +81,16 @@ export default function Solution() {
             </h1>
             <p className="lead">{s.lead}</p>
             <div className="sol-hero__actions">
-              <Btn href="/#booking" label="Book a Demo" />
-              <a className="link" href="/#voice">
-                Hear the voice
+              <Btn label="Get a free test agent" onClick={onCtaClick} />
+              <a className="link" href="/demo">
+                Hear the agent
               </a>
             </div>
           </div>
           <div className="sol-hero__art" aria-hidden="true">
             <img
               className="sol-hero__img"
-              src={`/solutions/${s.slug}.webp`}
+              src={`/solutions/${s.image ?? s.slug}.webp`}
               alt=""
               width={1200}
               height={1600}
@@ -148,6 +148,7 @@ export default function Solution() {
             <h2 className="h-xl" id="sol-talk-h" data-tune>
               One call on the {s.desk.toLowerCase()}
             </h2>
+            <p className="data">Scripted example, not a recording of a real call</p>
             <div className="sol-talk__rule">
               <p className="data">Goes to a person</p>
               <p>{s.handoff}</p>
@@ -228,8 +229,8 @@ export default function Solution() {
             <h2 className="h-xl" id="sol-faq-h" data-tune>
               Questions
             </h2>
-            <p className="muted">Thirty minutes is enough to see whether an agent fits your line.</p>
-            <Btn href="/#booking" label="Book a Demo" />
+            <p className="muted">Test a free agent on your own calls before you pay for setup or a plan.</p>
+            <Btn label="Get a free test agent" onClick={onCtaClick} />
           </div>
           <div className="faq__list">
             {[...s.faq, ...shared].map(([q, a], i) => (

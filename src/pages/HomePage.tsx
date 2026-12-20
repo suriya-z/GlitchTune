@@ -158,6 +158,7 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
             </p>
             <div className="hero__actions" data-reveal data-intro data-delay="0.5">
               <Btn label="CALL NOW" onClick={onStartCall} />
+              <Btn href="/free-test-agent" label="Get a free test agent" variant="ghost" />
             </div>
           </div>
 
@@ -342,7 +343,7 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
               <article key={plan.name} className={`plan${plan.featured ? ' is-featured' : ''}`}>
                 <div className="plan__top">
                   <h3>{plan.name}</h3>
-                  {plan.featured && <span className="plan__tag data">Most popular</span>}
+                  {plan.featured && <span className="plan__tag data">Recommended</span>}
                 </div>
                 <p className="muted">{plan.forWho}</p>
                 <p className="plan__price">

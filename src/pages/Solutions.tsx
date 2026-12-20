@@ -3,12 +3,12 @@ import SEOHead from '../components/SEOHead';
 import SolutionCard from '../components/SolutionCard';
 import { industryLinks, useCaseLinks } from '../data/solutionLinks';
 
-const title = 'AI voice agent solutions';
+const title = 'AI receptionist by industry and call type';
 const description =
-  'AI voice agents by industry and by kind of call. Each page shows the calls the agent takes, one call from start to finish and what it leaves in your systems.';
+  'An AI receptionist set up for your trade or your kind of call. Each page shows the calls the agent takes, one sample call and what it leaves in your systems.';
 
 /** Every solution on one page: by industry, then by kind of call. */
-export default function Solutions() {
+export default function Solutions({ onCtaClick }: { onCtaClick: () => void }) {
   return (
     <main id="main" className="s" tabIndex={-1}>
       <SEOHead title={`${title} | Glitchtune`} description={description} canonical="https://glitchtune.com/solutions" ogTitle={title} ogDescription={description} />
@@ -24,7 +24,7 @@ export default function Solutions() {
                 Pick your industry or the kind of call. Each page shows the calls the agent takes, one call from start
                 to finish and what it leaves in your systems.
               </p>
-              <Btn href="/#booking" label="Book a Demo" />
+              <Btn label="Get a free test agent" onClick={onCtaClick} />
             </div>
           </div>
           <h2 className="sol-index__label data" id="by-industry">

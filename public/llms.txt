@@ -2,13 +2,15 @@
 
 > Glitchtune builds and runs AI voice agents that answer and make phone calls for businesses: booking appointments, qualifying leads, answering routine questions and handing harder calls to a person with the conversation so far. Agents work around the clock and are usually live two to four weeks after kickoff; appointment booking alone can go live in under a week.
 
-Glitchtune (glitchtune.com) is a done-for-you AI voice agent service for businesses, also written "Glitchtune AI voice agents". It is not related to the music track or YouTube channel of the same name.
+Glitchtune (glitchtune.com) is a managed AI receptionist and voice agent service for small businesses: Glitchtune sets the agent up, connects it and keeps it working. It is also written "Glitchtune AI voice agents". It is not related to the music track or YouTube channel of the same name.
 
 Every plan works in English. Additional languages are available on the Custom plan. Prices are in US dollars.
 
 ## Pricing
 
-- [Pricing](https://glitchtune.com/pricing): Plans, included minutes, what the one-time setup fee covers and a call volume calculator.
+- [Pricing](https://glitchtune.com/pricing): Plans, included minutes, what the one-time setup fee covers, billing questions and a call volume calculator.
+- [What an AI receptionist costs](https://glitchtune.com/ai-receptionist-cost): Dated, sourced monthly prices for self-serve AI receptionist apps, managed services and human answering services, with first-year totals and a missed-call calculator.
+- Before paying: a free test agent takes after-hours or overflow calls for one week. See [the free test agent](https://glitchtune.com/free-test-agent).
 - Starter: $297 a month plus $997 one-time setup. 1,000 minutes included, $0.42 per extra minute. One inbound agent with calendar booking and basic training. For solo operators, clinics and coaches.
 - Growth: $697 a month plus $2,497 one-time setup. 4,000 minutes included, $0.28 per extra minute. Inbound and outbound agent, full sales agent, CRM sync and priority support. For growing businesses, e-commerce and real estate.
 - Scale: $1,497 a month plus $4,997 one-time setup. 10,000 minutes included, $0.19 per extra minute. Multi-agent system, custom call flows and a dedicated success manager. For call centers and high-volume teams.
@@ -16,28 +18,30 @@ Every plan works in English. Additional languages are available on the Custom pl
 
 ## Services
 
-- [AI Voice Agent Services](https://glitchtune.com/ai-voice-agent-services): How Glitchtune designs, connects, tests and launches a voice agent for inbound and outbound calls.
+- [AI Receptionist Service](https://glitchtune.com/ai-receptionist): A managed AI receptionist: set up, connected to your calendar and phone line, and kept working for you. Answers every call, books appointments, takes messages and routes urgent calls.
 - [AI Phone Agent](https://glitchtune.com/ai-phone-agent): An agent that picks up, qualifies, books and follows up on your business line, inbound and outbound.
-- [AI Receptionist](https://glitchtune.com/ai-receptionist): An agent that answers every call, books appointments into your calendar, takes messages and routes urgent calls.
+- [AI Voice Agent Services](https://glitchtune.com/ai-voice-agent-services): How Glitchtune designs, connects, tests and launches a voice agent for inbound and outbound calls.
 - [AI Call Automation](https://glitchtune.com/ai-call-automation): Automating repetitive calls such as order status, account changes, scheduling and payments, so your team handles the calls that need a person.
 - [Conversational AI Services](https://glitchtune.com/conversational-ai-services): Conversational AI that keeps context across a call and answers from your own business data, across voice and text.
 
 ## Solutions by industry
 
-Glitchtune works with 13 industries:
+Glitchtune has pages for 15 industries and trades:
 
 
 - [All solutions](https://glitchtune.com/solutions): Every industry and kind of call, each with a sample call and what it leaves in your systems.
-- [Healthcare](https://glitchtune.com/solutions/healthcare): Books and moves visits, reminds patients the day before and answers front desk questions. Clinical questions go to your staff.
-- [Dental practices](https://glitchtune.com/solutions/dental): Books cleanings and new-patient exams, calls patients due for recall and sends dental emergencies to your team. Explains what connecting to Open Dental, Dentrix or Eaglesoft really takes.
-- [Real estate](https://glitchtune.com/solutions/real-estate): Picks up property enquiries, asks about budget and area, and books viewings.
+- [Plumbers](https://glitchtune.com/solutions/plumbing): An AI receptionist and answering service for plumbing companies: nights and weekends answered, visits booked, leaks sent to the plumber on call.
+- [HVAC companies](https://glitchtune.com/solutions/hvac): No-heat and no-cool calls answered day and night, sorted by your urgency rule, booked or sent to the technician on call.
+- [Medical offices](https://glitchtune.com/solutions/healthcare): Books and moves visits, reminds patients the day before and answers front desk questions. Clinical questions go to your staff.
+- [Dental offices](https://glitchtune.com/solutions/dental): Books cleanings and new-patient exams, calls patients due for recall and sends dental emergencies to your team. Explains what connecting to Open Dental, Dentrix or Eaglesoft really takes.
+- [Real estate agents and property managers](https://glitchtune.com/solutions/real-estate): Picks up property enquiries, asks about budget and area, and books viewings.
 - [Restaurants](https://glitchtune.com/solutions/restaurants): Takes phone orders and table bookings through the rush.
 - [Automotive](https://glitchtune.com/solutions/automotive): Books service, reserves loaner cars and calls customers whose service is due.
 - [Travel and hospitality](https://glitchtune.com/solutions/hospitality): Takes reservations, answers guest requests and handles changes at any hour.
 - [Financial services](https://glitchtune.com/solutions/financial-services): Answers routine calls, gives application status and books advisor meetings. Advice goes to your team.
 - [Insurance](https://glitchtune.com/solutions/insurance): Starts quotes, logs new claims and tells callers where their claim stands.
 - [Retail and e-commerce](https://glitchtune.com/solutions/retail): Order status, returns, stock questions and delivery problems.
-- [Home services](https://glitchtune.com/solutions/home-services): Takes job details, books visits and sends emergencies to whoever is on call.
+- [Home service businesses](https://glitchtune.com/solutions/home-services): For electricians, roofers, cleaners and other trades. Takes job details, books visits and sends emergencies to whoever is on call.
 - [Law firms](https://glitchtune.com/solutions/legal): Answers new client calls, asks your intake questions and books consultations. Advice stays with your lawyers.
 - [Recruiting](https://glitchtune.com/solutions/recruiting): Calls applicants, asks screening questions and books interviews.
 - [Logistics](https://glitchtune.com/solutions/logistics): Shipment status, missed delivery rebooking and pickup slot confirmation.
@@ -49,15 +53,20 @@ Glitchtune works with 13 industries:
 - [Appointment scheduling](https://glitchtune.com/use-cases/appointment-scheduling): Books, moves and cancels appointments and writes each change into your calendar during the call.
 - [Lead qualification](https://glitchtune.com/use-cases/lead-qualification): Asks the questions your sales team cares about and books the leads worth a meeting.
 - [Customer support](https://glitchtune.com/use-cases/customer-support): Solves routine support calls and hands the hard ones to your team with notes.
-- [After-hours calls](https://glitchtune.com/use-cases/after-hours): Answers nights, weekends and holidays, and sends urgent calls to the person on call.
+- [After-hours answering service](https://glitchtune.com/use-cases/after-hours): Answers nights, weekends and holidays, and sends urgent calls to the person on call.
 
 ## Comparisons
 
 - [AI voice agents vs call centers](https://glitchtune.com/compare/ai-voice-agents-vs-call-centers): Coverage, hold times, go-live time and per-minute pricing compared with a staffed call center.
-- [AI receptionist vs answering service](https://glitchtune.com/compare/ai-receptionist-vs-answering-service): Booking, call capacity, transcripts and pricing compared with a traditional answering service, and when a human answering service is the better fit.
+- [AI receptionist vs answering service](https://glitchtune.com/compare/ai-receptionist-vs-answering-service): Booking, call capacity, transcripts and dated published prices compared with human answering services, and when a human answering service is the better fit.
+- [Build an AI receptionist yourself or hire it done](https://glitchtune.com/compare/build-vs-buy-ai-receptionist): Per-minute platform costs on Vapi, Retell and Bland against a managed service, and when building it yourself is the better choice.
+- [Ruby Receptionists alternative](https://glitchtune.com/alternatives/ruby-receptionists): Ruby's published plans beside a managed AI receptionist, when Ruby is the better choice and when it is not.
+- [Smith.ai alternative](https://glitchtune.com/alternatives/smith-ai): Smith.ai's published AI and human receptionist plans beside a managed AI receptionist, and who each one suits.
 
 ## Resources
 
+- [Hear the agent](https://glitchtune.com/demo): Talk to a live demo agent in the browser or on the demo line, and read scripted example calls, including a hand-off to a person.
+- [How setup works](https://glitchtune.com/how-it-works): Five steps from a free consultation to a live agent, what the business provides and what it gets at each step.
 - [Missed call cost calculator](https://glitchtune.com/tools/missed-call-calculator): Works out what unanswered calls cost a business each month and year from its own missed calls, conversion rate and customer value.
 
 - [FAQ](https://glitchtune.com/faq): Setup time, languages, integrations, data security, HIPAA and GDPR, and what happens when the agent cannot handle a call.

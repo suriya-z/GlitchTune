@@ -119,7 +119,7 @@ const faqData: FAQCategory[] = [
     faqs: [
       {
         question: 'What industries does Glitchtune serve?',
-        answer: 'Glitchtune works with 13 industries, including healthcare (patient scheduling, triage), e-commerce (order management, returns), real estate (lead qualification, showings), financial services (account inquiries, fraud alerts), hospitality (reservations, concierge), legal (intake, scheduling), and more.',
+        answer: 'Glitchtune works with 15 industries, including healthcare (patient scheduling, triage), e-commerce (order management, returns), real estate (lead qualification, showings), financial services (account inquiries, fraud alerts), hospitality (reservations, concierge), legal (intake, scheduling), and more.',
       },
       {
         question: 'Can Glitchtune make outbound calls?',

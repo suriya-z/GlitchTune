@@ -7,7 +7,7 @@ export default function SolutionCard({ item }: { item: SolutionLink }) {
       <a className="sol-card" href={item.path}>
         <img
           className="sol-card__img"
-          src={`/solutions/${item.slug}-card.webp`}
+          src={`/solutions/${item.image ?? item.slug}-card.webp`}
           alt=""
           width={640}
           height={480}

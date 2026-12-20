@@ -150,7 +150,7 @@ export default function ComparisonPageLayout({
       {/* Why Glitchtune */}
       <section className="max-w-4xl mx-auto px-6 mb-20">
         <h2 className="text-white text-3xl md:text-4xl mb-8" data-d="">
-          Why teams choose Glitchtune
+          Where Glitchtune is the stronger choice
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {advantages.map((adv) => (
@@ -170,14 +170,14 @@ export default function ComparisonPageLayout({
       {/* Related pages */}
       <section className="max-w-4xl mx-auto px-6 mt-16">
         <h2 className="text-white text-2xl mb-6" data-d="">
-          Explore our services
+          Before you decide
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
-            { path: '/ai-voice-agent-services', label: 'AI Voice Agent Services' },
-            { path: '/ai-phone-agent', label: 'AI Phone Agent' },
-            { path: '/ai-receptionist', label: 'AI Receptionist' },
-            { path: '/ai-call-automation', label: 'AI Call Automation' },
+            { path: '/ai-receptionist', label: 'AI Receptionist Service' },
+            { path: '/ai-receptionist-cost', label: 'What an AI Receptionist Costs' },
+            { path: '/free-test-agent', label: 'The Free Test Agent' },
+            { path: '/demo', label: 'Hear the Agent' },
           ].map((page) => (
             <Link reloadDocument
               key={page.path}
@@ -197,17 +197,17 @@ export default function ComparisonPageLayout({
       <div className="max-w-4xl mx-auto px-6 pb-24 mt-16">
         <div className="text-center bg-gradient-to-br from-night-1 to-night-1 border border-line rounded-none p-10">
           <h2 className="text-white text-2xl md:text-3xl mb-4" data-d="">
-            Ready to see the difference?
+            Test it on your own calls first
           </h2>
           <p className="text-ink-2 mb-8 max-w-md mx-auto">
-            Get a free proof-of-concept built for your exact use case. No commitment required.
+            We build a free test agent and it takes your after-hours or overflow calls for one week. If you decide not to go ahead, you owe nothing.
           </p>
           <button
             onClick={onCtaClick}
             className="inline-flex items-center gap-2 bg-amber text-black px-8 py-3.5 rounded-full font-semibold hover:bg-amber-hot transition-colors"
           >
             <Phone size={16} />
-            Book a Demo
+            Get a free test agent
           </button>
         </div>
       </div>

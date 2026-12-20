@@ -26,7 +26,7 @@ export type Solution = SolutionLink & Detail & { guide: Guide };
 
 const detail: Record<string, Detail> = {
   healthcare: {
-    title: 'AI voice agents for healthcare',
+    title: 'AI receptionist for medical offices',
     lead: 'An agent that answers the clinic phone, books and moves visits, and reminds patients the day before. Each change lands in your calendar during the call.',
     callsTitle: 'The calls a clinic gets',
     calls: [
@@ -53,7 +53,7 @@ const detail: Record<string, Detail> = {
     ],
   },
   dental: {
-    title: 'AI voice agents for dental practices',
+    title: 'AI receptionist for dental offices',
     lead: 'An agent that answers the practice phone, books cleanings and new-patient exams, calls patients due for recall and gets dental emergencies to a person fast.',
     callsTitle: 'The calls a dental practice gets',
     calls: [
@@ -90,8 +90,8 @@ const detail: Record<string, Detail> = {
     },
   },
   'real-estate': {
-    title: 'AI voice agents for real estate',
-    lead: 'An agent that picks up every property enquiry, asks about budget and area, and books the viewing. Your agents get a warm lead with the notes attached.',
+    title: 'AI receptionist for real estate agents',
+    lead: 'An AI receptionist for real estate agents and property managers. It picks up every enquiry, asks about budget and area, and books the viewing.',
     callsTitle: 'The calls an agency gets',
     calls: [
       ['Property enquiries', 'Price, size, location and availability, answered from your listings.'],
@@ -280,9 +280,67 @@ const detail: Record<string, Detail> = {
       ['Can it take calls during a sale?', 'Yes. Call volume does not change how fast it answers, so a peak does not turn into a hold queue.'],
     ],
   },
+  plumbing: {
+    title: 'AI receptionist for plumbers',
+    lead: 'An AI receptionist and answering service for plumbers. It answers nights, weekends and while you are on a job, books the visit and sends leaks to whoever is on call.',
+    callsTitle: 'The calls a plumbing company gets',
+    calls: [
+      ['Emergencies', 'Burst pipes, sewage backing up, no water. Sorted by the questions you write and sent to the plumber on call.'],
+      ['New jobs', 'What is wrong, where, and since when. Booked into the next open visit window.'],
+      ['After-hours calls', 'Answered on the first ring at 2 AM. Routine jobs are booked for the morning.'],
+      ['Estimates', 'The details you need to price a water heater, a repipe or a bathroom, collected on the call.'],
+    ],
+    desk: 'Plumbing line',
+    talk: [
+      ['caller', 'There is water coming through my kitchen ceiling.'],
+      ['agent', 'I am sorry. Do you know where your main shut-off valve is, and can you turn it off safely?'],
+      ['caller', 'Yes, it is off now. It has stopped dripping.'],
+      ['agent', 'Good. Because the water is off, I can book the first visit tomorrow, 7 to 9 AM. If it starts again tonight, call back and I will connect you to the plumber on call.'],
+    ],
+    done: [
+      ['Job board', 'Leak, tomorrow 7 to 9 AM'],
+      ['Message to owner', 'Transcript and address sent'],
+      ['Text message', 'Visit window sent'],
+    ],
+    handoff: 'Active flooding, sewage, a gas smell and anything unsafe are transferred to the plumber on call at once.',
+    faq: [
+      ['Is this an answering service or an AI receptionist?', 'It does the job of both. Like an answering service it picks up when you cannot, after hours included. Unlike most, it books the visit during the call instead of only taking a message. A person still takes the calls you choose: you set the rules.'],
+      ['Does it work with ServiceTitan, Jobber or Housecall Pro?', 'It depends on your plan and account. If your system gives us API access, we connect the agent so the job is written during the call. We check your own account before you sign anything. If a direct link is not possible, the agent sends the job request to your dispatcher by text or email to confirm. These platforms also sell their own AI answering add-ons, and if yours covers what you need it may be the simpler choice.'],
+      ['Can it tell an emergency from a job that can wait?', 'It asks the questions you give it, such as whether water is still running and whether the main valve is off, and follows your rule for each answer. It does not diagnose, and it does not talk callers through repairs.'],
+    ],
+  },
+  hvac: {
+    title: 'AI receptionist for HVAC companies',
+    lead: 'An AI receptionist and answering service for HVAC companies. It answers no-heat and no-cool calls day and night, books the visit and transfers the urgent ones.',
+    callsTitle: 'The calls an HVAC company gets',
+    calls: [
+      ['No heat, no cooling', 'Sorted by your rules: who is in the home, how cold or hot it is, and whether it can wait until morning.'],
+      ['Service and repair', 'The system, the symptom and the address, booked into the next open visit window.'],
+      ['Maintenance visits', 'Tune-ups booked, moved or cancelled without a call back from the office.'],
+      ['Replacement quotes', 'The details your estimator needs, collected on the call and passed on.'],
+    ],
+    desk: 'HVAC line',
+    talk: [
+      ['caller', 'Our furnace stopped working and it is freezing in here.'],
+      ['agent', 'I am sorry. Is anyone in the home elderly, unwell or under two years old?'],
+      ['caller', 'My mother is 84 and she lives with us.'],
+      ['agent', 'Then this goes to our technician on call now. Please stay on the line while I connect you.'],
+    ],
+    done: [
+      ['On-call technician', 'Call transferred with notes'],
+      ['Job board', 'No heat, priority'],
+      ['Message to owner', 'Transcript sent'],
+    ],
+    handoff: 'A gas or burning smell, a carbon monoxide alarm and the no-heat or no-cool cases you define are transferred to the technician on call at once.',
+    faq: [
+      ['Is this an answering service or an AI receptionist?', 'It does the job of both. Like an after-hours answering service it picks up when the office is closed. Unlike most, it books the visit during the call instead of only taking a message. A person still takes the calls you choose: you set the rules.'],
+      ['Does it work with ServiceTitan, Jobber or Housecall Pro?', 'It depends on your plan and account. If your system gives us API access, we connect the agent so the job is written during the call. We check your own account before you sign anything. If a direct link is not possible, the agent sends the job request to your dispatcher by text or email to confirm. These platforms also sell their own AI answering add-ons, and if yours covers what you need it may be the simpler choice.'],
+      ['What happens on the first hot or cold day of the season?', 'The agent answers every caller at once, so nobody gets a busy signal or voicemail. It books the routine visits into your open windows and sends only the urgent cases to the technician on call.'],
+    ],
+  },
   'home-services': {
-    title: 'AI voice agents for home services',
-    lead: 'An agent for plumbers, electricians, HVAC and cleaning teams. It takes the job details, books the visit and sends emergencies to whoever is on call.',
+    title: 'AI receptionist for home service businesses',
+    lead: 'An AI receptionist for electricians, roofers, cleaners and other trades. It takes the job details, books the visit and sends emergencies to whoever is on call.',
     callsTitle: 'The calls a service business gets',
     calls: [
       ['New jobs', 'What is wrong, where, and when someone can come.'],
@@ -309,8 +367,8 @@ const detail: Record<string, Detail> = {
     ],
   },
   legal: {
-    title: 'AI voice agents for law firms',
-    lead: 'An agent that answers new client calls, asks the intake questions and books the consultation with the right lawyer.',
+    title: 'AI receptionist for law firms',
+    lead: 'An AI receptionist and intake line for law firms. It answers new client calls day and night, asks your intake questions and books the consultation.',
     callsTitle: 'The calls a law firm gets',
     calls: [
       ['New client intake', 'The matter, the parties and the deadline, asked in order and written down.'],
@@ -534,8 +592,8 @@ const detail: Record<string, Detail> = {
     ],
   },
   'after-hours': {
-    title: 'AI voice agents for after-hours calls',
-    lead: 'An agent that answers when the office is closed: nights, weekends and holidays. Routine calls are handled, and urgent ones reach the person on call.',
+    title: 'AI after-hours answering service',
+    lead: 'An after-hours answering service run by an AI receptionist: nights, weekends and holidays. Routine calls are booked, and urgent ones reach the person on call.',
     callsTitle: 'What happens after closing time',
     calls: [
       ['It answers', 'The same greeting and the same care at 3 AM as at noon.'],
