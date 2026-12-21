@@ -504,7 +504,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
           <h2 className="text-white text-2xl md:text-3xl mb-5 leading-snug" data-d="">
             You test a free agent on real calls before you pay for setup or a plan.
           </h2>
-          <p className="text-ink-2 text-lg">Most agents are live in two to four weeks. Appointment booking alone can go live in under a week.</p>
+          <p className="text-ink-2 text-lg">Setup is planned to take two to four weeks. Appointment booking alone can go live in under a week.</p>
         </div>
       </section>
 

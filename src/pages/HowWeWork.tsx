@@ -48,10 +48,10 @@ export default function HowWeWork({ onCtaClick }: { onCtaClick: () => void }) {
       path="/how-it-works"
       title="How a Glitchtune agent goes live"
       seoTitle="How AI Receptionist Setup Works, Step by Step"
-      description="AI receptionist setup in five steps: a free consultation, a free test agent, the build, your approval and monthly tuning. Most agents go live in two to four weeks."
+      description="AI receptionist setup in five steps: a free consultation, a free test agent, the build, your approval and monthly tuning. Setup is planned to take two to four weeks."
       kicker="Process"
       updated="2026-12-20"
-      intro="We build the agent, connect it to your tools and test it with you. Most agents are live in two to four weeks, and you test a free agent on real calls before you pay anything."
+      intro="We build the agent, connect it to your tools and test it with you. Setup is planned to take two to four weeks, and you test a free agent on real calls before you pay anything."
       sections={sections}
       related={[
         { href: '/free-test-agent', label: 'The free test agent' },

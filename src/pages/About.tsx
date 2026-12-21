@@ -5,7 +5,7 @@ const sections: DocSection[] = [
     h: 'Who runs Glitchtune',
     p: [
       'Glitchtune was founded by Suriya, who runs it today and works on every engagement: the first consultation, the call flows, the test calls and the reviews after launch. Glitchtune is a small, founder-led company, so the person you talk to first is the person who builds your agent.',
-      'Suriya also writes the Glitchtune [blog](/blog), including our [buyer’s guide to AI phone agents for small business](/blog/ai-phone-agent-for-small-business) and our piece on [what happens after a missed call](/blog/why-businesses-still-lose-customers-after-missed-calls).',
+      'Suriya also writes the Glitchtune [blog](/blog), including our [guide to AI receptionists for small business](/blog/ai-phone-agent-for-small-business) and our guide on [how to count your missed calls](/blog/why-businesses-still-lose-customers-after-missed-calls).',
       'Write to Suriya directly at [303suriya@gmail.com](mailto:303suriya@gmail.com) or call [+1 (205) 964-1201](tel:+12059641201).',
     ],
   },
@@ -53,7 +53,7 @@ const sections: DocSection[] = [
     list: [
       'Published prices. Every plan, setup fee and per-minute rate is on our [pricing page](/pricing).',
       'A person when it matters. You set the rules for when a call goes to your team, and the agent follows them.',
-      'Honest fit. Our [buyer’s guide](/blog/ai-phone-agent-for-small-business) says when an AI phone agent is the wrong choice, and we will tell you if that is you.',
+      'Honest fit. Our [buyer’s guide](/blog/ai-phone-agent-for-small-business) says when an AI receptionist is the wrong choice, and we will tell you if that is you.',
       'Careful handling of call data, set out on our [security page](/security).',
     ],
   },

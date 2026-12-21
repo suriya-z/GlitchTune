@@ -17,7 +17,7 @@ const sections: DocSection[] = [
       head: ['Stage', 'What happens'],
       rows: [
         ['1. A free consultation', 'A short call about your phone line: the calls you get most, the answers you give, and the calls that must reach a person.'],
-        ['2. We build the test agent', 'Built for your calls, on the same voice engine as the agents we run for clients.'],
+        ['2. We build the test agent', 'Built for your calls, on the same voice engine a production agent runs on.'],
         ['3. It takes real calls for a week', 'The agent answers your after-hours or overflow calls for one week. You keep your number, and your daytime line carries on as it does today.'],
         ['4. You read every transcript', 'We share the transcript of each call, so you can check what was said and what the agent did.'],
         ['5. You decide', 'If it fits, setup starts and you choose a plan. If it does not, you owe nothing.'],

@@ -70,9 +70,10 @@ Glitchtune has pages for 15 industries and trades:
 - [Missed call cost calculator](https://glitchtune.com/tools/missed-call-calculator): Works out what unanswered calls cost a business each month and year from its own missed calls, conversion rate and customer value.
 
 - [FAQ](https://glitchtune.com/faq): Setup time, languages, integrations, data security, HIPAA and GDPR, and what happens when the agent cannot handle a call.
-- [Blog](https://glitchtune.com/blog): Articles on phone operations and AI voice agents.
-- [Why businesses still lose customers after the first missed call](https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls): What happens to callers who reach voicemail, and how an agent that answers every call changes it.
-- [AI phone agent for small business: a buyer's guide](https://glitchtune.com/blog/ai-phone-agent-for-small-business): What an AI phone agent does, what it costs, what to check before you buy and when it is not the right fit.
+- [Blog](https://glitchtune.com/blog): Guides for small businesses buying an AI receptionist.
+- [Questions to ask an AI receptionist vendor before you sign](https://glitchtune.com/blog/questions-to-ask-ai-receptionist-vendor): How calls are billed, what happens when you go over, how you cancel, who keeps your number and who fixes mistakes, with what named vendors' own terms say.
+- [AI receptionist for small business: is it worth it?](https://glitchtune.com/blog/ai-phone-agent-for-small-business): Who an AI receptionist suits, the three kinds to choose from, what it costs in outline and when a small business should not buy one.
+- [How to count your missed calls and what they cost](https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls): A one-week count, the sum that turns it into a monthly cost, and what the published missed-call figures do and do not show.
 - [How to test an AI receptionist on real calls before you pay](https://glitchtune.com/blog/test-ai-receptionist-before-you-pay): Eight steps: pass rules, 12 scripted test calls, after-hours or overflow forwarding first, transcript review, the hand-off test and a worked cost estimate.
 
 ## Company

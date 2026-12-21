@@ -7,30 +7,35 @@ interface Props {
   onCtaClick: () => void;
 }
 
+// Newest work first. The title and excerpt of each post match its own page.
 const posts = [
   {
-    slug: '/blog/test-ai-receptionist-before-you-pay',
-    title: 'How to Test an AI Receptionist on Real Calls Before You Pay',
-    excerpt: 'Write pass rules, make 12 scripted test calls, then send only after-hours or overflow calls to the agent for a week and read every transcript.',
-    date: '2026-12-06',
-    readTime: '12 min read',
-    category: 'Buyer’s Guide',
+    slug: '/blog/questions-to-ask-ai-receptionist-vendor',
+    title: 'Questions to Ask an AI Receptionist Vendor Before You Sign',
+    excerpt: 'How calls are billed, what happens when you go over, how you cancel, who keeps your number and who fixes mistakes, with what vendors’ own terms say.',
+    readTime: '11 min read',
+    category: 'Buyer’s checklist',
   },
   {
     slug: '/blog/ai-phone-agent-for-small-business',
-    title: 'AI Phone Agent for Small Business: A Buyer\u2019s Guide',
-    excerpt: 'What an AI phone agent does for a small business, what it costs, what to check before you buy, and when it is not the right fit.',
-    date: '2026-11-29',
+    title: 'AI Receptionist for Small Business: Is It Worth It?',
+    excerpt: 'Who an AI receptionist suits, which of three kinds to buy, what it costs in outline, and when a small business is better off with voicemail or a person.',
     readTime: '8 min read',
-    category: 'Buyer\u2019s Guide',
+    category: 'Buyer’s guide',
+  },
+  {
+    slug: '/blog/test-ai-receptionist-before-you-pay',
+    title: 'How to Test an AI Receptionist on Real Calls Before You Pay',
+    excerpt: 'Test an AI receptionist before you pay: write pass rules, make 12 scripted calls, then send it only after-hours or overflow calls for a week.',
+    readTime: '13 min read',
+    category: 'Buyer’s guide',
   },
   {
     slug: '/blog/why-businesses-still-lose-customers-after-missed-calls',
-    title: 'Why Businesses Still Lose Customers After the First Missed Call',
-    excerpt: "Most businesses never realize how many opportunities disappear between 'we missed your call' and the customer moving on.",
-    date: '2026-05-19',
+    title: 'How to Count Your Missed Calls and What They Cost',
+    excerpt: 'Count your missed calls for one week, turn them into a monthly cost, and compare voicemail, an answering service and an AI receptionist for a small business.',
     readTime: '7 min read',
-    category: 'Customer Experience',
+    category: 'How-to guide',
   },
 ];
 
@@ -51,31 +56,17 @@ export default function Blog({ onCtaClick }: Props) {
   return (
     <div className="pt-12 min-h-screen bg-night-0">
       <SEOHead
-        title="AI Voice Agent Insights & Resources | Glitchtune Blog"
-        description="Expert analysis on AI voice technology, call automation ROI, and customer experience optimization for modern businesses."
+        title="AI Receptionist Guides for Small Business | Glitchtune Blog"
+        description="Guides for small businesses buying an AI receptionist: what to ask a vendor, how to test one on your own calls, and how to count what missed calls cost you."
         canonical="https://glitchtune.com/blog"
         page={{
           '@type': 'CollectionPage',
-          hasPart: [
-            {
-              '@type': 'BlogPosting',
-              '@id': 'https://glitchtune.com/blog/test-ai-receptionist-before-you-pay#article',
-              headline: 'How to Test an AI Receptionist on Real Calls Before You Pay',
-              url: 'https://glitchtune.com/blog/test-ai-receptionist-before-you-pay',
-            },
-            {
-              '@type': 'BlogPosting',
-              '@id': 'https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls#article',
-              headline: 'Why Businesses Still Lose Customers After the First Missed Call',
-              url: 'https://glitchtune.com/blog/why-businesses-still-lose-customers-after-missed-calls',
-            },
-            {
-              '@type': 'BlogPosting',
-              '@id': 'https://glitchtune.com/blog/ai-phone-agent-for-small-business#article',
-              headline: 'AI Phone Agent for Small Business: A Buyer’s Guide',
-              url: 'https://glitchtune.com/blog/ai-phone-agent-for-small-business',
-            },
-          ],
+          hasPart: posts.map((post) => ({
+            '@type': 'BlogPosting',
+            '@id': `https://glitchtune.com${post.slug}#article`,
+            headline: post.title,
+            url: `https://glitchtune.com${post.slug}`,
+          })),
         }}
       />
       <script
@@ -89,13 +80,13 @@ export default function Blog({ onCtaClick }: Props) {
         <div className="absolute inset-0 bg-gradient-to-b from-amber/5 to-transparent pointer-events-none" />
         <div className="max-w-4xl mx-auto text-center relative">
           <span className="inline-block text-[11px] tracking-[0.3em] uppercase text-amber mb-6 font-semibold">
-            Resources
+            Guides
           </span>
           <h1 data-tune="" data-intro="" className="text-white text-4xl md:text-5xl lg:text-6xl leading-[1.1] mb-6" data-d="">
-            AI Voice Agent Insights
+            AI receptionist guides for small business
           </h1>
           <p className="text-ink-2 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-            Research, case studies, and practical guides on deploying AI voice technology for business growth.
+            Practical guides on choosing an AI receptionist, testing one on your own calls, and working out what missed calls cost you.
           </p>
         </div>
       </header>
@@ -135,17 +126,24 @@ export default function Blog({ onCtaClick }: Props) {
         {/* CTA */}
         <div className="mt-16 text-center bg-gradient-to-br from-night-1 to-night-1 border border-line rounded-none p-10">
           <h2 className="text-white text-2xl md:text-3xl mb-4" data-d="">
-            Ready to automate your calls?
+            Test a free agent on your own calls
           </h2>
           <p className="text-ink-2 mb-8 max-w-md mx-auto">
-            See how Glitchtune's AI voice agents can handle your inbound and outbound calls.
+            <a className="text-amber underline underline-offset-4 decoration-amber/30" href="/demo">
+              Hear the agent
+            </a>{' '}
+            first. Then a{' '}
+            <a className="text-amber underline underline-offset-4 decoration-amber/30" href="/free-test-agent">
+              free test agent
+            </a>{' '}
+            takes your after-hours or overflow calls for one week before you pay anything.
           </p>
           <button
             onClick={onCtaClick}
             className="inline-flex items-center gap-2 bg-amber text-black px-8 py-3.5 rounded-full font-semibold hover:bg-amber-hot transition-colors"
           >
             <Phone size={16} />
-            Book a Demo
+            Get a free test agent
           </button>
         </div>
       </div>

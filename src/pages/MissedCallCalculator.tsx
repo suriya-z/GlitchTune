@@ -230,9 +230,9 @@ revenue lost a year     = revenue lost a month × 12`}
             </a>{' '}
             sets out when each one fits, and our{' '}
             <a className={a} href="/blog/why-businesses-still-lose-customers-after-missed-calls">
-              article on missed calls
+              guide to counting your missed calls
             </a>{' '}
-            covers what happens to callers who reach voicemail.
+            shows how to get the first of these three numbers from your own call log.
           </p>
           <p className={p}>
             Glitchtune plans start at $297 a month with 1,000 minutes included, plus a one-time $997 setup, and every plan is on the{' '}

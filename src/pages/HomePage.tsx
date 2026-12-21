@@ -373,7 +373,7 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
             <h2 className="h-xl" id="setup-h" data-tune>
               Live on your line in four steps
             </h2>
-            <p className="muted">We build it, connect it and test it with you. Most agents are live in two to four weeks.</p>
+            <p className="muted">We build it, connect it and test it with you. Setup is planned to take two to four weeks.</p>
           </div>
           <HowItWorks />
         </div>

@@ -6,6 +6,14 @@ import { alternativeLinks } from './alternativeLinks';
 
 export type SitePage = { path: string; lastmod: string };
 
+// The blog posts drawn from data (src/content/blog): the router gives each one the shared post page. Listed here by
+// address only, so the page list does not load the posts' text.
+export const blogPostPaths = [
+  '/blog/questions-to-ask-ai-receptionist-vendor',
+  '/blog/ai-phone-agent-for-small-business',
+  '/blog/why-businesses-still-lose-customers-after-missed-calls',
+];
+
 // every solution page gained its own guide section on 2026-12-04
 // the trade pages were retitled and two were added on 2026-12-20
 const SOLUTIONS_LASTMOD: Record<string, string> = {
@@ -36,10 +44,9 @@ export const pages: SitePage[] = [
   { path: '/compare/ai-receptionist-vs-answering-service', lastmod: '2026-12-20' },
   { path: '/compare/build-vs-buy-ai-receptionist', lastmod: '2026-12-20' },
   ...alternativeLinks.map((a) => ({ path: a.path, lastmod: a.checked })),
-  { path: '/blog', lastmod: '2026-12-06' },
-  { path: '/blog/why-businesses-still-lose-customers-after-missed-calls', lastmod: '2026-12-04' },
-  { path: '/blog/ai-phone-agent-for-small-business', lastmod: '2026-12-06' },
-  { path: '/blog/test-ai-receptionist-before-you-pay', lastmod: '2026-12-06' },
+  { path: '/blog', lastmod: '2026-12-21' },
+  ...blogPostPaths.map((path) => ({ path, lastmod: '2026-12-21' })),
+  { path: '/blog/test-ai-receptionist-before-you-pay', lastmod: '2026-12-21' },
   { path: '/tools/missed-call-calculator', lastmod: '2026-12-05' },
   { path: '/about', lastmod: '2026-12-05' },
   { path: '/security', lastmod: '2026-12-05' },

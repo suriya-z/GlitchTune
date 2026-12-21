@@ -7,6 +7,7 @@ import { Engine, PageReady } from './engine/react';
 import { page } from './routes';
 import { solutionLinks } from './data/solutionLinks';
 import { alternativeLinks } from './data/alternativeLinks';
+import { blogPostPaths } from './data/pages';
 import { track } from './lib/analytics';
 
 const ContactFormModal = lazy(() => import('./components/ContactFormModal'));
@@ -27,8 +28,8 @@ const FreeTestAgent = page('/free-test-agent', () => import('./pages/FreeTestAge
 // every replacement page is the same page, found by its address
 const alternativePages = alternativeLinks.map((a) => ({ path: a.path, Page: page(a.path, () => import('./pages/Alternative')) }));
 const Blog = page('/blog', () => import('./pages/Blog'));
-const BlogMissedCalls = page('/blog/why-businesses-still-lose-customers-after-missed-calls', () => import('./pages/BlogMissedCalls'));
-const BlogSmallBusinessGuide = page('/blog/ai-phone-agent-for-small-business', () => import('./pages/BlogSmallBusinessGuide'));
+// the posts drawn from data share one page, found by its address
+const blogPostPages = blogPostPaths.map((path) => ({ path, Page: page(path, () => import('./pages/BlogPost')) }));
 const BlogTestAIReceptionist = page('/blog/test-ai-receptionist-before-you-pay', () => import('./pages/BlogTestAIReceptionist'));
 const Pricing = page('/pricing', () => import('./pages/Pricing'));
 const Solutions = page('/solutions', () => import('./pages/Solutions'));
@@ -104,8 +105,9 @@ function App() {
             <Route key={path} path={path} element={<Inner><Page onCtaClick={openContact} /></Inner>} />
           ))}
           <Route path="/blog" element={<Inner><Blog onCtaClick={openContact} /></Inner>} />
-          <Route path="/blog/why-businesses-still-lose-customers-after-missed-calls" element={<Inner><BlogMissedCalls onCtaClick={openContact} /></Inner>} />
-          <Route path="/blog/ai-phone-agent-for-small-business" element={<Inner><BlogSmallBusinessGuide onCtaClick={openContact} /></Inner>} />
+          {blogPostPages.map(({ path, Page }) => (
+            <Route key={path} path={path} element={<Inner><Page onCtaClick={openContact} /></Inner>} />
+          ))}
           <Route path="/blog/test-ai-receptionist-before-you-pay" element={<Inner><BlogTestAIReceptionist onCtaClick={openContact} /></Inner>} />
           <Route path="/solutions" element={<Shell><Solutions onCtaClick={openContact} /></Shell>} />
           <Route path="/about" element={<Inner><About onCtaClick={openContact} /></Inner>} />

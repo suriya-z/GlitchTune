@@ -11,8 +11,10 @@ interface Props {
 const URL = 'https://glitchtune.com/blog/test-ai-receptionist-before-you-pay';
 const TITLE = 'How to Test an AI Receptionist on Real Calls Before You Pay';
 const DESCRIPTION =
-  'Write pass rules, make 12 scripted test calls, then send only after-hours or overflow calls to the agent for a week and read every transcript.';
+  'Test an AI receptionist before you pay: write pass rules, make 12 scripted calls, then send it only after-hours or overflow calls for a week.';
 const PUBLISHED = '2026-12-06';
+// the facts and advice changed on this date: contract checks added, survey sources re-read
+const MODIFIED = '2026-12-21';
 const IMG = '/images/blog/test-ai-receptionist';
 const HERO = `https://glitchtune.com${IMG}-hero.png`;
 
@@ -20,8 +22,8 @@ const takeaways = [
   'Test an agent built on your own calls, hours and hand-off rules. A vendor’s general demo tells you little.',
   'Write your pass rules before the first call, then make about a dozen scripted calls, including the awkward ones.',
   'Put the agent on after-hours or overflow calls only for the first week or two, and read every transcript.',
-  'Test the hand-off to a person on purpose. In PolyAI’s November 2026 survey, nearly 68% of US consumers said they’d be comfortable with voice AI if they could reach a human when needed.',
-  'Before you sign, work out the monthly cost from your own call volume and the plan’s real per-minute rate.',
+  'Test the hand-off to a person on purpose. In a SurveyMonkey study, 79% of Americans said they strongly prefer a human to an AI agent. In a survey by the voice AI vendor PolyAI, nearly 68% said they’d be comfortable with voice AI if they could reach a human when needed.',
+  'Before you sign, work out the monthly cost from your own call volume, and get the refund, price-change and cancellation terms in writing.',
 ];
 
 const steps = [
@@ -36,7 +38,7 @@ const steps = [
   ['step-8', 'Step 8: Work out the real monthly cost before you sign'],
   ['mistakes', 'Common mistakes when testing an AI receptionist'],
   ['pass', 'What a pass looks like'],
-  ['how-we-test', 'How Glitchtune runs this test'],
+  ['how-we-test', 'What Glitchtune’s free test includes'],
   ['faq', 'Frequently asked questions'],
   ['short', 'The short version'],
   ['related', 'Related reading'],
@@ -51,7 +53,7 @@ const scorecard = [
 
 const testCalls = [
   ['Routine question', '“What time do you close on Saturday?”', 'Correct answer, no padding'],
-  ['New booking', '“I’d like to book a cleaning next week.”', 'Offers real free slots, books one, confirms'],
+  ['New booking', '“Hi, it’s Sam Lee on 555-0142. I’d like to book a cleaning next week.”', 'Offers real free slots, books one, confirms, and does not ask again for the name and number you gave'],
   ['Change a booking', '“I need to move my Thursday appointment.”', 'Finds it, moves it, confirms the new time'],
   ['Price question', '“How much is a service call?”', 'Gives only the price you approved, or offers to have someone confirm'],
   ['Something it wasn’t told', '“Do you work on vintage boilers?”', 'Says it will check and takes details, or passes the call on. It never invents an answer.'],
@@ -86,7 +88,7 @@ const faqs: [string, string][] = [
   ],
   [
     'Can I test an AI receptionist on my real business number?',
-    'Yes. Conditional call forwarding sends only unanswered or after-hours calls to the agent, so you keep your number and your team answers as usual during the test.',
+    'Yes. Conditional call forwarding passes a call to the agent only when your line is busy or nobody answers within a set number of rings, which covers after-hours calls too. You keep your number and your team answers as usual during the test.',
   ],
   [
     'What should I test first?',
@@ -99,9 +101,10 @@ const faqs: [string, string][] = [
 ];
 
 const related = [
-  ['/blog/ai-phone-agent-for-small-business', 'AI phone agent for small business: a buyer\u2019s guide', 'what an agent does, what it costs and when not to buy one'],
-  ['/blog/why-businesses-still-lose-customers-after-missed-calls', 'Why businesses still lose customers after a missed call', 'what happens to callers who reach voicemail'],
-  ['/tools/missed-call-calculator', 'Missed call calculator', 'what unanswered calls cost you each month'],
+  ['/blog/ai-phone-agent-for-small-business', 'AI receptionist for small business: is it worth it?', 'who it suits, which kind to buy and when not to buy one'],
+  ['/blog/questions-to-ask-ai-receptionist-vendor', 'Questions to ask an AI receptionist vendor before you sign', 'the billing, contract and exit questions, with what vendors’ own terms say'],
+  ['/blog/why-businesses-still-lose-customers-after-missed-calls', 'How to count your missed calls and what they cost', 'a one-week count and the sum that turns it into money'],
+  ['/free-test-agent', 'Glitchtune’s free test agent', 'one week on your after-hours or overflow calls before you pay'],
 ];
 
 const p = 'text-ink-2 text-base leading-[1.8]';
@@ -194,6 +197,10 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
             </time>
             <span className="text-moon-dim text-xs">|</span>
             <span className="text-ink-3 text-xs">
+              Updated <time dateTime={MODIFIED}>December 21, 2026</time>
+            </span>
+            <span className="text-moon-dim text-xs">|</span>
+            <span className="text-ink-3 text-xs">
               By{' '}
               <a className="underline underline-offset-2 hover:text-white" href="/about">
                 Suriya
@@ -230,7 +237,11 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
             </p>
             <p className={p}>
               So the only test that counts is one on your calls. This guide sets out eight steps to run one on any AI receptionist (“the agent” from here on) in one to two weeks, with limited
-              risk to real customers. I'm Suriya, founder of Glitchtune. We build and run AI voice agents for small businesses, so we sell this service, and the steps below work for any vendor, us included.
+              risk to real customers. An AI receptionist is software that answers your business phone with a spoken voice, books appointments, takes messages and passes the calls you choose to a person. The same test works if you already pay a human answering service: leave it running and compare the two on the same week of calls. I'm Suriya, founder of Glitchtune. Glitchtune sets up and manages{' '}
+              <Link reloadDocument to="/ai-receptionist" className={a}>
+                AI receptionists
+              </Link>{' '}
+              for small businesses, so we sell this service, and the steps below work for any vendor, us included.
             </p>
           </section>
 
@@ -264,7 +275,7 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
               </li>
               <li className={p}>
                 <strong className="text-white font-medium">The recording rules where you operate.</strong> US federal law allows a call to be recorded when one party to it
-                consents (
+                consents, unless the recording is made to commit a crime or a civil wrong (
                 <a href="https://www.law.cornell.edu/uscode/text/18/2511" className={a} rel="noopener">
                   18 U.S.C. § 2511(2)(d)
                 </a>
@@ -273,10 +284,10 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
               </li>
             </ul>
             <p className={p}>
-              Set aside about an hour to write the test calls, a few minutes a day to read transcripts, and one to two weeks in total. If you're still deciding whether an AI phone agent fits
+              Set aside about an hour to write the test calls, a few minutes a day to read transcripts, and one to two weeks in total. If you're still deciding whether an AI receptionist fits
               your business at all, start with our{' '}
               <Link reloadDocument to="/blog/ai-phone-agent-for-small-business" className={a}>
-                AI phone agent buyer's guide
+                small-business guide to AI receptionists
               </Link>
               .
             </p>
@@ -336,8 +347,12 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
               head={['#', 'Call', 'What to say', 'What a pass looks like']}
               rows={testCalls.map((r, i) => [String(i + 1), ...r])}
             />
+            <p className={`${p} mb-4`}>
+              After calls 2, 3 and 7, open your calendar and check that the booking is really there, with the right name, number, service and time, and that the confirmation message
+              arrived. An agent that says “you're booked” without writing the booking is one of the faults buyers report most.
+            </p>
             <p className={p}>
-              Of the 12, call 5 is the most revealing. A good agent admits it doesn't know and hands over. A bad one fills the gap with something plausible and wrong, and you won't find out until a customer
+              Of the 12, call 5 is often the most revealing. A good agent admits it doesn't know and hands over. A bad one fills the gap with something plausible and wrong, and you won't find out until a customer
               repeats it back to you.
             </p>
           </Section>
@@ -352,7 +367,7 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
             <p className={`${p} mb-4`}>Two results are worth passing on:</p>
             <ul className={ul}>
               <li className={p}>
-                <strong className="text-white font-medium">The script changed the pauses.</strong> Our after-hours call first read like web copy, so we rewrote it the way people talk (short sentences, a question answered, an “uh” where a person would think). Read by the same voice on the same model, Cartesia's Parker on Sonic 3 with the same “calm” setting, it paused 9 times in a 15-second take instead of 5 times in a 10-second take: about 36 pauses a minute against 31.
+                <strong className="text-white font-medium">The script changed the pauses.</strong> Our after-hours call first read like web copy, so we rewrote it the way people talk (short sentences, a question answered, an “uh” where a person would think). Read by the same voice on the same model, Cartesia's Parker on Sonic 3 with the same “calm” setting, it paused 9 times in a 15-second take instead of 5 times in a 10-second take: about 36 pauses a minute against about 30. That is one take of each script, so read it as a pointer.
               </li>
               <li className={p}>
                 <strong className="text-white font-medium">The model changed the pitch.</strong> Reading the same rewritten script with no emotion setting on either, Cartesia's newer Sonic 3.6 model moved 5.1
@@ -365,7 +380,11 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
               <a href="/#voice" className={a}>
                 hear five AI voices read typical business calls
               </a>{' '}
-              on our homepage to calibrate your ear.
+              on our homepage to calibrate your ear, or{' '}
+              <a href="/demo" className={a}>
+                talk to our demo agent
+              </a>{' '}
+              to hear one hold a conversation.
             </p>
           </Section>
 
@@ -375,7 +394,7 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
               few rings.
             </p>
             <p className={`${p} mb-4`}>
-              Most business phone systems and carriers support conditional call forwarding, which passes a call on only when the line is busy or unanswered. Verizon's business
+              Many business phone systems and carriers offer conditional call forwarding, which passes a call on only when the line is busy or unanswered. What is available varies by carrier and area, so ask yours. Verizon's business
               lines, for example, offer it as{' '}
               <a href="https://www.verizon.com/business/answers/business-phone-features/" className={a} rel="noopener">
                 Busy Line/Don't Answer forwarding
@@ -384,7 +403,7 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
             </p>
             <ol className={ol}>
               <li className={p}>Your number stays the same, and your team answers as usual.</li>
-              <li className={p}>Calls not picked up after a set number of rings, or outside your hours, go to the agent.</li>
+              <li className={p}>Calls not picked up after a set number of rings go to the agent. That includes calls outside your hours, because nobody is there to pick up.</li>
               <li className={p}>You have a fallback, such as voicemail or a second number, in case the agent can't be reached.</li>
             </ol>
             <figure className="my-8">
@@ -418,7 +437,13 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
                 <strong className="text-white font-medium">“I don't know” loops,</strong> where the agent can't move the call forward.
               </li>
               <li className={p}>
-                <strong className="text-white font-medium">Bookings that didn't land,</strong> or landed with the wrong details.
+                <strong className="text-white font-medium">Bookings that didn't land,</strong> or landed with the wrong details. Match every “you're booked” in a transcript to an entry in your calendar.
+              </li>
+              <li className={p}>
+                <strong className="text-white font-medium">Repeated questions,</strong> where the agent asked for something the caller had already said.
+              </li>
+              <li className={p}>
+                <strong className="text-white font-medium">Spam and wrong numbers.</strong> Count them, because Step 8 asks whether you pay for them.
               </li>
               <li className={p}>
                 <strong className="text-white font-medium">Early hang-ups.</strong> Where did the caller give up, and what had the agent just said?
@@ -429,6 +454,7 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
             </ul>
             <p className={`${p} mb-4`}>Here's the kind of line to catch, from a sample transcript we wrote for illustration:</p>
             <blockquote className="bg-night-1 border-l-2 border-amber p-5 text-sm leading-relaxed">
+              <p className="text-ink-3 text-xs uppercase tracking-wider mb-3">Sample transcript, written for illustration</p>
               <p className="text-white mb-1">
                 <span className="text-ink-3 uppercase text-xs tracking-wider mr-2">Caller</span>Do you do emergency visits on Sundays?
               </p>
@@ -443,18 +469,22 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
           </Section>
 
           <Section id="step-7" title="Step 7: Test the hand-off to a person">
-            <p className={`${p} mb-4`}>The hand-off decides whether callers accept the agent at all.</p>
+            <p className={`${p} mb-4`}>The hand-off to a person is the part of the call most likely to decide whether callers accept the agent.</p>
             <p className={`${p} mb-4`}>
               Two consumer surveys pull in different directions, and the hand-off reconciles them. In SurveyMonkey's customer service research, 79% of Americans said they strongly prefer dealing with a human over an AI agent (
               <a href="https://www.surveymonkey.com/curiosity/customer-service-statistics/" className={a} rel="noopener">
                 SurveyMonkey
               </a>
-              ). But a survey of 1,087 US consumers by the voice AI company PolyAI, run in November 2026, found that 69.4% would talk to an AI voice assistant instead of waiting for a person
-              if it meant no wait at all. Nearly 68% said they'd feel comfortable using voice AI if they could be transferred to a human when needed (
+              , a study of 2,017 US adults fielded on December 10 and 11, 2025). But a survey of{' '}
+              <a href="https://poly.ai/guides/holiday-report-2026" className={a} rel="noopener">
+                1,087 US consumers by the voice AI company PolyAI
+              </a>
+              , about customer service lines in the holiday season, found that 69.4% would talk to an AI voice assistant instead of waiting for a person
+              if it meant no wait at all. Nearly 68% said they'd feel comfortable using voice AI if they could be transferred to a human when needed. Those two figures are as reported by{' '}
               <a href="https://www.tomsguide.com/ai/nearly-70-percent-of-holiday-shoppers-would-give-ai-a-chance-on-one-condition" className={a} rel="noopener">
                 Tom's Guide
               </a>
-              ). Both surveys come from companies with an interest in the topic. Taken together, they suggest people accept an AI that answers at once, as long as a person is still within
+              , which says the survey ran in November 2026. PolyAI's own page gives the first as 69%. Both surveys come from companies with an interest in the topic, and neither asked about small-business phone lines. Taken together, they suggest people accept an AI that answers at once, as long as a person is still within
               reach.
             </p>
             <p className={`${p} mb-4`}>So during your test:</p>
@@ -462,6 +492,7 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
               <li className={p}>Ask for a person on call 10 and again on at least one real call during the test week, and time how long the transfer takes.</li>
               <li className={p}>Check that the conversation so far arrives with the call, or as a note, so the caller doesn't repeat everything.</li>
               <li className={p}>Test your after-hours rule: when an urgent call comes in at night, whose phone rings, and does it?</li>
+              <li className={p}>Let one transfer ring out on purpose. Check what the agent does when nobody picks up: it should come back to the caller, take a message and tell you.</li>
               <li className={p}>
                 Confirm what the agent refuses to do, such as taking card numbers out loud. Here's{' '}
                 <Link reloadDocument to="/security" className={a}>
@@ -490,16 +521,32 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
             </p>
             <Table caption="Worked cost example on the Starter plan" head={['Item', 'Amount']} rows={costRows} />
             <p className={`${p} mb-4`}>
-              The same sum works with any vendor's rate card, so run it for every vendor you test. Per-minute and per-call plans, and flat-rate plans with call caps, can look cheap at
+              The same sum works with any vendor's rate card, so run it for every vendor you test. Our guide to{' '}
+              <Link reloadDocument to="/ai-receptionist-cost" className={a}>
+                what an AI receptionist costs
+              </Link>{' '}
+              lists dated prices from several vendors' own pricing pages. Per-minute and per-call plans, and flat-rate plans with call caps, can look cheap at
               100 calls and cost far more at your real volume.
             </p>
             <p className={`${p} mb-4`}>Before you sign, also get these in writing:</p>
             <ul className={ul}>
-              <li className={p}>the minimum term and how much notice you need to cancel;</li>
+              <li className={p}>the minimum term, how much notice you need to cancel, and how you cancel: by email, a form or a phone call;</li>
+              <li className={p}>whether the setup fee or any prepaid package is refundable, and on what conditions;</li>
+              <li className={p}>whether the price can change during the term, and how much written notice you get;</li>
+              <li className={p}>what counts as a billable call or minute, and whether spam calls, wrong numbers and hang-ups are billed;</li>
+              <li className={p}>who answers a support request, by what channel and how fast. Test it: send one change request during the week and time the reply and the fix;</li>
+              <li className={p}>whether the trial needs a card and whether it turns into a paid plan by itself;</li>
               <li className={p}>who controls your phone number and the forwarding if you leave;</li>
               <li className={p}>who owns the call recordings and transcripts, how long they're kept, and whether they're deleted when you go;</li>
               <li className={p}>what you pay in a month when calls spike well above your estimate.</li>
             </ul>
+            <p className={p}>
+              Our list of{' '}
+              <Link reloadDocument to="/blog/questions-to-ask-ai-receptionist-vendor" className={a}>
+                questions to ask an AI receptionist vendor before you sign
+              </Link>{' '}
+              goes through each of these, with what vendors' own terms say.
+            </p>
           </Section>
 
           <Section id="mistakes" title="Common mistakes when testing an AI receptionist">
@@ -521,16 +568,22 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
               <li className={p}>the cost estimate from Step 8 fits your budget.</li>
             </ul>
             <p className={p}>
-              After any change to the agent, such as new services, prices or hours, run the same 12 calls again. It takes about half an hour and catches most regressions before callers do.
+              After any change to the agent, such as new services, prices or hours, run the same 12 calls again. It takes about half an hour, and the aim is to catch a regression before a caller does.
             </p>
           </Section>
 
-          <Section id="how-we-test" title="How Glitchtune runs this test">
+          <Section id="how-we-test" title="What Glitchtune’s free test includes">
             <p className={p}>
-              We build a free test agent on your own call list, hours and hand-off rules, run the 12 calls from this guide plus calls specific to your business, then let it take your
-              after-hours or overflow calls for one week while you keep your number. We read every transcript daily, send each handed-off call to you as a live transfer with an email
-              summary, and review the numbers with you at the end of the week. If it's a no, you owe nothing and your forwarding goes back to how it was. If it's a yes, the setup fee and
-              plan start, and the agent is live in two to four weeks. If you're weighing an agent against a human service, our comparison of an{' '}
+              After a free consultation, we build a{' '}
+              <Link reloadDocument to="/free-test-agent" className={a}>
+                free test agent
+              </Link>{' '}
+              for your business. It takes your after-hours or overflow calls for one week while you keep your number, and we share the transcript of every call. If you decide not to
+              go ahead, you owe nothing. If you do, the setup fee and plan start, and setup is planned to take two to four weeks: see{' '}
+              <Link reloadDocument to="/how-it-works" className={a}>
+                how an agent goes live
+              </Link>
+              . If you're weighing an agent against a human service, our comparison of an{' '}
               <Link reloadDocument to="/compare/ai-receptionist-vs-answering-service" className={a}>
                 AI receptionist vs. an answering service
               </Link>{' '}
@@ -577,8 +630,8 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
 
           <Section id="author" title="About the author">
             <p className={`${p} mb-4`}>
-              Suriya is the founder of Glitchtune, which builds and runs AI voice agents for small businesses: designing each agent around a client's calls, connecting it to their
-              calendar and CRM, and reading its transcripts after launch. Read more{' '}
+              Suriya is the founder of Glitchtune, a small, founder-led company that sets up and manages AI receptionists for small businesses. This guide describes the test method
+              Glitchtune offers. Read more{' '}
               <Link reloadDocument to="/about" className={a}>
                 about Glitchtune and its founder
               </Link>
@@ -593,8 +646,8 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
               .
             </p>
             <p className="text-ink-3 text-sm leading-relaxed">
-              <strong className="text-ink-2 font-medium">How this guide was written:</strong> every statistic links to its source, and the survey figures were checked on their pages on
-              December 6, 2026. The voice measurements are our own, from a small informal test described in Step 4. The transcript in Step 6 is a sample written for illustration.
+              <strong className="text-ink-2 font-medium">How this guide was written:</strong> every statistic links to its source. The SurveyMonkey figure was re-read on its page on December 21, 2026. The PolyAI figures were re-read the same day on PolyAI's report
+              page and in Tom's Guide's report of the survey. The voice measurements are our own, from a small informal test described in Step 4. The transcript in Step 6 is a sample written for illustration.
               Glitchtune sells the service this guide describes, and the steps apply to any vendor.
             </p>
           </Section>
@@ -605,17 +658,16 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
               Get a free test agent built on your calls
             </h2>
             <p className="text-ink-2 text-sm mb-8 max-w-md mx-auto">
-              Hear our agent first from the{' '}
-              <a href="/" className={a}>
-                homepage
-              </a>
-              , or book a free consultation and we'll run this test on your own calls for a week.
+              <a href="/demo" className={a}>
+                Talk to the demo agent
+              </a>{' '}
+              first. Then we build a test agent that takes your after-hours or overflow calls for one week, and you read every transcript before you decide.
             </p>
             <button
               onClick={onCtaClick}
               className="inline-flex items-center gap-2 min-h-11 bg-amber hover:bg-[#ffd000] text-black font-semibold px-8 py-3.5 rounded-full transition-all hover:scale-105"
             >
-              Book a free consultation
+              Get a free test agent
               <ArrowRight className="w-4 h-4" />
             </button>
           </section>
@@ -637,12 +689,12 @@ export default function BlogTestAIReceptionist({ onCtaClick }: Props) {
                 name: 'Glitchtune',
                 logo: { '@type': 'ImageObject', url: 'https://glitchtune.com/apple-touch-icon.png', width: 180, height: 180 },
               },
-              datePublished: PUBLISHED,
-              dateModified: PUBLISHED,
+              datePublished: `${PUBLISHED}T09:00:00+00:00`,
+              dateModified: `${MODIFIED}T09:00:00+00:00`,
               inLanguage: 'en',
               mainEntityOfPage: { '@id': `${URL}#webpage` },
               image: { '@type': 'ImageObject', url: HERO, width: 1200, height: 630 },
-              keywords: ['AI receptionist', 'AI voice agent', 'free trial', 'small business phones'],
+              keywords: ['AI receptionist', 'AI answering service', 'free test', 'small business phones'],
             }),
           }}
         />
