@@ -1,3 +1,5 @@
+import { pages } from '../data/pages';
+
 // Conversion events, in GA4's recommended names. Every event goes to window.dataLayer, where Google Tag Manager or
 // any other tag can read it. Google Analytics itself loads only when the build has VITE_GA4_ID set (for example
 // G-XXXXXXXXXX in the host's environment variables); without it nothing leaves the page.
@@ -7,6 +9,15 @@ declare global {
     gtag?: (...args: unknown[]) => void;
   }
 }
+
+// Only a known public path, never query strings, fragments or form contents.
+// Keep the original entry through client-side navigation without cookies or storage.
+const publicPath = () => {
+  if (typeof window === 'undefined') return '';
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  return pages.some((item) => item.path === path) ? path : '';
+};
+export const landingPage = publicPath();
 
 export type AnalyticsEvent =
   | 'generate_lead' // a booking or contact form was sent
@@ -20,8 +31,9 @@ export function track(event: AnalyticsEvent, params: Record<string, string | num
   if (typeof window === 'undefined') return;
   window.dataLayer = window.dataLayer || [];
   // the object form is what Google Tag Manager's custom-event triggers read; gtag sends it to GA4 when loaded
-  window.dataLayer.push({ event, ...params });
-  window.gtag?.('event', event, params);
+  const context = { ...params, landing_page: landingPage, page: publicPath() };
+  window.dataLayer.push({ event, ...context });
+  window.gtag?.('event', event, context);
 }
 
 /** Load Google Analytics once the page is idle, if the build was given an ID. */

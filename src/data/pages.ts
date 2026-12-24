@@ -14,52 +14,42 @@ export const blogPostPaths = [
   '/blog/why-businesses-still-lose-customers-after-missed-calls',
 ];
 
-// every solution page gained its own guide section on 2026-12-04
-// the trade pages were retitled and two were added on 2026-12-20
-const SOLUTIONS_LASTMOD: Record<string, string> = {
-  '/solutions/plumbing': '2026-12-20',
-  '/solutions/hvac': '2026-12-20',
-  '/solutions/home-services': '2026-12-20',
-  '/solutions/legal': '2026-12-20',
-  '/solutions/real-estate': '2026-12-20',
-  '/solutions/healthcare': '2026-12-20',
-  '/solutions/dental': '2026-12-20',
-  '/use-cases/after-hours': '2026-12-20',
-};
+// Includes changes to shared trial terms and related links on solution pages.
+const SOLUTIONS_LASTMOD = '2026-12-25';
 
 export const pages: SitePage[] = [
-  { path: '/', lastmod: '2026-12-05' },
-  { path: '/pricing', lastmod: '2026-12-20' },
-  { path: '/ai-receptionist-cost', lastmod: '2026-12-20' },
-  { path: '/free-test-agent', lastmod: '2026-12-20' },
+  { path: '/', lastmod: '2026-12-25' },
+  { path: '/pricing', lastmod: '2026-12-25' },
+  { path: '/ai-receptionist-cost', lastmod: '2026-12-25' },
+  { path: '/free-test-agent', lastmod: '2026-12-25' },
   { path: '/demo', lastmod: '2026-12-20' },
   { path: '/how-it-works', lastmod: '2026-12-20' },
-  { path: '/ai-voice-agent-services', lastmod: '2026-12-05' },
-  { path: '/ai-phone-agent', lastmod: '2026-12-05' },
-  { path: '/ai-receptionist', lastmod: '2026-12-20' },
+  { path: '/ai-voice-agent-services', lastmod: '2026-12-25' },
+  { path: '/ai-phone-agent', lastmod: '2026-12-25' },
+  { path: '/ai-receptionist', lastmod: '2026-12-25' },
   { path: '/ai-call-automation', lastmod: '2026-12-10' },
   { path: '/conversational-ai-services', lastmod: '2026-12-05' },
-  { path: '/faq', lastmod: '2026-12-05' },
+  { path: '/faq', lastmod: '2026-12-25' },
   { path: '/compare/ai-voice-agents-vs-call-centers', lastmod: '2026-12-05' },
-  { path: '/compare/ai-receptionist-vs-answering-service', lastmod: '2026-12-20' },
+  { path: '/compare/ai-receptionist-vs-answering-service', lastmod: '2026-12-25' },
   { path: '/compare/build-vs-buy-ai-receptionist', lastmod: '2026-12-20' },
   ...alternativeLinks.map((a) => ({ path: a.path, lastmod: a.checked })),
   { path: '/blog', lastmod: '2026-12-21' },
   ...blogPostPaths.map((path) => ({ path, lastmod: '2026-12-21' })),
   { path: '/blog/test-ai-receptionist-before-you-pay', lastmod: '2026-12-21' },
-  { path: '/tools/missed-call-calculator', lastmod: '2026-12-05' },
+  { path: '/tools/missed-call-calculator', lastmod: '2026-12-25' },
   { path: '/about', lastmod: '2026-12-05' },
   { path: '/security', lastmod: '2026-12-05' },
   { path: '/privacy', lastmod: '2026-12-04' },
   { path: '/terms', lastmod: '2026-12-04' },
-  { path: '/solutions', lastmod: '2026-12-20' },
-  ...solutionLinks.map((s) => ({ path: s.path, lastmod: SOLUTIONS_LASTMOD[s.path] ?? '2026-12-04' })),
+  { path: '/solutions', lastmod: '2026-12-25' },
+  ...solutionLinks.map((s) => ({ path: s.path, lastmod: SOLUTIONS_LASTMOD })),
 ];
 
 /** The home page's head: index.html carries it, and inner pages restore it when the visitor goes back home. */
 export const HOME_HEAD = {
-  title: 'AI Receptionist & Phone Answering for Small Business | Glitchtune',
+  title: 'AI Receptionist for Small Business, 24/7 | Glitchtune',
   description:
-    'A managed AI receptionist that answers, books and follows up on your business calls. $297 a month plus $997 setup, after a free test agent on your real calls.',
+    'An AI receptionist for small businesses that answers calls and books appointments 24/7. Test it free for a week. From $297 a month plus $997 setup.',
   canonical: 'https://glitchtune.com/',
 };

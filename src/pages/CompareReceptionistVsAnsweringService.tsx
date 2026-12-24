@@ -151,7 +151,7 @@ export default function CompareReceptionistVsAnsweringService({ onCtaClick }: Pr
           ))}
         </div>
         <p className="text-ink-2 text-base leading-relaxed mt-8">
-          Plenty of businesses use both: the AI receptionist for bookings, routine questions and the overflow, and people for the calls that need them. If you are unsure, test a free agent on your own calls before you decide.
+          If you need an alternative to hiring a receptionist for peak hours, try <a className="text-amber underline underline-offset-4 decoration-amber/30" href="/use-cases/overflow-call-answering">overflow answering</a>. Your team still takes live transfers. Choose a staffed service if you need the vendor to supply that person.
         </p>
       </section>
 

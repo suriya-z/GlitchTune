@@ -9,7 +9,6 @@ export default function NotFound() {
     const was = robots?.getAttribute('content');
     robots?.setAttribute('content', 'noindex');
     return () => {
-      document.title = 'AI Voice Systems for Inbound & Outbound Customer Calls | Glitchtune';
       if (robots && was) robots.setAttribute('content', was);
     };
   }, []);

@@ -187,18 +187,16 @@ export default function FAQ({ onCtaClick }: Props) {
   return (
     <div className="pt-12 min-h-screen bg-night-0">
       <SEOHead
-        title="AI Voice Agent FAQ | Glitchtune"
-        description="Pricing, setup time, integrations, compliance, and what happens when the AI gets stuck. Straight answers, no fluff."
+        title="AI Receptionist FAQ | Setup, Calls and Support | Glitchtune"
+        description="Find out how Glitchtune connects your number and calendar, what setup costs, how long it takes and when your team takes over a call."
         canonical="https://glitchtune.com/faq"
+        page={faqSchema}
       />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+
 
 
       {/* Hero */}

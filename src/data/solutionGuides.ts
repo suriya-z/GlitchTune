@@ -4,6 +4,20 @@
 export type Guide = { title: string; paras: string[]; measure: string[] };
 
 export const guides: Record<string, Guide> = {
+  "overflow-call-answering": {
+    "title": "Test a busy line before you forward real calls",
+    "paras": [
+      "Look at a week of calls during business hours. Separate calls that rang out from calls that reached a busy line. Remove repeat attempts from the same customer and mark any jobs you won on a callback. Those are jobs you already had.",
+      "Ask your carrier whether call waiting or voicemail takes priority over conditional forwarding. With the desk occupied, dial in from a second phone. Then leave the desk free and let it ring past the agreed limit. Finally, answer promptly and check that the agent stays out of the call. Try a failed transfer as well.",
+      "During the free one-week test, match each transcript to a booking, a message or a transfer. For example, 40 forwarded calls a week at three minutes each would use about 520 minutes a month. Starter includes 1,000 minutes for $297 a month plus $997 once for setup. Compare the cost with the margin on extra jobs you actually complete."
+    ],
+    "measure": [
+      "Calls the desk answered before forwarding kicked in",
+      "Forwarded calls that still went to voicemail",
+      "New bookings you can match to a calendar entry",
+      "Transfers that reached the backup without looping"
+    ]
+  },
   "healthcare": {
     "title": "How we set up an agent for a clinic front desk",
     "paras": [
@@ -135,7 +149,7 @@ export const guides: Record<string, Guide> = {
     "paras": [
       "Plumbing calls do not wait for office hours. A pipe bursts at night, a water heater fails on a Sunday, a drain backs up before guests arrive. During the day the people who could answer are under a sink or driving between jobs. The call that costs most is the homeowner with water on the floor: they ring the next plumber in the search results straight away, and that job is gone. Callers want to know when someone will arrive, not that a message was taken.",
       "Before kickoff you give us your service area by zip code or postcode, the jobs you take and the ones you turn down, and how long each kind of visit blocks a plumber. Tell us who is on call each night and weekend and how they want to be reached. Give us the questions that sort an emergency from a job for the morning, such as whether water is still running, whether the main valve is off and whether sewage is involved. If you charge an after-hours call-out fee, tell us the amount and whether the agent may quote it.",
-      "After every call you get the transcript and the caller's name, number, address and problem by text or email, so nothing waits in a voicemail box. The agent reads only the safety instructions you approve, such as shutting off the main valve, and for a gas smell it tells the caller to leave the building and call the gas company or emergency services, then transfers the call. It does not talk callers through repairs and gives no price you have not set in advance. A sensible start is after-hours and overflow calls only, widening it once you have read a few weeks of transcripts."
+      "A good test for a plumbing answering service with scheduling is to call twice about the same slow drain. Give an address inside your service area first, then one just outside it. Check that only the first call creates a visit. For a third call, describe an active leak and check who gets the transfer. Review each transcript against the job board before deciding whether to forward more calls."
     ],
     "measure": [
       "Night and weekend calls answered, against the voicemails you had before",
@@ -147,7 +161,7 @@ export const guides: Record<string, Guide> = {
   "hvac": {
     "title": "Getting an HVAC phone line ready for the first cold snap",
     "paras": [
-      "HVAC calls follow the weather. The first cold night of autumn and the first hot week of summer bring more calls in a day than the office can pick up, and many arrive after closing, when someone gets home to a house that will not heat or cool. Between those peaks the phone is quiet, which makes staffing for the peak expensive. The call that costs most is a no-heat or no-cool call that reaches voicemail, because the caller rings the next company on the list straight away.",
+      "An HVAC after-hours answering service has two different jobs on the first hot weekend. A caller asking for a tune-up needs an open visit window. A caller with no cooling may need your on-call technician. Give us the questions your dispatcher uses to tell those calls apart. Test both calls before the season starts and look for a calendar entry in one case and a completed transfer in the other.",
       "Before kickoff you give us your service area, the brands and systems you work on, and how long a diagnostic, a tune-up and an install each block a technician. You set the rule for what counts as urgent: for example, no heat below a set outdoor temperature, or any call from a home with an elderly person, an infant or someone unwell. Tell us who is on call, how to reach them, your diagnostic fee if the agent may quote it, and how many emergency slots you hold back each day.",
       "After every call you get the transcript and the caller's details by text or email. For a gas or burning smell or a carbon monoxide alarm, the agent tells the caller to leave the home and call the gas company or emergency services, using the wording you approve, then transfers the call. It does not diagnose a system over the phone or promise an arrival time you have not given it. Maintenance reminders and follow-ups on quotes are outbound calls, so you settle consent and call hours with your own counsel first. A sensible start is after-hours and overflow calls, adding daytime calls before the next season."
     ],
@@ -245,7 +259,7 @@ export const guides: Record<string, Guide> = {
   "appointment-scheduling": {
     "title": "The calendar rules an agent needs before booking",
     "paras": [
-      "Booking calls cluster at the edges of the day. People ring before work, at lunch and just after closing, and Monday brings the requests that piled up over the weekend. The calls that cost most are reschedules that never get through, because an unfilled gap is time you still pay for. Callers expect to hear two or three real options, not a list of every open slot, and to leave the call with a time they will not have to confirm again.",
+      "An answering service that books appointments needs permission to read openings and save a booking. Test a caller in a different time zone. Ask for a slot near closing, move it to another day and compare the time read back with the invitation and the calendar. The old slot should open up again. If all the agent can do is send a request, the caller should hear who will confirm it.",
       "Before kickoff, you give us every appointment type with its length, who can deliver it and where. You tell us the minimum notice for booking and for cancelling, how far ahead people may book, and which slots you hold back for urgent cases or existing clients. You list the questions to ask first, such as whether this is a first visit, and your rules for deposits, late arrivals and repeat no-shows, so the agent offers only times you would accept.",
       "An appointment can reveal more than it seems, such as the service a person booked or where they will be and when. The agent confirms identity before it reads out or changes an existing booking, and it sends reminders only to the contact details on file. If you take deposits, payment goes through the secure method you already use and is never spoken on the call. Any rules on reminder messages and data retention in your field are yours to confirm with your own counsel."
     ],

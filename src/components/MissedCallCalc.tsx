@@ -4,6 +4,8 @@ import { track } from '../lib/analytics';
 // The missed-call calculator itself: three numbers in, the monthly and yearly loss out. The calculator page and
 // the cost guide both show it. Nothing typed here leaves the browser.
 const STARTER = 297;
+const SETUP = 997;
+const FIRST_YEAR = STARTER * 12 + SETUP;
 const WEEKS_PER_MONTH = 52 / 12;
 
 const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
@@ -60,7 +62,7 @@ export default function MissedCallCalc({ onCtaClick }: { onCtaClick: () => void 
   const customersMonth = v.missed * WEEKS_PER_MONTH * (v.rate / 100);
   const lostMonth = customersMonth * v.value;
   const lostYear = lostMonth * 12;
-  const breakEven = v.value > 0 ? Math.ceil(STARTER / v.value) : null;
+  const breakEven = v.value > 0 ? Math.ceil(FIRST_YEAR / v.value) : null;
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
@@ -102,7 +104,7 @@ export default function MissedCallCalc({ onCtaClick }: { onCtaClick: () => void 
       </form>
 
       <div className="border border-amber/40 p-6 md:p-8 flex flex-col" aria-live="polite">
-        <p className="text-ink-3 text-xs uppercase tracking-wider mb-2">Lost to missed calls</p>
+        <p className="text-ink-3 text-xs uppercase tracking-wider mb-2">Revenue at risk</p>
         <p className="text-white text-5xl md:text-6xl font-black tabular-nums mb-1">{usd(lostMonth)}</p>
         <p className="text-ink-2 text-sm mb-8">a month, or {usd(lostYear)} a year</p>
         <dl className="space-y-3 text-sm border-t border-line pt-6 mb-8">
@@ -111,18 +113,18 @@ export default function MissedCallCalc({ onCtaClick }: { onCtaClick: () => void 
             <dd className="text-white tabular-nums">{num(v.missed * WEEKS_PER_MONTH)}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="text-ink-2">Customers lost a month</dt>
+            <dt className="text-ink-2">Potential customers</dt>
             <dd className="text-white tabular-nums">{num(customersMonth)}</dd>
           </div>
           <div className="flex justify-between gap-4">
             <dt className="text-ink-2">Glitchtune Starter plan</dt>
-            <dd className="text-white tabular-nums">{usd(STARTER)} a month + {usd(997)} setup</dd>
+            <dd className="text-white tabular-nums">{usd(STARTER)} a month + {usd(SETUP)} setup</dd>
           </div>
         </dl>
         <p className="text-ink-2 text-sm leading-relaxed mb-6">
           {breakEven === null
-            ? 'Enter what a customer is worth to see how many saved calls would cover the plan.'
-            : `Winning back ${breakEven} ${breakEven === 1 ? 'customer' : 'customers'} a month would cover the Starter plan's monthly fee.`}
+            ? 'Enter the revenue per customer to compare with the first year of Starter.'
+            : `At this value, ${breakEven} extra ${breakEven === 1 ? 'customer' : 'customers'} would cover ${usd(FIRST_YEAR)} in year-one fees before job costs or overages.`}
         </p>
         <button
           type="button"

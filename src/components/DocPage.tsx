@@ -66,7 +66,7 @@ export default function DocPage({ path, title, seoTitle, description, kicker, up
   const date = new Date(`${updated}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   return (
     <div className="min-h-screen bg-night-0 pt-20 pb-24">
-      <SEOHead title={`${seoTitle ?? title} | Glitchtune`} description={description} canonical={`https://glitchtune.com${path}`} page={page} />
+      <SEOHead simpleBreadcrumb title={`${seoTitle ?? title} | Glitchtune`} description={description} canonical={`https://glitchtune.com${path}`} page={page} />
       {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />}
       <article className="lf">
         <header className="mb-14">

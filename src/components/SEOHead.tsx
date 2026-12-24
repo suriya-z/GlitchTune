@@ -1,16 +1,54 @@
 import { useEffect } from 'react';
-import { HOME_HEAD } from '../data/pages';
+import { HOME_HEAD, pages } from '../data/pages';
 
 export interface SEOHeadProps {
   title: string;
   description: string;
   canonical: string;
+  simpleBreadcrumb?: boolean;
   ogTitle?: string;
   ogDescription?: string;
   ogType?: string;
   ogImage?: string;
-  /** for the page node scripts/prerender.js writes: a narrower type (AboutPage, CollectionPage) and links such as mainEntity */
+  /** for the page node rendered with each route: a narrower type (AboutPage, CollectionPage) and links such as mainEntity */
   page?: { '@type'?: string } & Record<string, unknown>;
+}
+
+// Render page data with the route so the HTML and client-side navigation agree.
+const encode = (node: object) => JSON.stringify(node).replace(/</g, '\\u003c');
+
+function PageData({ title, description, canonical, page, simpleBreadcrumb }: SEOHeadProps) {
+  const home = canonical === HOME_HEAD.canonical;
+  const name = title.replace(/ \| Glitchtune.*$/, '');
+  const path = new URL(canonical).pathname;
+  const webPage = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name,
+    description,
+    inLanguage: 'en',
+    dateModified: pages.find((item) => item.path === path)?.lastmod,
+    isPartOf: { '@id': 'https://glitchtune.com/#website' },
+    publisher: { '@id': 'https://glitchtune.com/#organization' },
+    ...(home ? { about: { '@id': 'https://glitchtune.com/#organization' }, mainEntity: { '@id': 'https://glitchtune.com/#service' } } : {}),
+    ...page,
+    '@id': canonical + '#webpage',
+    url: canonical,
+  };
+  const trail = simpleBreadcrumb && {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: HOME_HEAD.canonical },
+      { '@type': 'ListItem', position: 2, name, item: canonical },
+    ],
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: encode(webPage) }} />
+      {trail && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: encode(trail) }} />}
+    </>
+  );
 }
 
 /**
@@ -26,6 +64,7 @@ export default function SEOHead(props: SEOHeadProps) {
 
   useEffect(() => {
     document.title = title;
+    document.querySelector('meta[name="robots"]')?.setAttribute('content', 'index, follow, max-image-preview:large, max-snippet:-1');
 
     const setMeta = (name: string, content: string, attr = 'name') => {
       let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
@@ -67,5 +106,5 @@ export default function SEOHead(props: SEOHeadProps) {
     };
   }, [title, description, canonical, ogTitle, ogDescription, ogType, ogImage]);
 
-  return null;
+  return <PageData {...props} />;
 }

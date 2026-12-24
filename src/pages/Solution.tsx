@@ -3,6 +3,7 @@ import { Check, Phone, Rocket, User, Zap } from 'lucide-react';
 import Btn from '../components/Btn';
 import SEOHead from '../components/SEOHead';
 import SolutionCard from '../components/SolutionCard';
+import { overflow, useCaseLinks } from '../data/solutionLinks';
 import { solutions } from '../data/solutions';
 import { forSolution, trustLinks, type PageLink } from '../data/crossLinks';
 import NotFound from './NotFound';
@@ -16,8 +17,8 @@ const always = [
 ];
 const shared: [string, string][] = [
   ['How long until the agent is live?', 'Two to four weeks from kickoff to live calls. Appointment booking alone can go live in under a week.'],
-  ['What does the agent connect to?', 'CRMs, calendars, helpdesks and telephony, including Salesforce, HubSpot, Calendly, Zendesk and Twilio. If your system has an API, we can connect to it.'],
-  ['Is there a free trial of the agent?', 'Yes. After a free consultation we build a proof-of-concept agent for your use case, and you test it on real calls before committing.'],
+  ['What does the agent connect to?', 'CRMs, calendars, helpdesks and telephony, including Salesforce, HubSpot, Calendly, Zendesk and Twilio. We check your account permissions and workflow before promising a connection.'],
+  ['What does a test cost?', 'The one-week test on after-hours or overflow calls is free. Starter costs $297 a month for 1,000 inbound minutes plus $997 once for setup.'],
 ];
 
 /** One solution: an industry or a use case, found by the address of the page. */
@@ -27,15 +28,30 @@ export default function Solution({ onCtaClick }: { onCtaClick: () => void }) {
   if (at < 0) return <NotFound />;
   const s = solutions[at];
   const url = `https://glitchtune.com${s.path}`;
-  // three more of the same kind, in order after this one
-  const kin = solutions.filter((x) => x.kind === s.kind);
-  const here = kin.indexOf(s);
-  const more = [1, 2, 3].map((n) => kin[(here + n) % kin.length]);
+  // Keep the three existing card slots. Pair common buying decisions and
+  // preserve the original rotation on pages without a specific next step.
+  const related: Record<string, string[]> = {
+    plumbing: ['hvac', 'home-services', 'automotive'],
+    hvac: ['plumbing', 'home-services', 'automotive'],
+    'home-services': ['plumbing', 'hvac', 'automotive'],
+    'inbound-calls': [overflow.slug, 'after-hours', 'appointment-scheduling'],
+    'after-hours': [overflow.slug, 'appointment-scheduling', 'inbound-calls'],
+    'appointment-scheduling': ['lead-qualification', 'after-hours', overflow.slug],
+    [overflow.slug]: ['after-hours', 'appointment-scheduling', 'lead-qualification'],
+  };
+  const kin = s.kind === 'industry' ? solutions.filter((x) => x.kind === s.kind) : useCaseLinks;
+  const here = kin.findIndex((x) => x.slug === s.slug);
+  const more = related[s.slug]?.map((slug) => solutions.find((x) => x.slug === slug)!)
+    ?? [1, 2, 3].map((n) => kin[(here + n) % kin.length]);
   const rel = forSolution(s);
   const relGroups: [string, PageLink[]][] = [
     ['Services', rel.services],
     [s.kind === 'industry' ? 'Use cases' : 'Industries', rel.other],
-    ['Read first', rel.posts],
+    ['Read first', rel.posts.map((post) =>
+      post.path === '/blog/ai-phone-agent-for-small-business' && rel.services.some((link) => link.path === '/ai-receptionist')
+        ? { path: '/tools/missed-call-calculator', label: 'Missed call cost calculator' }
+        : post
+    )],
     ['Before you buy', trustLinks],
   ];
   // what the page offers: the agent for this industry (its audience) or for this kind of call (its service type)
@@ -44,11 +60,12 @@ export default function Solution({ onCtaClick }: { onCtaClick: () => void }) {
     '@type': 'Service',
     '@id': `${url}#service`,
     name: s.title,
-    serviceType: s.kind === 'industry' ? 'AI receptionist' : s.name,
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+    serviceType: s.seoTitle ?? s.title,
     description: s.lead,
     url,
     provider: { '@id': 'https://glitchtune.com/#organization' },
-    isRelatedTo: { '@id': 'https://glitchtune.com/#service' },
+    isRelatedTo: rel.services.map(({ path }) => ({ '@id': 'https://glitchtune.com' + path + '#service' })),
     ...(s.kind === 'industry' ? { audience: { '@type': 'BusinessAudience', audienceType: s.name } } : {}),
   };
   const crumbs = {
@@ -63,7 +80,7 @@ export default function Solution({ onCtaClick }: { onCtaClick: () => void }) {
 
   return (
     <main id="main" className="s" tabIndex={-1}>
-      <SEOHead title={`${s.title} | Glitchtune`} description={s.lead} canonical={url} ogTitle={s.title} ogDescription={s.lead} page={{ mainEntity: { '@id': `${url}#service` } }} />
+      <SEOHead title={`${s.seoTitle ?? s.title} | Glitchtune`} description={s.lead} canonical={url} ogTitle={s.seoTitle ?? s.title} ogDescription={s.lead} page={{ mainEntity: { '@id': `${url}#service` } }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
 
@@ -130,11 +147,11 @@ export default function Solution({ onCtaClick }: { onCtaClick: () => void }) {
             ))}
           </ol>
           <ul className="how__small">
-            {always.map((item) => (
+            {always.map((item, index) => (
               <li key={item.title}>
                 <item.icon aria-hidden="true" />
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+                <h3>{s.slug === overflow.slug && index === 0 ? 'Your team answers first' : item.title}</h3>
+                <p>{s.slug === overflow.slug && index === 0 ? 'Only busy or unanswered calls forward.' : item.text}</p>
               </li>
             ))}
           </ul>

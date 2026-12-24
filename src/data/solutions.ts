@@ -6,6 +6,7 @@ import { solutionLinks, type SolutionLink } from './solutionLinks';
 import { guides, type Guide } from './solutionGuides';
 
 type Detail = {
+  seoTitle?: string;
   /** the page's h1 */
   title: string;
   lead: string;
@@ -25,6 +26,36 @@ type Detail = {
 export type Solution = SolutionLink & Detail & { guide: Guide };
 
 const detail: Record<string, Detail> = {
+  'overflow-call-answering': {
+    title: 'Overflow call answering service',
+    lead: 'Your team gets the first chance to answer. When the line is busy or nobody picks up, an AI receptionist takes the call, books a slot or sends a message.',
+    callsTitle: 'When your team is busy',
+    calls: [
+      ['Two calls at once', 'Your receptionist stays with the first caller. A busy-line rule sends the next call to the agent.'],
+      ['Nobody picks up', 'Set a ring limit with your phone provider. Test that the call forwards before voicemail takes it.'],
+      ['A new booking', 'The agent checks your connected calendar and confirms an open time. If it cannot verify a slot, your team gets a request.'],
+      ['A caller needs help', 'Name a separate person or extension for transfers so a call never has to start again at the busy desk.'],
+    ],
+    desk: 'Overflow line',
+    talk: [
+      ['agent', 'Hi, I’m the AI assistant. The office is on another call. How can I help?'],
+      ['caller', 'Can I get a window estimate on Friday? My ZIP code is 30306.'],
+      ['agent', 'We cover your ZIP code. I have Friday at 10 AM for an estimate. Does that work?'],
+      ['caller', 'Yes, please text me the details.'],
+      ['agent', 'You’re booked for Friday at 10. I’ve sent your confirmation.'],
+    ],
+    done: [
+      ['Calendar', 'Estimate, Fri 10 AM'],
+      ['Text message', 'Confirmation sent'],
+      ['Office', 'Call summary sent'],
+    ],
+    handoff: 'For a disputed bill or a request to speak to a person, use your designated backup. Agree on a callback message if that person is unavailable.',
+    faq: [
+      ['Do we have to change numbers?', 'You keep your business number. Check which busy and no-answer forwarding rules your provider supports. Save the original settings so you can restore them and test the line afterward.'],
+      ['Is overflow the same as after-hours coverage?', 'Overflow depends on whether someone answers during your working day. After-hours coverage follows your opening hours. Test the rule that matches when you actually miss calls.'],
+      ['Who takes a live transfer?', 'Someone on your team. If you need a supplier to provide a human receptionist for every call, choose a staffed answering service.'],
+    ],
+  },
   healthcare: {
     title: 'AI receptionist for medical offices',
     lead: 'An agent that answers the clinic phone, books and moves visits, and reminds patients the day before. Each change lands in your calendar during the call.',
@@ -145,7 +176,8 @@ const detail: Record<string, Detail> = {
   },
   automotive: {
     title: 'AI voice agents for automotive',
-    lead: 'An agent for dealerships and workshops. It books service, reserves the loaner car and calls customers whose service is due.',
+    seoTitle: 'Automotive Answering Service for Auto Repair Shops',
+    lead: 'An AI receptionist for auto repair shops and dealerships. It collects vehicle details, books service drop-offs and calls customers when maintenance is due.',
     callsTitle: 'The calls a dealership gets',
     calls: [
       ['Service booking', 'It offers the open mornings and books the bay.'],
@@ -282,7 +314,8 @@ const detail: Record<string, Detail> = {
   },
   plumbing: {
     title: 'AI receptionist for plumbers',
-    lead: 'An AI receptionist and answering service for plumbers. It answers nights, weekends and while you are on a job, books the visit and sends leaks to whoever is on call.',
+    seoTitle: 'Plumbing Answering Service with Scheduling',
+    lead: 'A plumbing answering service for busy crews. Your AI receptionist checks the ZIP code, books open visit windows and routes urgent calls to the plumber on duty.',
     callsTitle: 'The calls a plumbing company gets',
     calls: [
       ['Emergencies', 'Burst pipes, sewage backing up, no water. Sorted by the questions you write and sent to the plumber on call.'],
@@ -292,26 +325,27 @@ const detail: Record<string, Detail> = {
     ],
     desk: 'Plumbing line',
     talk: [
-      ['caller', 'There is water coming through my kitchen ceiling.'],
-      ['agent', 'I am sorry. Do you know where your main shut-off valve is, and can you turn it off safely?'],
-      ['caller', 'Yes, it is off now. It has stopped dripping.'],
-      ['agent', 'Good. Because the water is off, I can book the first visit tomorrow, 7 to 9 AM. If it starts again tonight, call back and I will connect you to the plumber on call.'],
+      ['caller', 'I need a plumber for a slow kitchen drain. My ZIP code is 30306.'],
+      ['agent', 'We cover that area. Is anything overflowing, or is the sink draining slowly?'],
+      ['caller', 'Just slowly. Please book the first opening tomorrow morning.'],
+      ['agent', 'You’re booked for tomorrow, 7 to 9 AM. I’ve sent the visit window by text.'],
     ],
     done: [
-      ['Job board', 'Leak, tomorrow 7 to 9 AM'],
-      ['Message to owner', 'Transcript and address sent'],
+      ['Job board', 'Drain, tomorrow 7 to 9 AM'],
+      ['Message to owner', 'Drain job and ZIP sent'],
       ['Text message', 'Visit window sent'],
     ],
     handoff: 'Active flooding, sewage, a gas smell and anything unsafe are transferred to the plumber on call at once.',
     faq: [
-      ['Is this an answering service or an AI receptionist?', 'It does the job of both. Like an answering service it picks up when you cannot, after hours included. Unlike most, it books the visit during the call instead of only taking a message. A person still takes the calls you choose: you set the rules.'],
+      ['Can the answering service schedule plumbing jobs?', 'Yes, with calendar access. Give us your ZIP codes, job types and visit lengths. The AI receptionist checks those rules before offering a window. A leak that meets your urgent criteria goes to your plumber instead.'],
       ['Does it work with ServiceTitan, Jobber or Housecall Pro?', 'It depends on your plan and account. If your system gives us API access, we connect the agent so the job is written during the call. We check your own account before you sign anything. If a direct link is not possible, the agent sends the job request to your dispatcher by text or email to confirm. These platforms also sell their own AI answering add-ons, and if yours covers what you need it may be the simpler choice.'],
       ['Can it tell an emergency from a job that can wait?', 'It asks the questions you give it, such as whether water is still running and whether the main valve is off, and follows your rule for each answer. It does not diagnose, and it does not talk callers through repairs.'],
     ],
   },
   hvac: {
     title: 'AI receptionist for HVAC companies',
-    lead: 'An AI receptionist and answering service for HVAC companies. It answers no-heat and no-cool calls day and night, books the visit and transfers the urgent ones.',
+    seoTitle: 'HVAC Answering Service for After-Hours Calls',
+    lead: 'An HVAC answering service for nights, weekends and peak season. Your AI receptionist books routine visits and routes urgent calls to your on-call technician.',
     callsTitle: 'The calls an HVAC company gets',
     calls: [
       ['No heat, no cooling', 'Sorted by your rules: who is in the home, how cold or hot it is, and whether it can wait until morning.'],
@@ -333,14 +367,15 @@ const detail: Record<string, Detail> = {
     ],
     handoff: 'A gas or burning smell, a carbon monoxide alarm and the no-heat or no-cool cases you define are transferred to the technician on call at once.',
     faq: [
-      ['Is this an answering service or an AI receptionist?', 'It does the job of both. Like an after-hours answering service it picks up when the office is closed. Unlike most, it books the visit during the call instead of only taking a message. A person still takes the calls you choose: you set the rules.'],
+      ['Who answers after hours for my HVAC company?', 'An AI receptionist takes the call. It can book a tune-up for your next opening or transfer a no-heat call under your rules. Your technician handles the live transfer. Choose a staffed service if every caller needs a person.'],
       ['Does it work with ServiceTitan, Jobber or Housecall Pro?', 'It depends on your plan and account. If your system gives us API access, we connect the agent so the job is written during the call. We check your own account before you sign anything. If a direct link is not possible, the agent sends the job request to your dispatcher by text or email to confirm. These platforms also sell their own AI answering add-ons, and if yours covers what you need it may be the simpler choice.'],
-      ['What happens on the first hot or cold day of the season?', 'The agent answers every caller at once, so nobody gets a busy signal or voicemail. It books the routine visits into your open windows and sends only the urgent cases to the technician on call.'],
+      ['How do I compare HVAC answering services?', 'Test three peak-season calls with each provider. Ask for a weekend repair outside your service area, a tune-up on a full day and an urgent transfer. Check the calendar and who actually picked up.'],
     ],
   },
   'home-services': {
     title: 'AI receptionist for home service businesses',
-    lead: 'An AI receptionist for electricians, roofers, cleaners and other trades. It takes the job details, books the visit and sends emergencies to whoever is on call.',
+    seoTitle: 'AI Receptionist for Home Services',
+    lead: 'An AI receptionist for electricians, roofers and cleaning crews. It checks your service area, books estimates and passes urgent calls to your on-call team.',
     callsTitle: 'The calls a service business gets',
     calls: [
       ['New jobs', 'What is wrong, where, and when someone can come.'],
@@ -453,7 +488,8 @@ const detail: Record<string, Detail> = {
 
   'inbound-calls': {
     title: 'AI voice agents for inbound calls',
-    lead: 'An agent that picks up every call to your number on the first ring, works out what the caller needs and either handles it or hands it to the right person.',
+    seoTitle: 'AI Phone Answering Service for Small Business',
+    lead: 'An inbound AI voice agent answers your business number, books appointments and takes messages. Calls that need a person reach your team with notes.',
     callsTitle: 'What the agent does with a call',
     calls: [
       ['Answers', 'First ring, any hour, however many calls arrive together.'],
@@ -476,7 +512,7 @@ const detail: Record<string, Detail> = {
     handoff: 'You set the rules and thresholds. Past them, the call goes to a person with everything said so far.',
     faq: [
       ['Does it replace my phone menu?', 'It can. Callers say what they need and the agent handles or routes the call, so nobody has to press 1 for sales.'],
-      ['What if many people call at once?', 'Each caller is answered on the first ring. Call volume does not change how fast the agent picks up.'],
+      ['What if many people call at once?', 'You can route all inbound calls to the agent or let your team answer first. For backup only, check how your phone system handles a busy line and simultaneous calls.'],
     ],
   },
   'outbound-calls': {
@@ -509,7 +545,8 @@ const detail: Record<string, Detail> = {
   },
   'appointment-scheduling': {
     title: 'AI voice agents for appointment scheduling',
-    lead: 'An agent that books, moves and cancels appointments on the phone and writes each change into your calendar before the call ends.',
+    seoTitle: 'AI Answering Service That Books Appointments',
+    lead: 'An AI phone agent checks your calendar during the call, books an open slot and sends confirmation. Callers can reschedule or cancel by phone, too.',
     callsTitle: 'What it does with your calendar',
     calls: [
       ['Books', 'It checks real availability and offers times that fit.'],
@@ -531,13 +568,14 @@ const detail: Record<string, Detail> = {
     ],
     handoff: 'Requests outside your booking rules, such as a double slot or a new kind of client, go to your staff.',
     faq: [
-      ['Which calendars does it work with?', 'Calendars such as Google Calendar, Calendly and Acuity, and custom scheduling systems. If yours has an API, we can connect to it.'],
-      ['Does it respect my booking rules?', 'Yes. Provider availability, visit length, buffer times and multi-step appointments are supported. The agent follows the rules in your calendar.'],
+      ['Which calendars does it work with?', 'We work with Google Calendar, Calendly and Acuity. For a custom system, check read and write access first. Without that access the agent can take a request for your staff to confirm.'],
+      ['What if the slot disappears during the call?', 'Test this by taking the offered slot from a second calendar. Check that the agent offers another time or passes the request to staff. Only a saved appointment should get a confirmation.'],
     ],
   },
   'lead-qualification': {
     title: 'AI voice agents for lead qualification',
-    lead: 'An agent that calls or answers every new lead, asks the questions your sales team cares about and books the ones worth a meeting.',
+    seoTitle: 'AI Lead Qualification for Inbound Sales Calls',
+    lead: 'An AI phone agent asks new callers about budget, timing and fit. It books qualified leads into your calendar and hands exceptions to your sales team.',
     callsTitle: 'What it does with a lead',
     calls: [
       ['Reaches them', 'New enquiries get a call while they still remember sending the form.'],
@@ -593,7 +631,8 @@ const detail: Record<string, Detail> = {
   },
   'after-hours': {
     title: 'AI after-hours answering service',
-    lead: 'An after-hours answering service run by an AI receptionist: nights, weekends and holidays. Routine calls are booked, and urgent ones reach the person on call.',
+    seoTitle: 'After-Hours Answering Service for Nights & Weekends',
+    lead: 'An AI receptionist covers nights, weekends and holidays. It books routine calls for your next opening and transfers urgent calls to the person on duty.',
     callsTitle: 'What happens after closing time',
     calls: [
       ['It answers', 'The same greeting and the same care at 3 AM as at noon.'],

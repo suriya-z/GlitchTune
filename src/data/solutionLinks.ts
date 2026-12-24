@@ -41,4 +41,7 @@ export const useCaseLinks = [
   link('use-case', 'after-hours', 'After-hours answering', 'Nights, weekends and holidays covered'),
 ];
 
-export const solutionLinks = [...industryLinks, ...useCaseLinks];
+// Overflow is a detail of inbound answering. Link to it from the relevant workflows
+// without adding another top-level card or menu item.
+export const overflow = link('use-case', 'overflow-call-answering', 'Overflow answering', 'Staff pick up first, AI backs them up', 'inbound-calls');
+export const solutionLinks = [...industryLinks, ...useCaseLinks, overflow];

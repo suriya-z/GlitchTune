@@ -33,6 +33,7 @@ export default function Alternative({ onCtaClick }: { onCtaClick: () => void }) 
       intro={a.intro}
       sections={a.sections}
       schema={article}
+      page={{ mainEntity: { '@id': article['@id'] } }}
       related={[
         { href: '/ai-receptionist-cost', label: 'What an AI receptionist costs' },
         { href: '/compare/ai-receptionist-vs-answering-service', label: 'AI receptionist vs answering service' },

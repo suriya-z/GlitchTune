@@ -11,7 +11,12 @@ const description =
 export default function Solutions({ onCtaClick }: { onCtaClick: () => void }) {
   return (
     <main id="main" className="s" tabIndex={-1}>
-      <SEOHead title={`${title} | Glitchtune`} description={description} canonical="https://glitchtune.com/solutions" ogTitle={title} ogDescription={description} />
+      <SEOHead simpleBreadcrumb title={`${title} | Glitchtune`} description={description} canonical="https://glitchtune.com/solutions" ogTitle={title} ogDescription={description}
+        page={{
+          '@type': 'CollectionPage',
+          hasPart: [...industryLinks, ...useCaseLinks].map(({ path }) => ({ '@id': 'https://glitchtune.com' + path + '#webpage' })),
+        }}
+      />
 
       <section className="sol-index" data-theme="night" aria-labelledby="sol-index-h">
         <div className="w">

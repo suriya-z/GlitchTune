@@ -26,6 +26,11 @@ if (paths.length < 30) fail('sitemap.xml', `only ${paths.length} URLs`);
 const titles = new Map();
 const descriptions = new Map();
 const rows = [];
+const fragments = [];
+const anchors = new Map();
+const entities = new Set();
+const references = [];
+const dates = new Map([...sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
 const inbound = new Map(paths.map((p) => [p, 0]));
 
 for (const path of paths) {
@@ -69,13 +74,22 @@ for (const path of paths) {
   if (words < 150) fail(path, `only ${words} words in the HTML`);
   if (/class="wait"/.test(body)) fail(path, 'a loading fallback was prerendered instead of the content');
 
+  if (body.includes('\uFFFD')) fail(path, 'corrupt UTF-8 in body');
+  anchors.set(path, new Set([...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
   const types = [];
+  const nodes = [];
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try {
       const data = JSON.parse(m[1]);
+      nodes.push(...(data['@graph'] ?? [data]));
       const walk = (n) => {
         if (Array.isArray(n)) n.forEach(walk);
         else if (n && typeof n === 'object') {
+          const id = n['@id'];
+          if (typeof id === 'string' && id.startsWith(ORIGIN)) {
+            if (n['@type']) entities.add(id);
+            else references.push([path, id]);
+          }
           if (n['@type']) types.push(...[].concat(n['@type']));
           Object.values(n).forEach(walk);
         }
@@ -84,6 +98,16 @@ for (const path of paths) {
     } catch (e) {
       fail(path, `structured data does not parse: ${e.message}`);
     }
+  }
+  const pageNodes = nodes.filter((node) => node['@id'] === url + '#webpage');
+  if (pageNodes.length !== 1 || pageNodes[0].url !== url) fail(path, 'expected one canonical page node');
+  else {
+    if (pageNodes[0].description !== desc) fail(path, 'structured description differs from meta description');
+    if (pageNodes[0].dateModified !== dates.get(url)) fail(path, 'dateModified differs from sitemap');
+  }
+  const trails = nodes.filter((node) => node['@type'] === 'BreadcrumbList');
+  if (path !== '/' && (trails.length !== 1 || trails[0].itemListElement.at(-1)?.item !== url)) {
+    fail(path, 'breadcrumb must end on this page');
   }
   // WebPage or one of its subtypes (AboutPage, CollectionPage)
   if (!types.some((t) => /^(WebPage|AboutPage|CollectionPage|ContactPage|FAQPage)$/.test(t))) fail(path, 'no WebPage structured data');
@@ -94,11 +118,14 @@ for (const path of paths) {
   for (const m of body.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
     const href = decode(m[1]);
     let target;
-    if (href.startsWith('/') && !href.startsWith('//')) target = href;
+    if (href.startsWith('#')) target = path + href;
+    else if (href.startsWith('/') && !href.startsWith('//')) target = href;
     else if (href.startsWith(ORIGIN)) target = href.slice(ORIGIN.length) || '/';
     else continue;
     const clean = target.split(/[?#]/)[0] || '/';
     const norm = clean === '/' ? '/' : clean.replace(/\/$/, '');
+    const fragment = target.split('#')[1];
+    if (fragment && fragment !== 'top') fragments.push([path, norm, fragment]);
     if (/\.[a-z0-9]+$/i.test(norm)) {
       if (!existsSync(join(dist, norm))) fail(path, `link to a missing file: ${href}`);
     } else if (!pathSet.has(norm)) fail(path, `link to a page that does not exist: ${href}`);
@@ -111,6 +138,9 @@ for (const path of paths) {
 }
 
 for (const [path, n] of inbound) if (path !== '/' && n === 0) fail(path, 'orphan: no other page links to it');
+
+for (const [path, id] of references) if (!entities.has(id)) fail(path, 'unresolved structured data reference: ' + id);
+for (const [path, to, id] of fragments) if (!anchors.get(to)?.has(id)) fail(path, 'missing anchor: ' + to + '#' + id);
 
 const notFound = existsSync(join(dist, '404.html')) ? readFileSync(join(dist, '404.html'), 'utf-8') : '';
 if (!notFound) fail('404.html', 'missing');

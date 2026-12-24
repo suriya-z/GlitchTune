@@ -18,7 +18,7 @@ const sections: DocSection[] = [
       rows: [
         ['1. A free consultation', 'A short call about your phone line: the calls you get most, the answers you give, and the calls that must reach a person.'],
         ['2. We build the test agent', 'Built for your calls, on the same voice engine a production agent runs on.'],
-        ['3. It takes real calls for a week', 'The agent answers your after-hours or overflow calls for one week. You keep your number, and your daytime line carries on as it does today.'],
+        ['3. It takes real calls for a week', 'Keep your number. Test [after-hours calls](/use-cases/after-hours) when you close or [overflow answering](/use-cases/overflow-call-answering) when your staff are busy. Choose one for the week.'],
         ['4. You read every transcript', 'We share the transcript of each call, so you can check what was said and what the agent did.'],
         ['5. You decide', 'If it fits, setup starts and you choose a plan. If it does not, you owe nothing.'],
       ],
@@ -34,7 +34,7 @@ const sections: DocSection[] = [
     h: 'What makes a good test',
     p: ['Our guide on [how to test an AI receptionist before you pay](/blog/test-ai-receptionist-before-you-pay) has the full method. In short:'],
     list: [
-      'Decide before the week starts what would count as a pass, and write it down.',
+      'Count a pass only when the booking appears in your calendar or the right person takes the transfer.',
       'Test the calls you lose today, not only the easy ones: after hours, the lunch rush, the caller who changes their mind.',
       'Include at least one call that should go to a person, and check that it does.',
       'Have someone who has never heard the agent call it. First impressions are what your callers get.',
@@ -56,8 +56,9 @@ export default function FreeTestAgent({ onCtaClick }: { onCtaClick: () => void }
       title="Test a free AI receptionist on your own calls before you pay"
       seoTitle="Free AI Receptionist Test on Your Own Calls"
       description="Before you pay for setup or a plan, Glitchtune builds a free test agent for your business and runs it on your after-hours or overflow calls for one week."
+      page={{ about: { '@id': 'https://glitchtune.com/ai-receptionist#service' } }}
       kicker="Before you pay"
-      updated="2026-12-20"
+      updated="2026-12-25"
       intro="We build a free test agent for your business. It takes your after-hours or overflow calls for one week, you read every transcript, and only then do you decide whether to go ahead."
       sections={sections}
       related={[

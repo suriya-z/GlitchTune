@@ -45,7 +45,7 @@ const faqs: [string, string][] = [
   ],
   [
     'Does an AI agent win back all of these calls?',
-    'No. An agent answers every call on the first ring, at any hour, so none goes to voicemail. Whether each caller becomes a customer still depends on your offer, your price and the caller. Treat the result as the size of the opportunity, not a promise.',
+    'No. Some callers try again or book elsewhere. Remove spam, repeat calls and jobs you already won on a callback. Compare completed jobs during a test week with a similar week before you started.',
   ],
   [
     'Is this calculator free to use and share?',
@@ -84,7 +84,7 @@ export default function MissedCallCalculator({ onCtaClick }: Props) {
 
   return (
     <div className="min-h-screen bg-night-0 pt-20 pb-24">
-      <SEOHead
+      <SEOHead simpleBreadcrumb
         title="Missed Call Cost Calculator | Glitchtune"
         description={DESCRIPTION}
         canonical={URL}
@@ -118,18 +118,18 @@ export default function MissedCallCalculator({ onCtaClick }: Props) {
           </h2>
           <pre className="bg-night-1 border border-line p-5 mb-5 text-ink-2 text-sm leading-relaxed whitespace-pre-wrap font-mono">
             {`missed calls a month    = missed calls a week × 52 ÷ 12
-customers lost a month  = missed calls a month × conversion rate
-revenue lost a month    = customers lost a month × customer value
-revenue lost a year     = revenue lost a month × 12`}
+possible customers      = missed calls a month × conversion rate
+monthly revenue at risk = possible customers × customer value
+yearly revenue at risk  = monthly revenue at risk × 12`}
           </pre>
           <p className={`${p} mb-4`}>
             Worked example, with the numbers the calculator starts on: 15 missed calls a week is 65 a month. At a 30% conversion
-            rate that is 19.5 customers lost a month, and at $600 a customer it is $11,700 a month, or $140,400 a year.
+            rate that is 19.5 potential customers a month, and at $600 a customer it is $11,700 a month, or $140,400 a year.
           </p>
           <p className={`${p} mb-4`}>
             Missed calls a week, times 52 weeks, divided by 12 months, gives your missed calls a month. Multiply by the share of
-            callers who would have become customers, and you have the customers lost each month. Multiply that by what a customer
-            is worth, and you have the revenue that went to voicemail. The yearly figure is twelve months of it.
+            callers who would have become customers, and you have an estimate of missed customers. Multiply that by what a customer
+            is worth, and you have an estimate of revenue at risk. The yearly figure is twelve months of it.
           </p>
           <p className={p}>
             It is deliberately simple. It leaves out callers who try again later, and it also leaves out the longer cost: a caller
@@ -223,23 +223,18 @@ revenue lost a year     = revenue lost a month × 12`}
             What to do with the result
           </h2>
           <p className={`${p} mb-4`}>
-            If the monthly figure is larger than the cost of answering every call, the calls are worth answering, whether by
-            hiring, by an answering service or by an AI agent. Our comparison of an{' '}
-            <a className={a} href="/compare/ai-receptionist-vs-answering-service">
-              AI receptionist and an answering service
-            </a>{' '}
-            sets out when each one fits, and our{' '}
-            <a className={a} href="/blog/why-businesses-still-lose-customers-after-missed-calls">
-              guide to counting your missed calls
-            </a>{' '}
-            shows how to get the first of these three numbers from your own call log.
+            Missing customer calls while you work? Check your{' '}
+            <a className={a} href="/blog/why-businesses-still-lose-customers-after-missed-calls">call log</a>.
+            For busy periods, test <a className={a} href="/use-cases/overflow-call-answering">overflow answering</a>.
+            For evenings, start with <a className={a} href="/use-cases/after-hours">after-hours coverage</a>.
+            Compare the margin on extra jobs you actually complete with the full cost of coverage.
           </p>
           <p className={p}>
             Glitchtune plans start at $297 a month with 1,000 minutes included, plus a one-time $997 setup, and every plan is on the{' '}
             <a className={a} href="/pricing">
               pricing page
             </a>
-            . Before you pay anything, we build a free test agent for your calls so you can hear it handle them.
+            . Before you pay anything, try a <a className={a} href="/free-test-agent">free one-week test</a> on your line.
           </p>
         </section>
 

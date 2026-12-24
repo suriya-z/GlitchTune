@@ -1,3 +1,5 @@
+import SEOHead from '../components/SEOHead';
+import { HOME_HEAD } from '../data/pages';
 import { CALLS } from '../motion/scene';
 import { lazy, memo, Suspense, useCallback, useState } from 'react';
 import Btn from '../components/Btn';
@@ -7,12 +9,6 @@ import { industries } from '../data/industries';
 const DemoBox = lazy(() => import('../components/DemoBox'));
 const BookingSection = lazy(() => import('../components/booking/BookingSection'));
 const CallOverlay = lazy(() => import('../components/CallOverlay'));
-
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glitchtune.com/' }],
-};
 
 const byLine = (slug: string) => industries.find((i) => i.slug === slug)!;
 // The sample calls were written with dashes; the page sets them with commas.
@@ -105,7 +101,7 @@ const tools = [
 const questions = [
   {
     q: 'What is Glitchtune?',
-    a: "Glitchtune is a done-for-you AI voice agent service. We build, connect and run AI voice agents that answer a business's inbound calls and make its outbound calls: booking appointments, qualifying and following up on leads, sending reminders and handling routine support, then handing harder calls to a person. Plans start at $297 a month plus a one-time $997 setup.",
+    a: 'Glitchtune builds and runs an AI receptionist for small businesses. It answers calls, books appointments and passes urgent requests to your team. For outbound calls, our voice agents follow up on leads and send reminders. Test the service free for a week before you pay. Plans start at $297 a month plus a one-time $997 setup.',
   },
   {
     q: 'How long until the agent is live?',
@@ -457,7 +453,7 @@ export default function HomePage() {
   return (
     <>
       <main id="main" className="s" tabIndex={-1}>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+        <SEOHead {...HOME_HEAD} />
         <Page onStartCall={startCall} />
       </main>
       {callOpen && (

@@ -39,7 +39,7 @@ export default function Demo({ onCtaClick }: { onCtaClick: () => void }) {
 
   return (
     <div className="min-h-screen bg-night-0 pt-20 pb-24">
-      <SEOHead
+      <SEOHead simpleBreadcrumb
         title="Hear the AI Receptionist: Live Demo and Sample Calls | Glitchtune"
         description="Talk to a Glitchtune AI receptionist live in your browser or call the demo line, then read scripted calls showing what it books and when it hands over."
         canonical="https://glitchtune.com/demo"

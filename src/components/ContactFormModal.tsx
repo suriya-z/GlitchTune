@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { X, Send, Loader2, CheckCircle } from 'lucide-react';
 import { insertRow } from '../lib/supabase';
-import { track } from '../lib/analytics';
+import { landingPage, track } from '../lib/analytics';
 
 interface ContactFormModalProps {
   isOpen: boolean;
@@ -81,6 +81,7 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
       trade && `Trade: ${trade}`,
       today && `Calls answered today by: ${today}`,
       heard.trim() && `Heard about us: ${heard.trim()}`,
+      landingPage && landingPage !== page && `Landing page: ${landingPage}`,
       `Page: ${page}`,
       message.trim() && `Notes: ${message.trim()}`,
     ].filter(Boolean);

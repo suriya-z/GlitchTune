@@ -10,26 +10,27 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
   return (
     <ServicePageLayout
       title="AI Voice Agents That Handle Calls Like Real Humans"
+      seoTitle="AI Voice Agent Agency for Businesses"
       definition="An AI voice agent is software that holds a real phone conversation: it listens, works out what the caller needs, answers from your business information and takes actions such as booking an appointment or updating your CRM. Glitchtune's AI voice agent service designs, connects, tests and runs these agents for you, on inbound and outbound calls."
-      subtitle="Deploy intelligent voice agents that handle thousands of simultaneous calls with the warmth and precision of your best human operators. Built for enterprises that refuse to compromise on customer experience."
-      metaDescription="Conversational AI that answers instantly, qualifies leads, and handles thousands of calls at once. Built for teams that need scale without sacrificing quality."
+      subtitle="Tell us which calls take up your day and where they should end up. We build your agent, connect your tools and tune it as your business changes. Test it on your own line first."
+      metaDescription="Hire Glitchtune to design, connect and run your AI voice agent. Test booking, CRM updates and live transfers on your own calls before committing to setup."
       heroKeyword="AI Voice Agent Services"
       onCtaClick={onCtaClick}
     >
       {/* What Are AI Voice Agents */}
       <section className="mb-20">
         <h2 className="text-white text-3xl md:text-4xl mb-6" data-d="">
-          What are AI voice agents?
+          What does a voice AI agency do?
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            AI voice agents are autonomous software systems that conduct natural, real-time phone conversations with customers without human intervention. Unlike traditional IVR systems that force callers through rigid menu trees, modern AI voice agents understand context, detect emotion, and adapt their responses in real time, creating experiences indistinguishable from speaking with a skilled human representative.
+            Start with three calls your staff know well. For a new enquiry, decide which details qualify someone for a meeting. For a booking, show us which calendar holds the real openings. For a complaint, name the person who should take over. These decisions give us a way to check the agent’s work before you send it regular traffic.
           </p>
           <p>
-            At Glitchtune, our AI voice agent platform streams speech recognition, reasoning and voice together, so replies come without the long pauses callers notice. Each agent is trained on your specific business protocols, brand voice, and knowledge base, ensuring every interaction reinforces your company's standards while operating at a scale no human team can match.
+            We map each call to an outcome, write the questions and check what your phone and calendar accounts allow. A booking needs a saved slot and a confirmation. A transfer needs someone at the other end. If the connection fails, the caller needs to know who will follow up and your team needs a callback number.
           </p>
           <p>
-            The technology leverages advanced large language models combined with proprietary speech synthesis to deliver voices that carry appropriate emotional tone, natural pausing, and contextual emphasis. Whether handling a frustrated customer's complaint or guiding a new prospect through your services, the AI adapts its approach just as a well-trained agent would.
+            Ask us to test a double booking, a caller who changes their mind and a transfer that goes unanswered. Compare the transcripts with what reached your team. After launch, send us the calls that missed the mark so we can adjust the rules. Ongoing tuning is included in the monthly plan.
           </p>
         </div>
       </section>
@@ -43,8 +44,8 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
           {[
             { icon: Zap, title: 'Replies Without Long Pauses', desc: 'Recognition, reasoning and voice stream together, so the agent answers in the rhythm of a normal conversation instead of after an awkward silence.' },
             { icon: Globe, title: 'Multi-Language on Custom Plans', desc: 'On the Custom plan, agents speak additional languages and switch between them mid-conversation, serving several markets from one platform.' },
-            { icon: Clock, title: '24/7/365 Availability', desc: 'Never miss a call again. Our agents operate around the clock without fatigue, mood fluctuations, or scheduling constraints.' },
-            { icon: BarChart3, title: 'Real-Time Analytics', desc: 'Monitor call quality, sentiment trends, resolution rates, and conversion metrics through a comprehensive dashboard updated in real time.' },
+            { icon: Clock, title: '24/7/365 Availability', desc: 'Choose the hours you need covered. Test the handoff at closing time, on weekends and when the holiday schedule changes.' },
+            { icon: BarChart3, title: 'Call Review', desc: 'Match transcripts with the bookings, transfers and messages in your systems. Review calls that took the wrong turn with us.' },
             { icon: Shield, title: 'Enterprise Security', desc: 'End-to-end encryption, PII handling protocols, and configurable data retention policies. Security documentation is available on request.' },
             { icon: Users, title: 'Calls Answered in Parallel', desc: 'Several callers at once are answered together, with the same quality. Scale for seasonal peaks without provisioning or hiring.' },
           ].map((item) => (

@@ -29,7 +29,7 @@ const questions = [
   { q: 'Does it book the appointment, or only take a message?', a: 'It books. The agent checks your calendar during the call, takes the slot and sends the confirmation. Where it cannot write to a system directly, it sends the request to your team to confirm, and tells the caller so.' },
   { q: 'Who fixes it when it gets a call wrong?', a: 'We do. After launch we read the transcripts with you, fix what the agent got wrong and update it when your services, hours or prices change. That tuning is part of your monthly plan, not an extra charge.' },
   { q: 'Will callers know it is an AI?', a: 'Some will and some will not, so we recommend the agent says it is an AI assistant at the start of the call and offers a way to reach a person. You can talk to it yourself on the demo page before you speak to us.' },
-  { q: 'Do I keep my phone number?', a: 'Yes. The agent works on your existing numbers through number porting, SIP trunking or direct carrier integration. Your numbers stay yours.' },
+  { q: 'Can an AI receptionist use my existing phone number?', a: 'Yes. Ask your carrier about conditional forwarding for busy or unanswered calls. Save the current settings, dial from another phone and test both routes. Restore the original settings and call again to check the rollback.' },
   { q: 'How long does setup take?', a: 'Setup is planned to take two to four weeks from kickoff. Appointment booking alone can go live in under a week.' },
   { q: 'What are the contract terms?', a: 'Prices are published on the pricing page. The term, billing and cancellation terms are in the written service agreement, which you read before you sign anything. You test a free agent first, and booking a consultation puts you under no obligation.' },
   { q: 'What happens in a real emergency?', a: 'You define the emergencies. The agent recognises them from the questions you write, and connects the caller to your on-call person or reads the instructions you approved.' },
@@ -39,10 +39,10 @@ export default function AIReceptionist({ onCtaClick }: Props) {
   return (
     <ServicePageLayout
       title="AI receptionist service, set up and managed for you"
-      seoTitle="AI Receptionist Service: Set Up and Managed for You"
-      definition="An AI receptionist service answers your business phone with an AI agent that books appointments, takes messages and passes urgent calls to a person. With Glitchtune the service is managed: we set the agent up around your calls, connect your calendar and phone line, and keep it working after it goes live."
+      seoTitle="Managed AI Receptionist Service for Business"
+      definition="A managed AI receptionist answers your business phone, books appointments and sends urgent calls to your team. Glitchtune builds the call flow, connects your line and calendar, tests the handoff with you and keeps the agent up to date when your hours, prices or services change."
       subtitle="For owners who want the phone answered and the appointment booked, without building or maintaining anything. You test a free agent on your own calls before you pay."
-      metaDescription="A managed AI receptionist service: we set it up, connect your calendar and keep it working. $297 a month plus $997 setup, after a free test on your own calls."
+      metaDescription="Keep your number and test a done-for-you AI receptionist on real calls for a week. We handle setup and tuning. Plans start at $297 a month plus $997 setup."
       heroKeyword="AI Receptionist Service"
       onCtaClick={onCtaClick}
     >
@@ -52,7 +52,7 @@ export default function AIReceptionist({ onCtaClick }: Props) {
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            This service is built for an owner who is replacing something. A human answering service that takes messages but cannot book. A self-serve AI app that worked in the trial and that nobody has had time to keep up to date. Or voicemail, after a weekend of missed calls showed what it costs.
+            A done-for-you AI receptionist suits a busy office that needs appointments booked during the call. Keep your staff on the line and use <a className="text-amber underline underline-offset-4 decoration-amber/30" href="/use-cases/overflow-call-answering">overflow answering</a> when everyone is busy. For nights and weekends, choose <a className="text-amber underline underline-offset-4 decoration-amber/30" href="/use-cases/after-hours">after-hours coverage</a>.
           </p>
           <p>
             If you want to build and tune an agent yourself, a self-serve app costs less each month, and our <a className="text-amber underline underline-offset-4 decoration-amber/30" href="/compare/build-vs-buy-ai-receptionist">build or buy comparison</a> shows the numbers. If nearly every call you get needs human judgement, a <a className="text-amber underline underline-offset-4 decoration-amber/30" href="/compare/ai-receptionist-vs-answering-service">human answering service</a> is the better fit. This service is for the business in between: plenty of routine calls, a calendar to book into, and nobody with spare hours to run the phone system.

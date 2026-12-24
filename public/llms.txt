@@ -8,7 +8,7 @@ Every plan works in English. Additional languages are available on the Custom pl
 
 ## Pricing
 
-- [Pricing](https://glitchtune.com/pricing): Plans, included minutes, what the one-time setup fee covers, billing questions and a call volume calculator.
+- [Pricing](https://glitchtune.com/pricing): Plans, included minutes, what the one-time setup fee covers, billing questions and a call volume calculator. Starter costs $4,561 for the first year within 1,000 minutes each month. Growth costs $10,861 for the first year within 4,000 minutes each month.
 - [What an AI receptionist costs](https://glitchtune.com/ai-receptionist-cost): Dated, sourced monthly prices for self-serve AI receptionist apps, managed services and human answering services, with first-year totals and a missed-call calculator.
 - Before paying: a free test agent takes after-hours or overflow calls for one week. See [the free test agent](https://glitchtune.com/free-test-agent).
 - Starter: $297 a month plus $997 one-time setup. 1,000 minutes included, $0.42 per extra minute. One inbound agent with calendar booking and basic training. For solo operators, clinics and coaches.
@@ -18,9 +18,9 @@ Every plan works in English. Additional languages are available on the Custom pl
 
 ## Services
 
-- [AI Receptionist Service](https://glitchtune.com/ai-receptionist): A managed AI receptionist: set up, connected to your calendar and phone line, and kept working for you. Answers every call, books appointments, takes messages and routes urgent calls.
+- [Managed AI receptionist service](https://glitchtune.com/ai-receptionist): A managed AI receptionist: set up, connected to your calendar and phone line, and kept working for you. Answers every call, books appointments, takes messages and routes urgent calls.
 - [AI Phone Agent](https://glitchtune.com/ai-phone-agent): An agent that picks up, qualifies, books and follows up on your business line, inbound and outbound.
-- [AI Voice Agent Services](https://glitchtune.com/ai-voice-agent-services): How Glitchtune designs, connects, tests and launches a voice agent for inbound and outbound calls.
+- [AI voice agent agency for businesses](https://glitchtune.com/ai-voice-agent-services): How Glitchtune designs, connects, tests and launches a voice agent for inbound and outbound calls.
 - [AI Call Automation](https://glitchtune.com/ai-call-automation): Automating repetitive calls such as order status, account changes, scheduling and payments, so your team handles the calls that need a person.
 - [Conversational AI Services](https://glitchtune.com/conversational-ai-services): Conversational AI that keeps context across a call and answers from your own business data, across voice and text.
 
@@ -30,8 +30,8 @@ Glitchtune has pages for 15 industries and trades:
 
 
 - [All solutions](https://glitchtune.com/solutions): Every industry and kind of call, each with a sample call and what it leaves in your systems.
-- [Plumbers](https://glitchtune.com/solutions/plumbing): An AI receptionist and answering service for plumbing companies: nights and weekends answered, visits booked, leaks sent to the plumber on call.
-- [HVAC companies](https://glitchtune.com/solutions/hvac): No-heat and no-cool calls answered day and night, sorted by your urgency rule, booked or sent to the technician on call.
+- [Plumbing answering service with scheduling](https://glitchtune.com/solutions/plumbing): An AI receptionist and answering service for plumbing companies: nights and weekends answered, visits booked, leaks sent to the plumber on call.
+- [HVAC after-hours answering service](https://glitchtune.com/solutions/hvac): No-heat and no-cool calls answered day and night, sorted by your urgency rule, booked or sent to the technician on call.
 - [Medical offices](https://glitchtune.com/solutions/healthcare): Books and moves visits, reminds patients the day before and answers front desk questions. Clinical questions go to your staff.
 - [Dental offices](https://glitchtune.com/solutions/dental): Books cleanings and new-patient exams, calls patients due for recall and sends dental emergencies to your team. Explains what connecting to Open Dental, Dentrix or Eaglesoft really takes.
 - [Real estate agents and property managers](https://glitchtune.com/solutions/real-estate): Picks up property enquiries, asks about budget and area, and books viewings.
@@ -48,9 +48,10 @@ Glitchtune has pages for 15 industries and trades:
 
 ## Use cases
 
-- [Inbound calls](https://glitchtune.com/use-cases/inbound-calls): Picks up every call, works out what the caller needs and handles it or hands it to the right person.
+- [Overflow call answering service](https://glitchtune.com/use-cases/overflow-call-answering): Staff answer first. Check forwarding rules, voicemail timing, a separate transfer destination and rollback before testing. Live transfers go to the business’s team.
+- [AI phone answering service for inbound calls](https://glitchtune.com/use-cases/inbound-calls): Picks up every call, works out what the caller needs and handles it or hands it to the right person.
 - [Outbound calls](https://glitchtune.com/use-cases/outbound-calls): Reminders, follow-ups, call-backs and renewals, worked through from your list.
-- [Appointment scheduling](https://glitchtune.com/use-cases/appointment-scheduling): Books, moves and cancels appointments and writes each change into your calendar during the call.
+- [AI appointment booking by phone](https://glitchtune.com/use-cases/appointment-scheduling): Books, moves and cancels appointments and writes each change into your calendar during the call.
 - [Lead qualification](https://glitchtune.com/use-cases/lead-qualification): Asks the questions your sales team cares about and books the leads worth a meeting.
 - [Customer support](https://glitchtune.com/use-cases/customer-support): Solves routine support calls and hands the hard ones to your team with notes.
 - [After-hours answering service](https://glitchtune.com/use-cases/after-hours): Answers nights, weekends and holidays, and sends urgent calls to the person on call.

@@ -9,26 +9,27 @@ export default function AIPhoneAgent({ onCtaClick }: Props) {
   return (
     <ServicePageLayout
       title="AI Phone Agents for Real-Time Customer Conversations"
+      seoTitle="AI Phone Agent for Lead Follow-Up and Callbacks"
       definition="An AI phone agent is an AI voice agent that works your business phone line. It picks up inbound calls, qualifies callers, books appointments and calls leads back, around the clock, and passes calls that need a person to your team with a summary. Glitchtune sets it up on your existing numbers and runs it for you."
-      subtitle="Automate every phone interaction with an AI agent that handles inbound inquiries, outbound campaigns, lead qualification, and follow-ups, all while sounding like your best human representative."
-      metaDescription="An AI phone agent that picks up, qualifies, books, and follows up -- without scripts, hold music, or burnout. Inbound and outbound, around the clock."
+      subtitle="Follow up on new enquiries while the details are fresh. Your phone agent asks the questions your team uses to qualify a lead, books meetings and passes the notes along."
+      metaDescription="Follow up with callers who asked for a callback. Glitchtune’s AI phone agent qualifies enquiries, books meetings and hands complex questions to your team."
       heroKeyword="AI Phone Agent"
       onCtaClick={onCtaClick}
     >
       {/* Introduction */}
       <section className="mb-20">
         <h2 className="text-white text-3xl md:text-4xl mb-6" data-d="">
-          The AI phone agent that never drops a call
+          Who should get a callback?
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            Every missed call is a missed opportunity. Many callers who reach voicemail never leave a message or call back; they simply try the next business. An AI phone agent eliminates this problem entirely by answering every call instantly, 24 hours a day, with the conversational ability of a trained professional.
+            Start with callers who asked you to follow up. A homeowner requesting a quote needs a different conversation from a customer moving an appointment. Agree on what the agent should ask, which times it can offer and when your team should take the call.
           </p>
           <p>
-            Glitchtune's AI phone agent handles both sides of the conversation, inbound calls from customers seeking support, information, or appointments, and outbound calls for lead nurturing, appointment reminders, surveys, and sales follow-ups. Each interaction is personalized using real-time data from your CRM, ensuring every caller feels recognized and valued.
+            For example, a contractor might ask for a ZIP code, the type of work and the preferred date. A job inside the service area can go straight to a calendar. A request just outside the boundary may need an estimator to check travel time before anyone promises a visit.
           </p>
           <p>
-            Unlike basic auto-dialers or IVR systems, our AI phone agent engages in genuine two-way conversations. It handles objections, answers complex questions, navigates multi-step processes, and knows when to escalate to a human. The result: higher contact rates, better conversion, and dramatically lower cost per interaction.
+            Check what happened after the call. Did the appointment appear in the calendar? Did the salesperson receive the notes? With Growth, the plan covers inbound calls, outbound follow-up and CRM sync. For inbound booking alone, start with Starter.
           </p>
         </div>
       </section>
@@ -107,7 +108,7 @@ export default function AIPhoneAgent({ onCtaClick }: Props) {
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            <strong className="text-white">Lead qualification:</strong> When a prospect fills out a form on your website, the AI phone agent calls within 60 seconds. It asks qualifying questions tailored to your sales process, scores the lead, and either books a meeting with your sales team or adds them to a nurture sequence, all before a human rep could even pick up the phone.
+            <strong className="text-white">Lead qualification:</strong> For a lead who requests a call through your website, the agent checks need, timing and budget against your criteria. It can offer a meeting or leave a summary for your team. Test a lead who falls just short of your threshold and one who asks for a person.
           </p>
           <p>
             <strong className="text-white">Appointment management:</strong> From initial booking through day-of confirmation, the AI handles the entire appointment lifecycle. It manages cancellations, finds alternative slots, sends reminders at optimal intervals, and follows up on no-shows.
@@ -129,9 +130,9 @@ export default function AIPhoneAgent({ onCtaClick }: Props) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             { icon: Zap, title: 'Low-Latency Processing', desc: 'Speech-to-text, LLM reasoning, and text-to-speech run as one streaming pipeline, so the agent replies without the long pauses that give a bot away.' },
-            { icon: BarChart3, title: 'Adaptive Learning', desc: 'Call outcomes feed back into the model, continuously improving conversation handling, objection responses, and conversion strategies.' },
-            { icon: Clock, title: 'Context Persistence', desc: 'Full conversation history is maintained across calls. If a customer called last week, the agent remembers the context and picks up where things left off.' },
-            { icon: Users, title: 'CRM Synchronization', desc: 'Real-time bidirectional sync with your CRM. Every call outcome, note, and next step is logged automatically without manual data entry.' },
+            { icon: BarChart3, title: 'Call Reviews', desc: 'Review transcripts with us and flag misunderstood questions or missed handoffs. We tune the call flow as part of the monthly service.' },
+            { icon: Clock, title: 'Call Context', desc: 'When a caller changes a detail, the agent can refer back to what they said earlier in that call and confirm the change before booking.' },
+            { icon: Users, title: 'CRM Synchronization', desc: 'CRM sync starts on Growth. Confirm account access and test which fields receive the outcome, notes and next step before going live.' },
             { icon: PhoneIncoming, title: 'Intelligent Routing', desc: 'When escalation is needed, the AI transfers with full context: the human agent sees the conversation summary, customer mood, and recommended next steps.' },
             { icon: PhoneOutgoing, title: 'Campaign Management', desc: 'Configure outbound campaigns with custom calling windows, retry logic, timezone awareness, and compliance with local calling regulations.' },
           ].map((item) => (

@@ -1,15 +1,15 @@
 import DocPage, { type DocSection } from '../components/DocPage';
 import MissedCallCalc from '../components/MissedCallCalc';
 
-// The cost guide. Every figure about another company was read from that company's own website on CHECKED and is
-// linked to the page it came from. Prices change often: before changing CHECKED, read each page again and update
+// Vendor prices were read on 20 December 2026. Each figure is
+// linked to the page it came from. Prices change often: before changing the price check date, read each page again and update
 // every row. Glitchtune's own prices are the ones on /pricing: change them together.
-const CHECKED = '2026-12-20';
+const UPDATED = '2026-12-25';
 const PATH = '/ai-receptionist-cost';
 const URL = `https://glitchtune.com${PATH}`;
 const TITLE = 'What an AI receptionist costs per month';
 const DESCRIPTION =
-  'How much an AI receptionist costs per month: published prices for self-serve apps, managed services and human answering services, checked 20 December 2026.';
+  'Compare AI receptionist costs by call volume, setup and extra minutes. Glitchtune Starter costs $4,561 in year one at up to 1,000 minutes a month.';
 
 export default function AIReceptionistCost({ onCtaClick }: { onCtaClick: () => void }) {
   const sections: DocSection[] = [
@@ -111,7 +111,7 @@ export default function AIReceptionistCost({ onCtaClick }: { onCtaClick: () => v
           ['PATLive, 1,000 minutes (human)', '$1,499', 'None', '$17,988'],
         ],
       },
-      note: 'First year is twelve months at the monthly price plus any setup fee. A thousand minutes is roughly 330 calls of three minutes. The plans do not include the same things: read what each one covers before you compare the totals.',
+      note: 'Starter totals $4,561 for year one at 1,000 minutes a month. At 1,200 minutes every month, add 200 × $0.42 × 12, or $1,008. That brings the first year to $5,569. Check your own [call volume](/pricing#calculator).',
     },
     {
       h: 'What your missed calls are worth',
@@ -156,7 +156,7 @@ export default function AIReceptionistCost({ onCtaClick }: { onCtaClick: () => v
     headline: TITLE,
     description: DESCRIPTION,
     datePublished: '2026-12-20',
-    dateModified: CHECKED,
+    dateModified: UPDATED,
     author: { '@id': 'https://glitchtune.com/about#suriya' },
     publisher: { '@id': 'https://glitchtune.com/#organization' },
     mainEntityOfPage: { '@id': `${URL}#webpage` },
@@ -166,13 +166,14 @@ export default function AIReceptionistCost({ onCtaClick }: { onCtaClick: () => v
     <DocPage
       path={PATH}
       title={TITLE}
-      seoTitle="AI Receptionist Cost per Month: Real Prices Compared"
+      seoTitle="AI Receptionist Cost by Month and First Year"
       description={DESCRIPTION}
       kicker="Cost guide"
-      updated={CHECKED}
+      updated={UPDATED}
       intro="An AI receptionist costs $29 to $500 a month as a self-serve app, and $297 a month plus a one-time $997 setup as a managed service from Glitchtune. A human answering service runs from $99 a month for 50 minutes to $2,100 for 300 calls. These are published prices, read on 20 December 2026."
       sections={sections}
       schema={article}
+      page={{ mainEntity: { '@id': article['@id'] } }}
       related={[
         { href: '/pricing', label: 'Glitchtune plans and pricing' },
         { href: '/compare/ai-receptionist-vs-answering-service', label: 'AI receptionist vs answering service' },

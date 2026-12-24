@@ -22,7 +22,7 @@ function swap(html, pattern, value, what) {
   return html.replace(pattern, () => value);
 }
 
-function pageHtml({ path, lastmod }, head, body) {
+function pageHtml({ path }, head, body) {
   const url = path === '/' ? `${ORIGIN}/` : `${ORIGIN}${path}`;
   if (head.canonical !== url) throw new Error(`${path}: SEOHead canonical is ${head.canonical}, expected ${url}`);
   const ogTitle = head.ogTitle || head.title;
@@ -37,38 +37,6 @@ function pageHtml({ path, lastmod }, head, body) {
   html = swap(html, /<meta property="og:type" content="[^"]*"/, `<meta property="og:type" content="${head.ogType || 'website'}"`, 'og:type');
   // a page with its own share image (a blog post's hero, 1200x630 like the default) uses it
   if (head.ogImage) html = swap(html, /<meta property="og:image" content="[^"]*"/, `<meta property="og:image" content="${esc(head.ogImage)}"`, 'og:image');
-  const webPage = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${url}#webpage`,
-    url,
-    name: head.title.replace(/ \| Glitchtune.*$/, ''),
-    description: head.description,
-    inLanguage: 'en',
-    dateModified: lastmod,
-    isPartOf: { '@id': `${ORIGIN}/#website` },
-    publisher: { '@id': `${ORIGIN}/#organization` },
-    ...(path === '/' ? { about: { '@id': `${ORIGIN}/#organization` } } : {}),
-    // the page may narrow its type and name its subject; it cannot change its address
-    ...(head.page ?? {}),
-    '@context': 'https://schema.org',
-    '@id': `${url}#webpage`,
-    url,
-  };
-  const blocks = [webPage];
-  // a page one level down that does not describe its own trail gets Home > page
-  if (path !== '/' && !body.includes('"BreadcrumbList"')) {
-    blocks.push({
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
-        { '@type': 'ListItem', position: 2, name: webPage.name, item: url },
-      ],
-    });
-  }
-  const ld = blocks.map((b) => `  <script type="application/ld+json">${JSON.stringify(b)}</script>\n`).join('');
-  html = html.replace('</head>', () => `${ld}  </head>`);
   return html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
 }
 

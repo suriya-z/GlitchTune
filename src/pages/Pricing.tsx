@@ -119,10 +119,11 @@ export default function Pricing({ onCtaClick }: PricingProps) {
 
   return (
     <div className="pt-12 bg-night-0 min-h-screen">
-      <SEOHead
-        title="Pricing and Plans: AI Receptionist and Voice Agents | Glitchtune"
+      <SEOHead simpleBreadcrumb
+        title="AI Receptionist Pricing and Plan Calculator | Glitchtune"
         description="Managed AI receptionist and voice agent plans from $297 a month with minutes included, plus a one-time setup from $997, paid only after a free test agent."
         canonical={canonicalUrl}
+        page={{ mainEntity: { '@id': 'https://glitchtune.com/#service' } }}
         ogTitle="AI receptionist and voice agent pricing: from $297 a month plus $997 setup"
         ogDescription="Plans from $297 a month with minutes included, plus a one-time setup from $997. Test a free agent on real calls before you pay for setup or a plan."
       />
@@ -233,7 +234,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
               <div className="mt-8 border-t border-line pt-8 animate-[fadeIn_0.4s_ease]">
                 <div className="bg-gradient-to-br from-amber/10 to-transparent border border-amber/30 rounded-none p-6 md:p-8">
                   <div className="text-[11px] tracking-[0.25em] uppercase text-amber mb-2 font-semibold">
-                    Your Recommended Plan
+                    Lowest monthly cost
                   </div>
                   <div className="text-white text-3xl md:text-4xl mb-6" data-d="">
                     {result.plan.name}
@@ -271,7 +272,9 @@ export default function Pricing({ onCtaClick }: PricingProps) {
             )}
           </div>
           <p className="text-center text-ink-3 text-sm mt-4">
-            We tell you before a busy month takes you over your included minutes.
+            {showResult && result.monthlyTotal !== null
+              ? `Estimated first year: ${currency(result.monthlyTotal * 12 + result.plan.setup!)} including setup at this volume every month.`
+              : 'We tell you before a busy month takes you over your included minutes.'}
           </p>
         </div>
       </section>
@@ -476,7 +479,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
           <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
             {[
               ['Is there a setup fee?', 'Yes, and it is published: $997 on Starter, $2,497 on Growth and $4,997 on Scale. You pay it once, only after you have tested a free agent and decided to go ahead.'],
-              ['What does a first year cost?', 'On Starter, twelve months at $297 plus the $997 setup is $4,561, if you stay within 1,000 minutes a month.'],
+              ['What does a first year cost?', 'On Starter, twelve months at $297 plus the $997 setup is $4,561, up to 1,000 minutes a month. Growth is $10,861 for year one at up to 4,000 minutes a month.'],
               ['What if I go over my minutes?', 'Extra minutes are billed at your plan\u2019s published rate: $0.42 on Starter, $0.28 on Growth and $0.19 on Scale. We tell you before a busy month takes you over.'],
               ['Is there a contract?', 'The term, billing and cancellation terms are set out in a written service agreement, which you read before you sign anything. Ask for it on the first call.'],
               ['Who keeps the phone number?', 'You do. The agent works on your existing numbers, and they stay yours.'],
