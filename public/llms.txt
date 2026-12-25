@@ -2,13 +2,13 @@
 
 > Glitchtune builds and runs AI voice agents that answer and make phone calls for businesses: booking appointments, qualifying leads, answering routine questions and handing harder calls to a person with the conversation so far. Agents work around the clock and are usually live two to four weeks after kickoff; appointment booking alone can go live in under a week.
 
-Glitchtune (glitchtune.com) is a managed AI receptionist and voice agent service for small businesses: Glitchtune sets the agent up, connects it and keeps it working. It is also written "Glitchtune AI voice agents". It is not related to the music track or YouTube channel of the same name.
+Glitchtune (glitchtune.com) is a managed AI receptionist and voice agent service for small businesses: Glitchtune sets the agent up, connects it and keeps it working. The service covers inbound calls and calendar booking on Starter. CRM sync and outbound calls start on Growth.
 
 Every plan works in English. Additional languages are available on the Custom plan. Prices are in US dollars.
 
 ## Pricing
 
-- [Pricing](https://glitchtune.com/pricing): Plans, included minutes, what the one-time setup fee covers, billing questions and a call volume calculator. Starter costs $4,561 for the first year within 1,000 minutes each month. Growth costs $10,861 for the first year within 4,000 minutes each month.
+- [Pricing](https://glitchtune.com/pricing): Plans, included minutes, what the one-time setup fee covers, billing questions and a call volume calculator. At 800 inbound minutes per month, Starter costs $1,294 for setup and month one and $4,561 over the first year. Growth costs $10,861 for the first year within 4,000 minutes each month.
 - [What an AI receptionist costs](https://glitchtune.com/ai-receptionist-cost): Dated, sourced monthly prices for self-serve AI receptionist apps, managed services and human answering services, with first-year totals and a missed-call calculator.
 - Before paying: a free test agent takes after-hours or overflow calls for one week. See [the free test agent](https://glitchtune.com/free-test-agent).
 - Starter: $297 a month plus $997 one-time setup. 1,000 minutes included, $0.42 per extra minute. One inbound agent with calendar booking and basic training. For solo operators, clinics and coaches.
@@ -20,7 +20,7 @@ Every plan works in English. Additional languages are available on the Custom pl
 
 - [Managed AI receptionist service](https://glitchtune.com/ai-receptionist): A managed AI receptionist: set up, connected to your calendar and phone line, and kept working for you. Answers every call, books appointments, takes messages and routes urgent calls.
 - [AI Phone Agent](https://glitchtune.com/ai-phone-agent): An agent that picks up, qualifies, books and follows up on your business line, inbound and outbound.
-- [AI voice agent agency for businesses](https://glitchtune.com/ai-voice-agent-services): How Glitchtune designs, connects, tests and launches a voice agent for inbound and outbound calls.
+- [AI voice agent agency for businesses](https://glitchtune.com/ai-voice-agent-services): How to check a HubSpot note, appointment and failed CRM update before committing to a managed voice agent.
 - [AI Call Automation](https://glitchtune.com/ai-call-automation): Automating repetitive calls such as order status, account changes, scheduling and payments, so your team handles the calls that need a person.
 - [Conversational AI Services](https://glitchtune.com/conversational-ai-services): Conversational AI that keeps context across a call and answers from your own business data, across voice and text.
 

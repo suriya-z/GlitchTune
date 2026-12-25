@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { X, Send, Loader2, CheckCircle } from 'lucide-react';
 import { insertRow } from '../lib/supabase';
-import { landingPage, track } from '../lib/analytics';
+import { discoverySource, landingPage, track } from '../lib/analytics';
 
 interface ContactFormModalProps {
   isOpen: boolean;
@@ -82,6 +82,7 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
       today && `Calls answered today by: ${today}`,
       heard.trim() && `Heard about us: ${heard.trim()}`,
       landingPage && landingPage !== page && `Landing page: ${landingPage}`,
+      discoverySource && `Discovery source: ${discoverySource}`,
       `Page: ${page}`,
       message.trim() && `Notes: ${message.trim()}`,
     ].filter(Boolean);
@@ -262,7 +263,7 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
                 id="ta-notes"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="For example: after-hours calls, new job bookings, overflow when the line is busy."
+                placeholder="Which calls, roughly how many minutes a month, what software and who takes urgent transfers?"
                 rows={3}
                 className="w-full bg-night-1 border border-line rounded-none px-4 py-3 text-white text-sm placeholder-ink-3 outline-none focus:border-amber transition-colors resize-none"
               />

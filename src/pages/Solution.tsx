@@ -34,6 +34,8 @@ export default function Solution({ onCtaClick }: { onCtaClick: () => void }) {
     plumbing: ['hvac', 'home-services', 'automotive'],
     hvac: ['plumbing', 'home-services', 'automotive'],
     'home-services': ['plumbing', 'hvac', 'automotive'],
+    'lead-qualification': ['inbound-calls', 'outbound-calls', 'appointment-scheduling'],
+    'outbound-calls': ['lead-qualification', 'appointment-scheduling', 'inbound-calls'],
     'inbound-calls': [overflow.slug, 'after-hours', 'appointment-scheduling'],
     'after-hours': [overflow.slug, 'appointment-scheduling', 'inbound-calls'],
     'appointment-scheduling': ['lead-qualification', 'after-hours', overflow.slug],
@@ -80,7 +82,15 @@ export default function Solution({ onCtaClick }: { onCtaClick: () => void }) {
 
   return (
     <main id="main" className="s" tabIndex={-1}>
-      <SEOHead title={`${s.seoTitle ?? s.title} | Glitchtune`} description={s.lead} canonical={url} ogTitle={s.seoTitle ?? s.title} ogDescription={s.lead} page={{ mainEntity: { '@id': `${url}#service` } }} />
+      <SEOHead title={`${s.seoTitle ?? s.title} | Glitchtune`} description={s.lead} canonical={url} ogTitle={s.seoTitle ?? s.title} ogDescription={s.lead} page={{
+        mainEntity: { '@id': `${url}#service` },
+        hasPart: {
+          '@type': 'WebPageElement',
+          url: url + '#sol-guide-h',
+          name: s.guide.title,
+          description: s.guide.paras[0],
+        },
+      }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
 

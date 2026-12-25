@@ -26,7 +26,7 @@ export default function AIReceptionistCost({ onCtaClick }: { onCtaClick: () => v
         ],
       },
       p: [
-        'The monthly price is the smaller part of the decision. What moves the real total is what counts as usage (minutes, calls or customers), what happens when you go over, and who does the setup. The sections below take each option in turn.',
+        'Start with a month of phone records. For example, 200 calls lasting four minutes consume 800 minutes. If 40 people call twice and everyone else calls once, that same month has 160 distinct callers. Ask each vendor to price those counts. What moves the real total is what counts as usage (minutes, calls or customers), what happens when you go over, and who does the setup. The sections below take each option in turn.',
         'Glitchtune sells one of the services on this page. Check every figure against the vendor’s own page before you decide: each one is linked.',
       ],
     },
@@ -61,7 +61,7 @@ export default function AIReceptionistCost({ onCtaClick }: { onCtaClick: () => v
         ],
       },
       list: [
-        'What Glitchtune’s setup fee pays for: mapping your calls, connecting your calendar, CRM and phone line, the voice and greeting, test calls and onboarding.',
+        'Setup covers the call rules, calendar and phone connections, voice, testing and onboarding. For CRM sync and outbound calls, compare [Growth](/pricing#growth) with Starter.',
         'What the monthly plan pays for: your included minutes, hosting and ongoing tuning as your services, hours and prices change.',
         'You pay neither until you have run a [free test agent](/free-test-agent) on your own calls for a week.',
       ],
@@ -101,7 +101,7 @@ export default function AIReceptionistCost({ onCtaClick }: { onCtaClick: () => v
     },
     {
       h: 'A first year at about 1,000 minutes a month',
-      p: ['Four plans that publish a 1,000-minute tier, at list price for twelve months, with no overage.'],
+      p: ['At 250 calls averaging four minutes, you use 1,000 minutes a month. The totals below assume that volume for twelve months with no overage. For a per-call alternative, see the [Smith.ai comparison](/alternatives/smith-ai).'],
       table: {
         head: ['Plan', 'Monthly', 'Setup', 'First year'],
         rows: [

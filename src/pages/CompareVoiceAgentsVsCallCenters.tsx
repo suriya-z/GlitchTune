@@ -5,16 +5,16 @@ interface Props {
 }
 
 const features = [
-  { name: 'Availability', glitchtune: '24/7/365', competitor: 'Business hours' },
+  { name: 'Availability', glitchtune: '24/7/365', competitor: 'Depends on the shifts you buy' },
   { name: 'Answer Time', glitchtune: 'First ring', competitor: 'A queue when every agent is busy' },
   { name: 'Pricing Model', glitchtune: 'Monthly plan with included minutes, $0.19-0.42 per extra minute', competitor: 'Agent wages or per-call fees' },
   { name: 'Scalability', glitchtune: 'Answers calls in parallel', competitor: 'Weeks to hire and train' },
   { name: 'Consistency', glitchtune: 'Works from your approved script and knowledge base', competitor: 'Variable by agent' },
   { name: 'Languages', glitchtune: 'English; more on the Custom plan', competitor: 'Depends on the staff you hire' },
   { name: 'Time to Go Live', glitchtune: '2-4 weeks (booking alone under a week)', competitor: 'Hiring and training cycles' },
-  { name: 'Staff Turnover', glitchtune: 'Not applicable', competitor: 'Averaged 38% in 2022 (SQM Group)' },
+  { name: 'Staff Turnover', glitchtune: 'Not applicable', competitor: 'Allow time to train replacements' },
   { name: 'Quality Monitoring', glitchtune: 'Every call transcribed', competitor: 'Usually a sample of calls reviewed' },
-  { name: 'Peak Volume Handling', glitchtune: 'No hold queue', competitor: 'Overflow or abandoned calls' },
+  { name: 'Peak Volume Handling', glitchtune: 'Parallel call handling', competitor: 'Queue, extra shifts or overflow' },
   { name: 'Data Capture', glitchtune: 'Full transcript of every call', competitor: 'Agent-typed notes' },
   { name: 'After-hours Coverage', glitchtune: 'Included', competitor: 'Extra shifts or an overflow service' },
   { name: 'Personalization', glitchtune: 'Real-time CRM lookup', competitor: 'Manual screen lookup' },
@@ -22,23 +22,23 @@ const features = [
 ];
 
 const advantages = [
-  'Replace per-agent costs with a monthly plan and clear per-minute pricing, with no quality trade-off',
-  'Zero hold times means zero abandonment, every caller gets instant service regardless of volume',
+  'Compare included minutes and overage with the shifts you would otherwise need',
+  'Route simultaneous calls to the agent when your team is already busy',
   'No recruitment, training, or retention headaches, go live in two to four weeks instead of hiring cycles',
   'Handle traffic spikes without planning extra shifts',
   'Every call recorded and transcribed, not a sample',
   'Additional languages on the Custom plan, without hiring multilingual staff',
-  'Consistent brand voice on every call, no bad days, no off-script moments',
+  'Review the greeting, questions and escalation rules against the transcript',
   'Free human agents for high-value work that requires empathy and complex judgment',
 ];
 
 export default function CompareVoiceAgentsVsCallCenters({ onCtaClick }: Props) {
   return (
     <ComparisonPageLayout
-      title="AI Voice Agents vs Call Centers: Lower Cost, Zero Hold Times"
+      title="AI Voice Agents vs Call Centers: Cost, Coverage and Staffing"
       seoTitle="AI Voice Agents vs Call Centers Compared"
       description="AI voice agents vs a staffed call center: coverage, hold times, go-live time and per-minute cost, and where people still do the job better."
-      subtitle="Traditional call centers are expensive, slow to scale, and inconsistent. AI voice agents deliver 24/7 coverage on a monthly plan priced by the minute, without sacrificing the human-like experience callers expect."
+      subtitle="Compare the cost of staffing a queue with the minutes you would pay an AI agent to handle. Keep people available for the calls that need judgment or a live transfer."
       heroKeyword="Comparison"
       competitorName="Traditional Call Center"
       features={features}
@@ -47,17 +47,17 @@ export default function CompareVoiceAgentsVsCallCenters({ onCtaClick }: Props) {
     >
       <section className="mb-20">
         <h2 className="text-white text-3xl md:text-4xl mb-6" data-d="">
-          The call center cost crisis
+          What to do when the queue fills up
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            A call center pays for every agent seat, whether the phones are busy or not. Turnover makes it worse:{' '}<a className="text-amber underline" href="https://www.sqmgroup.com/resources/library/blog/call-center-attrition-rate" rel="noopener">SQM Group measured</a> average call center agent turnover at 35% in 2021 and 38% in 2022, so a center is always hiring and training replacements.
+            Pull one busy hour from your phone records. Count how many callers waited, how many hung up and how many needed someone with authority to make a decision. Separate routine appointment requests from complaints and account disputes before you price either option.
           </p>
           <p>
-            Meanwhile, callers wait. When every agent is busy, the next caller goes into a queue, and the longer the queue, the more callers hang up and do not call back.
+            For a new shift, include the cost of people who handle exceptions and the hours they spend waiting for calls. For an AI agent, include setup, minutes, live transfers and the time your team spends resolving callbacks.
           </p>
           <p>
-            AI voice agents break this model entirely. With Glitchtune, every call is answered on the first ring. There's no hold queue because the system scales instantly to match demand. Instead of paying per agent, you pay a monthly plan with included minutes, and $0.19 to $0.42 for each extra minute depending on the plan. The same natural conversation, the same issue resolution.
+            Try <a className="text-amber underline" href="/use-cases/overflow-call-answering">overflow answering</a> during the busiest hour. Let your staff answer first. Check how many remaining callers leave with a confirmed appointment and how many still need a person. A staffed service may be the better fit if few calls can be finished without human judgment.
           </p>
         </div>
       </section>
@@ -109,13 +109,13 @@ export default function CompareVoiceAgentsVsCallCenters({ onCtaClick }: Props) {
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            Start with your own numbers: how many calls you take a month, how long they last, and what an agent hour costs you. Glitchtune plans include 1,000 to 10,000 minutes a month, and extra minutes cost $0.19 to $0.42 depending on the plan, so the cost of the calls you automate is known before you begin.
+            Suppose 400 routine calls a month average three minutes each. That uses 1,200 minutes. On Glitchtune Starter, 200 extra minutes at $0.42 add $84 to the $297 plan. The monthly cost is $381, plus $997 once for setup.
           </p>
           <p>
-            Cost is only part of it. No hold queue means fewer callers who hang up, after-hours coverage means fewer leads lost overnight, and a transcript of every call shows you trends that a reviewed sample can miss.
+            At that volume the first year costs $5,569. Add the cost of the staff time you still need for escalations. Compare the result with a quote for the same hours, languages and call types.
           </p>
           <p>
-            Setup is a one-time fee and the monthly plan is fixed, so you can work out your payback period with your own call data before you sign.
+            Track the cost per completed request. Count a booking once, even if the caller rings back twice. Use your own call volume in the <a className="text-amber underline" href="/pricing#calculator">plan calculator</a>.
           </p>
         </div>
       </section>

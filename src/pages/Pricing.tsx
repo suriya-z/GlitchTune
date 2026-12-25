@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ArrowRight, Zap, Check, ShieldCheck, Gauge, Sparkles } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import { track } from '../lib/analytics';
 
 
 interface PricingProps {
@@ -82,7 +83,7 @@ const NUMERIC_PLANS = PLANS.filter(
 );
 
 const currency = (n: number) =>
-  n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2 });
 
 function recommendPlan(minutes: number) {
   if (minutes > 10000) {
@@ -103,7 +104,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
   const location = useLocation();
   const canonicalUrl = `https://glitchtune.com${location.pathname}`;
 
-  const [minutes, setMinutes] = useState(2000);
+  const [minutes, setMinutes] = useState(800);
   const [industry, setIndustry] = useState<Industry>('Other');
   const [showResult, setShowResult] = useState(false);
 
@@ -121,9 +122,18 @@ export default function Pricing({ onCtaClick }: PricingProps) {
     <div className="pt-12 bg-night-0 min-h-screen">
       <SEOHead simpleBreadcrumb
         title="AI Receptionist Pricing and Plan Calculator | Glitchtune"
-        description="Managed AI receptionist and voice agent plans from $297 a month with minutes included, plus a one-time setup from $997, paid only after a free test agent."
+        description="Compare AI receptionist plans and calculate your bill. Starter includes 1,000 inbound minutes for $297 a month plus $997 setup after a free one-week test."
         canonical={canonicalUrl}
-        page={{ mainEntity: { '@id': 'https://glitchtune.com/#service' } }}
+        page={{
+          about: { '@id': 'https://glitchtune.com/#service' },
+          mainEntity: {
+            '@type': 'OfferCatalog',
+            name: 'Managed voice agent plans with published prices',
+            itemListElement: NUMERIC_PLANS.map((plan) => ({
+              '@id': canonicalUrl + '#' + plan.name.toLowerCase(),
+            })),
+          },
+        }}
         ogTitle="AI receptionist and voice agent pricing: from $297 a month plus $997 setup"
         ogDescription="Plans from $297 a month with minutes included, plus a one-time setup from $997. Test a free agent on real calls before you pay for setup or a plan."
       />
@@ -146,7 +156,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
             Published prices for a managed service: we build the agent, connect it and keep it working. You test a free agent on real calls before you pay for setup or a plan.
           </p>
           <p className="text-ink-3 text-base leading-relaxed max-w-2xl mx-auto mb-10">
-            Tell us your call volume and the calculator shows the plan that costs you least, overage included.
+            Compare monthly costs with overage. For outbound calls or CRM sync, start with Growth.
           </p>
           <button
             onClick={scrollToCalculator}
@@ -163,10 +173,10 @@ export default function Pricing({ onCtaClick }: PricingProps) {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8">
             <h2 className="text-white text-3xl md:text-4xl mb-3" data-d="">
-              Call volume calculator: find the plan that costs you least
+              Call volume calculator: find your lowest monthly cost
             </h2>
             <p className="text-ink-2 text-base md:text-lg">
-              Set the slider to your monthly call minutes. No sales call needed to know your number.
+              Enter your monthly minutes to compare plans by usage before setup fees.
             </p>
           </div>
 
@@ -223,7 +233,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
             </div>
 
             <button
-              onClick={() => setShowResult(true)}
+              onClick={() => { setShowResult(true); track('calculator_use', { calculator: 'plan', plan: result.plan.id }); }}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-amber text-black px-8 py-4 rounded-full text-base font-bold hover:bg-amber-hot transition-all hover:shadow-[0_0_35px_rgba(255,184,0,0.35)]"
             >
               <Zap size={18} />
@@ -274,7 +284,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
           <p className="text-center text-ink-3 text-sm mt-4">
             {showResult && result.monthlyTotal !== null
               ? `Estimated first year: ${currency(result.monthlyTotal * 12 + result.plan.setup!)} including setup at this volume every month.`
-              : 'We tell you before a busy month takes you over your included minutes.'}
+              : 'Example for 800 inbound minutes on Starter: $297 a month plus $997 setup, or $1,294 for setup and month one.'}
           </p>
         </div>
       </section>
@@ -295,6 +305,7 @@ export default function Pricing({ onCtaClick }: PricingProps) {
             {PLANS.map((plan) => (
               <div
                 key={plan.id}
+                id={plan.name.toLowerCase()}
                 className={`relative flex flex-col rounded-none p-6 border transition-all ${
                   plan.featured
                     ? 'border-amber/50 bg-gradient-to-b from-amber/[0.07] to-night-1 shadow-[0_0_40px_rgba(255,184,0,0.08)]'
@@ -479,10 +490,10 @@ export default function Pricing({ onCtaClick }: PricingProps) {
           <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
             {[
               ['Is there a setup fee?', 'Yes, and it is published: $997 on Starter, $2,497 on Growth and $4,997 on Scale. You pay it once, only after you have tested a free agent and decided to go ahead.'],
-              ['What does a first year cost?', 'On Starter, twelve months at $297 plus the $997 setup is $4,561, up to 1,000 minutes a month. Growth is $10,861 for year one at up to 4,000 minutes a month.'],
+              ['What does a first year cost?', 'At 800 inbound minutes a month, Starter costs $4,561 in year one ($380.08 a month on average). Growth includes 4,000 minutes a month and costs $10,861 in year one.'],
               ['What if I go over my minutes?', 'Extra minutes are billed at your plan\u2019s published rate: $0.42 on Starter, $0.28 on Growth and $0.19 on Scale. We tell you before a busy month takes you over.'],
               ['Is there a contract?', 'The term, billing and cancellation terms are set out in a written service agreement, which you read before you sign anything. Ask for it on the first call.'],
-              ['Who keeps the phone number?', 'You do. The agent works on your existing numbers, and they stay yours.'],
+              ['Who keeps the phone number?', 'You do. Ask your carrier to forward busy or unanswered calls during the free one-week test. Check forwarding charges with your carrier.'],
               ['What if the test agent does not fit?', 'Then you owe nothing. The setup fee and the plan start only if you decide to go ahead.'],
             ].map(([q, a]) => (
               <div key={q}>

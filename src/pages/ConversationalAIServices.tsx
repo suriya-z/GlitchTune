@@ -9,27 +9,27 @@ export default function ConversationalAIServices({ onCtaClick }: Props) {
   return (
     <ServicePageLayout
       title="Conversational AI That Actually Resolves Customer Issues"
-      seoTitle="Conversational AI Services That Resolve Calls"
-      definition="Conversational AI is software that understands natural language and replies in kind, keeping track of what was said earlier in the conversation. Glitchtune's conversational AI services design the dialogue, connect it to your own business data and run it on phone calls and text channels, so customers get correct answers without waiting for a person."
-      subtitle="Go beyond chatbots and IVR menus. Our conversational AI platform powers natural, context-aware interactions across voice, chat, and messaging, unified under one intelligent system."
-      metaDescription="Beyond chatbots and IVR menus. Conversational AI that understands context, remembers the thread, and actually resolves issues across voice and text."
+      seoTitle="Conversational AI Services for Support Calls"
+      definition="A conversational AI service helps callers complete a task across several questions. Glitchtune builds the call flow around your business rules, connects the systems it needs and tests where a person should take over. A useful test is a customer who changes a request halfway through the call."
+      subtitle="Give us the support questions that take more than one answer. Test a correction, a missing record and a handoff to a person before you route those calls to the agent."
+      metaDescription="Test a conversational AI service for support calls. Check corrected details, booking changes and staff handoffs against your own customer records."
       heroKeyword="Conversational AI Services"
       onCtaClick={onCtaClick}
     >
       {/* Introduction */}
       <section className="mb-20">
         <h2 className="text-white text-3xl md:text-4xl mb-6" data-d="">
-          Conversational AI that actually converses
+          Can the caller change their mind?
         </h2>
         <div className="text-ink-2 text-base leading-relaxed space-y-4">
           <p>
-            Most solutions marketed as "conversational AI" are sophisticated pattern matchers, they handle expected inputs reasonably well but collapse when conversations take unexpected turns. Real conversations are messy: people interrupt, change topics mid-sentence, reference things said five minutes ago, express sarcasm, and expect the other party to keep up.
+            Try this scripted support call. A customer wants to move a Friday appointment to Monday. Halfway through, they correct their surname and ask for Tuesday instead. A useful test checks the name on the record, the last date requested and whether the original slot is still held.
           </p>
           <p>
-            Glitchtune's conversational AI platform is built on a fundamentally different architecture. Rather than matching utterances to pre-defined intents, our system maintains a dynamic model of the conversation: who said what, what remains unresolved, what the caller likely needs next, and what information has already been established. This enables natural multi-turn dialogues that gracefully handle interruptions, topic shifts, and ambiguity.
+            Ask the agent to read back the change, then check your calendar. If Tuesday is unavailable, the customer should keep Friday until they accept another time. If the calendar stops responding, check that your team receives the request without the caller hearing a false confirmation.
           </p>
           <p>
-            The platform powers interactions across every channel your customers use, phone calls, web chat, SMS, WhatsApp, and messaging apps, with consistent intelligence and personality. A conversation started on chat can escalate to a voice call without the customer repeating themselves. Context follows the customer, not the channel.
+            Run the same call again and ask for a person. Check whether the handoff includes the original appointment, the corrected name and the unresolved request. Compare these details with the <a href="/use-cases/customer-support">support call example</a> and decide when staff should step in.
           </p>
         </div>
       </section>
@@ -53,10 +53,10 @@ export default function ConversationalAIServices({ onCtaClick }: Props) {
             <tbody className="text-sm">
               {[
                 ['Understanding', 'Contextual multi-turn', 'Intent matching', 'Keyword/DTMF'],
-                ['Conversation memory', 'Full session + history', 'Per-message', 'None'],
+                ['Conversation memory', 'Earlier details in the call', 'Per-message', 'None'],
                 ['Channels', 'Voice + text unified', 'Text only', 'Voice only'],
-                ['Adaptation', 'Real-time learning', 'Periodic retraining', 'Manual updates'],
-                ['Fallback', 'Graceful degradation', 'Generic error message', 'Repeat menu'],
+                ['Adaptation', 'Reviewed call rules', 'Periodic retraining', 'Manual updates'],
+                ['Fallback', 'Handoff or callback', 'Generic error message', 'Repeat menu'],
                 ['Integration depth', 'Bi-directional actions', 'API lookups', 'Transfer only'],
               ].map(([dim, gt, chat, ivr]) => (
                 <tr key={dim} className="border-b border-line">

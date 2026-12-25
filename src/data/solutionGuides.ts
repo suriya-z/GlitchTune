@@ -8,7 +8,7 @@ export const guides: Record<string, Guide> = {
     "title": "Test a busy line before you forward real calls",
     "paras": [
       "Look at a week of calls during business hours. Separate calls that rang out from calls that reached a busy line. Remove repeat attempts from the same customer and mark any jobs you won on a callback. Those are jobs you already had.",
-      "Ask your carrier whether call waiting or voicemail takes priority over conditional forwarding. With the desk occupied, dial in from a second phone. Then leave the desk free and let it ring past the agreed limit. Finally, answer promptly and check that the agent stays out of the call. Try a failed transfer as well.",
+      "Try this scripted overflow test. At 10:00 the desk takes a call. At 10:01 a second caller asks for billing. Let the billing extension ring out. Check that the call reaches the backup or creates a callback request with a number and a reason. Dial again when the desk is free to check that the agent stays out of the call.",
       "During the free one-week test, match each transcript to a booking, a message or a transfer. For example, 40 forwarded calls a week at three minutes each would use about 520 minutes a month. Starter includes 1,000 minutes for $297 a month plus $997 once for setup. Compare the cost with the margin on extra jobs you actually complete."
     ],
     "measure": [
@@ -75,16 +75,16 @@ export const guides: Record<string, Guide> = {
     ]
   },
   "automotive": {
-    "title": "Before your dealership’s agent books its first car",
+    "title": "How to test booking across two repair shops",
     "paras": [
-      "Service lanes are busiest first thing, when customers drop cars off and ring about the ones left overnight, and again late in the afternoon, when everyone wants to know if their car is ready. Monday mornings and the first cold or hot week of a season bring a rush of bookings. The calls that cost most are a service customer who books with an independent garage instead, and a sales enquiry that nobody calls back. Callers expect a firm time and a straight answer.",
-      "We need your service menu with the time each job takes in a bay, the number of bays and technicians per day, and which jobs need a specific technician or tool. Tell us how many loaner cars you have, who qualifies for one, and the rules for shuttle rides. For sales, list which salespeople handle which brands or models and when test drives can start. We also ask for your due-service list, how you mark open recalls, and when a booking should go to an advisor instead.",
+      "Try this example with two locations. The north shop closes at noon on Saturday and the south shop has one afternoon bay. Call the north number for a Saturday brake inspection. Ask which branch has the opening, switch locations during the call and check which shop receives the booking. The confirmation should name the address, date and time.",
+      "Give us the hours, services, bay capacity and calendars for each branch. Try two callers asking for the same last slot. Check the shop system for a single appointment and a clear alternative for the other caller. Before you add a location, confirm software access, how calls route when the shop closes and which setup fees apply.",
       "Safety recalls and warranty work carry their own rules, so the agent books the visit and leaves eligibility to your advisors. It does not diagnose a fault from a description or estimate a repair. Service-due calls are outbound, and US rules on automated calls and do-not-call lists apply to them, so you decide with your counsel which customers are called and at what hours. If you record calls, the agent can tell callers at the start, in wording you approve."
     ],
     "measure": [
       "Service-due customers reached, and how many booked a bay",
-      "Status calls handled by the agent instead of your advisors",
-      "Loaner cars reserved, checked against loaners actually free that day",
+      "Bookings saved at the branch the customer chose",
+      "Conflicts when callers ask for the same bay and time",
       "Test drives booked that the salesperson knew about in advance"
     ]
   },
@@ -147,9 +147,9 @@ export const guides: Record<string, Guide> = {
   "plumbing": {
     "title": "What a plumbing company settles before the agent answers",
     "paras": [
-      "Plumbing calls do not wait for office hours. A pipe bursts at night, a water heater fails on a Sunday, a drain backs up before guests arrive. During the day the people who could answer are under a sink or driving between jobs. The call that costs most is the homeowner with water on the floor: they ring the next plumber in the search results straight away, and that job is gone. Callers want to know when someone will arrive, not that a message was taken.",
+      "A request, a booking and a dispatch are three different outcomes. With a message alone, the dispatcher still has to confirm the slot. Calendar access can reserve a visit. For direct ServiceTitan booking, check that your account allows the connection to create a job in the correct business unit. Ask to see that job on the dispatch board before you rely on it.",
       "Before kickoff you give us your service area by zip code or postcode, the jobs you take and the ones you turn down, and how long each kind of visit blocks a plumber. Tell us who is on call each night and weekend and how they want to be reached. Give us the questions that sort an emergency from a job for the morning, such as whether water is still running, whether the main valve is off and whether sewage is involved. If you charge an after-hours call-out fee, tell us the amount and whether the agent may quote it.",
-      "A good test for a plumbing answering service with scheduling is to call twice about the same slow drain. Give an address inside your service area first, then one just outside it. Check that only the first call creates a visit. For a third call, describe an active leak and check who gets the transfer. Review each transcript against the job board before deciding whether to forward more calls."
+      "Test an in-area drain call and an out-of-area request. Look for one job with the right visit window. Then try an urgent transfer. Record who acknowledged the call and what happens if nobody answers. A job number alone cannot tell you whether the on-call plumber picked up."
     ],
     "measure": [
       "Night and weekend calls answered, against the voicemails you had before",
@@ -162,7 +162,7 @@ export const guides: Record<string, Guide> = {
     "title": "Getting an HVAC phone line ready for the first cold snap",
     "paras": [
       "An HVAC after-hours answering service has two different jobs on the first hot weekend. A caller asking for a tune-up needs an open visit window. A caller with no cooling may need your on-call technician. Give us the questions your dispatcher uses to tell those calls apart. Test both calls before the season starts and look for a calendar entry in one case and a completed transfer in the other.",
-      "Before kickoff you give us your service area, the brands and systems you work on, and how long a diagnostic, a tune-up and an install each block a technician. You set the rule for what counts as urgent: for example, no heat below a set outdoor temperature, or any call from a home with an elderly person, an infant or someone unwell. Tell us who is on call, how to reach them, your diagnostic fee if the agent may quote it, and how many emergency slots you hold back each day.",
+      "Give us your ZIP codes, diagnostic fees, appointment lengths and on-call rota. For a weekend test, have the first technician decline the call. Check whether the backup gets the caller’s number, address and symptoms. Record when someone accepts responsibility. If neither person answers, verify the callback instructions and confirm the caller never hears an unapproved arrival time.",
       "After every call you get the transcript and the caller's details by text or email. For a gas or burning smell or a carbon monoxide alarm, the agent tells the caller to leave the home and call the gas company or emergency services, using the wording you approve, then transfers the call. It does not diagnose a system over the phone or promise an arrival time you have not given it. Maintenance reminders and follow-ups on quotes are outbound calls, so you settle consent and call hours with your own counsel first. A sensible start is after-hours and overflow calls, adding daytime calls before the next season."
     ],
     "measure": [
@@ -189,8 +189,8 @@ export const guides: Record<string, Guide> = {
   "legal": {
     "title": "What your firm settles before the intake line goes live",
     "paras": [
-      "Intake calls at a firm do not arrive evenly. They come after something happens to the caller: a letter from the other side, an arrest, a dismissal, a court date that is suddenly close. Many come at lunch or after work, when the caller finally has a private moment. The call you can least afford to miss is the one with a filing deadline behind it. Callers expect to be heard out, asked sensible questions and told plainly when a lawyer will be in touch.",
-      "Before kickoff, you give us the practice areas you take and the ones you decline, with the words callers use for each. You list the fields your conflict check needs, such as every party’s full name and any company involved. You tell us which matters count as urgent because a deadline may be running, and who should hear about them first. You also map which lawyer handles which kind of matter, the consultation length for each, and whether a fee applies to the first meeting.",
+      "Test the intake line with two fictional callers. A new caller asks for a consultation and mentions a hearing tomorrow. An existing client calls about the same date. Check that the first call reaches the person responsible for urgent intake and that the second goes to the assigned team. Neither call should create an automatic promise that the firm will act.",
+      "Give us the practice areas you accept, the names your team needs for conflict checks and the details that should stay out of a message. Decide which calls can go straight to a consultation calendar. When the lawyer on duty is unavailable, name a second recipient and agree on what the caller should hear about a callback.",
       "Confidentiality starts before anyone is a client. The agent collects only the facts your intake form asks for, so a caller does not pour a full story into the record before conflicts are cleared. It never says whether the caller has a case or what they should do next. Whether calls are recorded, how callers are told, and what your rules require for prospective client information are questions you decide with your own counsel. We set the agent to follow those decisions."
     ],
     "measure": [
@@ -243,10 +243,10 @@ export const guides: Record<string, Guide> = {
     ]
   },
   "outbound-calls": {
-    "title": "Building the call list and rules for outbound work",
+    "title": "How to measure outbound calls that book demos",
     "paras": [
-      "Outbound calls succeed or fail on timing. A reminder lands best the afternoon before, a follow-up within a day or two of the enquiry, a renewal while there is still time to act. Lunch hours and early evenings often reach more people than mid-morning, though your own list will show its own pattern. The costliest mistake is not a missed call but a wrong one: the wrong person, the wrong hour, or a second call after someone asked to be left alone.",
-      "Before kickoff, you give us the lists the agent will work: who is on them, where each contact came from and what they agreed to. You set the purpose of each campaign, the offer or reminder in your own words, and the outcomes you want written back. You define how many attempts each contact gets, how far apart, when to leave a voicemail and what it says, and which phone number the calls show so people recognize you.",
+      "For an outbound demo campaign, start with a dated list of leads who agreed to the call. Count eligible people separately from attempts. If one person answers on the third try and reschedules twice, that is one contact and one booked demo. Match the final calendar entry to attendance before you report a held meeting.",
+      "Agree on qualification criteria with sales before dialing. Record who was reached, who qualified, who booked and who attended. Compare the same time period and lead source. Track staff-assisted bookings separately, keep cancellations visible and exclude internal tests. Ask for those counts when an agency quotes a booking rate.",
       "Automated and AI voice calls in the US are covered by federal consent rules, and several states add their own, including limits on calling hours and how often a person may be called. Your do-not-call list and any internal opt-out list are loaded before the first dial, and the agent honors a stop request on the call itself. Which consent you need for each list is a question for your own counsel. The agent follows the rules you confirm and skips contacts who do not meet them."
     ],
     "measure": [
@@ -271,10 +271,10 @@ export const guides: Record<string, Guide> = {
     ]
   },
   "lead-qualification": {
-    "title": "Turning your sales criteria into questions that sort",
+    "title": "How to check a sales call against the CRM record",
     "paras": [
-      "Leads go cold fast. Form fills spike after a campaign launches, a webinar ends or a pricing page gets attention, and the first company to call back often sets the terms. The costliest lead to miss is not the biggest one but the ready one: someone with a budget and a date who simply chose the vendor that answered. Prospects expect a short call that respects their time, questions that make sense for them and a clear reason to take the meeting.",
-      "Before kickoff, you give us what makes a lead worth a meeting, written as answers you can hear on a call: team size, budget band, timeline, who signs. You tell us which answers rule a lead out, which send it to nurture and which go straight to a salesperson. You also share the objections your team hears most and the honest replies to them, how leads are assigned by territory or product, and which salesperson calendars the agent may book into.",
+      "Use the fleet demo above as a sample HubSpot note. The prospect runs 40 vehicles at two depots and wants to start this quarter. Budget is still open. The next step is a Thursday demo with Sam at 11 AM. Check that the note belongs to the right contact and that the calendar invitation uses the agreed time zone.",
+      "Ask the same caller to change the demo time. Check for one contact and one current invitation. Then test a lead outside your territory and a call where the CRM cannot save a note. Agree on who follows up, what the caller hears and how the missing note gets reconciled. A scheduled meeting and a successful CRM update need separate checks.",
       "Qualification is a sales conversation, so the agent states who it is calling for and why at the start. It never presents a price, discount or contract term your team has not approved, and it does not promise what the product can do beyond the answers you supply. Calling people who filled in a form still falls under US consent rules for automated calls, so you decide with your own counsel what your form wording covers before the agent starts dialing."
     ],
     "measure": [

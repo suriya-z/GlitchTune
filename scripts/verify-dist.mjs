@@ -142,6 +142,31 @@ for (const [path, n] of inbound) if (path !== '/' && n === 0) fail(path, 'orphan
 for (const [path, id] of references) if (!entities.has(id)) fail(path, 'unresolved structured data reference: ' + id);
 for (const [path, to, id] of fragments) if (!anchors.get(to)?.has(id)) fail(path, 'missing anchor: ' + to + '#' + id);
 
+// Keep the public offers, their jump links and the visible plan cards in sync.
+if (anchors.has('/pricing')) {
+  const html = readFileSync(fileFor('/pricing'), 'utf8');
+  const nodes = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap(([, json]) => JSON.parse(json)['@graph'] ?? []);
+  const offers = nodes.find((node) => node['@id'] === ORIGIN + '/#service')?.offers ?? [];
+  if (offers.length !== 3) fail('/pricing', 'expected three priced plans');
+  for (const offer of offers) {
+    const slug = offer.name.toLowerCase();
+    const target = ORIGIN + '/pricing#' + slug;
+    if (offer['@id'] !== target || offer.url !== target || !anchors.get('/pricing').has(slug)) {
+      fail('/pricing', 'missing offer anchor for ' + slug);
+    }
+    const card = text((html.split('id="' + slug + '"')[1] || '').split('</ul>')[0]);
+    for (const spec of offer.priceSpecification) {
+      const amount = '$' + spec.price.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      if (!card.includes(amount)) fail('/pricing', slug + ' is missing ' + amount);
+    }
+  }
+}
+const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
+if (!robots.includes('Sitemap: ' + ORIGIN + '/sitemap.xml') || /^Disallow:\s*\/\s*$/im.test(robots)) {
+  fail('robots.txt', 'check sitewide access and sitemap declaration');
+}
+
 const notFound = existsSync(join(dist, '404.html')) ? readFileSync(join(dist, '404.html'), 'utf-8') : '';
 if (!notFound) fail('404.html', 'missing');
 else if (!/<meta name="robots" content="noindex"/.test(notFound)) fail('404.html', 'not noindex');

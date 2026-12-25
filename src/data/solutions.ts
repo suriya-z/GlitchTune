@@ -28,6 +28,7 @@ export type Solution = SolutionLink & Detail & { guide: Guide };
 const detail: Record<string, Detail> = {
   'overflow-call-answering': {
     title: 'Overflow call answering service',
+    seoTitle: 'AI Overflow Answering Service for Missed Calls',
     lead: 'Your team gets the first chance to answer. When the line is busy or nobody picks up, an AI receptionist takes the call, books a slot or sends a message.',
     callsTitle: 'When your team is busy',
     calls: [
@@ -177,8 +178,8 @@ const detail: Record<string, Detail> = {
   automotive: {
     title: 'AI voice agents for automotive',
     seoTitle: 'Automotive Answering Service for Auto Repair Shops',
-    lead: 'An AI receptionist for auto repair shops and dealerships. It collects vehicle details, books service drop-offs and calls customers when maintenance is due.',
-    callsTitle: 'The calls a dealership gets',
+    lead: 'An AI receptionist for auto repair shops. Book service visits and check how calls route across locations, from the first ring to a confirmed bay.',
+    callsTitle: 'Calls to a repair shop or dealership',
     calls: [
       ['Service booking', 'It offers the open mornings and books the bay.'],
       ['Service reminders', 'The agent rings customers whose service is due and books them in the same call.'],
@@ -199,7 +200,7 @@ const detail: Record<string, Detail> = {
     handoff: 'Repair quotes, warranty disputes and trade-in prices go to an advisor.',
     faq: [
       ['Can it call customers when service is due?', 'Yes. On plans with an outbound agent it works through your list, offers the open slots and books the visit.'],
-      ['Does it know my workshop’s schedule?', 'Yes, once it is connected. The agent reads availability from your calendar or dealer system and books into it.'],
+      ['How do we test more than one location?', 'Give us a calendar and service list for each shop. Check that the agent confirms the branch before booking. If software access is limited, agree on who confirms the request.'],
     ],
   },
   hospitality: {
@@ -338,7 +339,7 @@ const detail: Record<string, Detail> = {
     handoff: 'Active flooding, sewage, a gas smell and anything unsafe are transferred to the plumber on call at once.',
     faq: [
       ['Can the answering service schedule plumbing jobs?', 'Yes, with calendar access. Give us your ZIP codes, job types and visit lengths. The AI receptionist checks those rules before offering a window. A leak that meets your urgent criteria goes to your plumber instead.'],
-      ['Does it work with ServiceTitan, Jobber or Housecall Pro?', 'It depends on your plan and account. If your system gives us API access, we connect the agent so the job is written during the call. We check your own account before you sign anything. If a direct link is not possible, the agent sends the job request to your dispatcher by text or email to confirm. These platforms also sell their own AI answering add-ons, and if yours covers what you need it may be the simpler choice.'],
+      ['Does it work with ServiceTitan, Jobber or Housecall Pro?', 'Your account must allow the agent to read availability and create the job. We check access before you commit. If the connection cannot save a booking, your dispatcher receives a request by text or email and confirms it. Compare that workflow with your platform’s own answering option.'],
       ['Can it tell an emergency from a job that can wait?', 'It asks the questions you give it, such as whether water is still running and whether the main valve is off, and follows your rule for each answer. It does not diagnose, and it does not talk callers through repairs.'],
     ],
   },
@@ -368,7 +369,7 @@ const detail: Record<string, Detail> = {
     handoff: 'A gas or burning smell, a carbon monoxide alarm and the no-heat or no-cool cases you define are transferred to the technician on call at once.',
     faq: [
       ['Who answers after hours for my HVAC company?', 'An AI receptionist takes the call. It can book a tune-up for your next opening or transfer a no-heat call under your rules. Your technician handles the live transfer. Choose a staffed service if every caller needs a person.'],
-      ['Does it work with ServiceTitan, Jobber or Housecall Pro?', 'It depends on your plan and account. If your system gives us API access, we connect the agent so the job is written during the call. We check your own account before you sign anything. If a direct link is not possible, the agent sends the job request to your dispatcher by text or email to confirm. These platforms also sell their own AI answering add-ons, and if yours covers what you need it may be the simpler choice.'],
+      ['Does it work with ServiceTitan, Jobber or Housecall Pro?', 'We check your account and booking permissions first. Ask for a test that respects technician availability and after-hours limits. Without direct access, the agent sends the request to your dispatcher by text or email for confirmation.'],
       ['How do I compare HVAC answering services?', 'Test three peak-season calls with each provider. Ask for a weekend repair outside your service area, a tune-up on a full day and an urgent transfer. Check the calendar and who actually picked up.'],
     ],
   },
@@ -403,7 +404,8 @@ const detail: Record<string, Detail> = {
   },
   legal: {
     title: 'AI receptionist for law firms',
-    lead: 'An AI receptionist and intake line for law firms. It answers new client calls day and night, asks your intake questions and books the consultation.',
+    seoTitle: 'Law Firm AI Receptionist for Client Intake',
+    lead: 'Screen new enquiries, route urgent calls to your legal team and book consultations. Test after-hours intake with your firm’s own questions.',
     callsTitle: 'The calls a law firm gets',
     calls: [
       ['New client intake', 'The matter, the parties and the deadline, asked in order and written down.'],
@@ -517,7 +519,8 @@ const detail: Record<string, Detail> = {
   },
   'outbound-calls': {
     title: 'AI voice agents for outbound calls',
-    lead: 'An agent that makes the calls your team never gets to: reminders, follow-ups, call-backs and renewals. It works through the list and books what it can.',
+    seoTitle: 'Managed Outbound AI Calls for Leads and Demo Booking',
+    lead: 'Follow up with opted-in leads, qualify interest and book demos on your sales calendar. Compare attempts, completed calls and meetings attended.',
     callsTitle: 'The calls it makes',
     calls: [
       ['Reminders', 'Tomorrow’s appointment, a payment due, a service interval.'],
@@ -539,7 +542,7 @@ const detail: Record<string, Detail> = {
     ],
     handoff: 'If the person asks for someone or raises a complaint, the call goes to your team with the notes.',
     faq: [
-      ['Which plans include outbound calls?', 'Outbound calling starts with the Growth plan. Starter is an inbound agent.'],
+      ['Which plans include outbound calls?', 'Growth includes outbound calls and CRM sync for $697 a month plus $2,497 setup. Its 4,000 monthly minutes cover inbound and outbound calls together.'],
       ['Where does the call list come from?', 'From your CRM or calendar, or a list you give us. The agent writes each result back, so your team sees who was reached and what was booked.'],
     ],
   },
@@ -578,7 +581,7 @@ const detail: Record<string, Detail> = {
     lead: 'An AI phone agent asks new callers about budget, timing and fit. It books qualified leads into your calendar and hands exceptions to your sales team.',
     callsTitle: 'What it does with a lead',
     calls: [
-      ['Reaches them', 'New enquiries get a call while they still remember sending the form.'],
+      ['Answers', 'A new caller gets a short introduction and a question about what they need.'],
       ['Asks', 'Budget, need, timing and who decides, in a normal conversation.'],
       ['Sorts', 'Each lead is marked by the criteria you set.'],
       ['Books', 'Good fits get a meeting with a salesperson, and the notes go with them.'],
@@ -599,7 +602,7 @@ const detail: Record<string, Detail> = {
     handoff: 'A caller who is ready to buy now, or asks for a person, is transferred to sales on the spot.',
     faq: [
       ['Who decides what a good lead is?', 'You do. We turn your criteria into the questions the agent asks and the way it marks each lead.'],
-      ['Does the lead reach my CRM?', 'Yes. Leads reach your team with the notes attached, in Salesforce, HubSpot or another CRM with an API.'],
+      ['Does the lead reach my CRM?', 'CRM sync starts on Growth. For HubSpot or Salesforce, confirm access to the contact and note fields first. Ask to see the saved record alongside the transcript.'],
     ],
   },
   'customer-support': {

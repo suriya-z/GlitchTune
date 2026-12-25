@@ -27,7 +27,7 @@ const compare: [string, string, string, string][] = [
 
 const questions = [
   { q: 'Does it book the appointment, or only take a message?', a: 'It books. The agent checks your calendar during the call, takes the slot and sends the confirmation. Where it cannot write to a system directly, it sends the request to your team to confirm, and tells the caller so.' },
-  { q: 'Who fixes it when it gets a call wrong?', a: 'We do. After launch we read the transcripts with you, fix what the agent got wrong and update it when your services, hours or prices change. That tuning is part of your monthly plan, not an extra charge.' },
+  { q: 'Who fixes it when it gets a call wrong?', a: 'We review transcripts with you and adjust the rules as part of your monthly plan. For example, if the agent offers a Friday visit after your closing time, ask us to update the hours, then repeat that call to check the fix.' },
   { q: 'Will callers know it is an AI?', a: 'Some will and some will not, so we recommend the agent says it is an AI assistant at the start of the call and offers a way to reach a person. You can talk to it yourself on the demo page before you speak to us.' },
   { q: 'Can an AI receptionist use my existing phone number?', a: 'Yes. Ask your carrier about conditional forwarding for busy or unanswered calls. Save the current settings, dial from another phone and test both routes. Restore the original settings and call again to check the rollback.' },
   { q: 'How long does setup take?', a: 'Setup is planned to take two to four weeks from kickoff. Appointment booking alone can go live in under a week.' },
@@ -80,12 +80,12 @@ export default function AIReceptionist({ onCtaClick }: Props) {
           What &ldquo;managed&rdquo; means
         </h2>
         <p className="text-ink-2 text-base leading-relaxed mb-8">
-          Setup is the part most owners never get to. We do it once, with you, and then keep the agent accurate as your business changes.
+          You choose who takes urgent calls. We build the agent, connect your line and review test calls with you before you pay.
         </p>
         <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-line border border-line mb-8">
           {[
             ['Call mapping', 'Your call types, questions, answers and hand-off rules, written down with you.'],
-            ['Connections', 'Your calendar, CRM and phone line, connected and checked.'],
+            ['Connections', 'Phone and calendar on Starter. CRM sync from Growth.'],
             ['Voice and wording', 'A voice and greeting that fit your business.'],
             ['Test calls', 'Real test calls, awkward ones included, before a customer hears it.'],
             ['Running it', 'Transcripts read with you, mistakes fixed, changes made when your hours or prices change.'],

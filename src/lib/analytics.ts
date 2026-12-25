@@ -19,6 +19,19 @@ const publicPath = () => {
 };
 export const landingPage = publicPath();
 
+// Preserve only an allowlisted channel, never the referring URL or arbitrary campaign data.
+function discoveryChannel() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return '';
+  const sources = ['chatgpt.com', 'chat.openai.com', 'perplexity.ai', 'claude.ai', 'gemini.google.com', 'copilot.microsoft.com', 'google.com', 'bing.com'];
+  const tagged = new URLSearchParams(window.location.search).get('utm_source')?.toLowerCase();
+  if (tagged === 'chatgpt' || tagged === 'chatgpt.com') return 'chatgpt.com';
+  if (!document.referrer) return '';
+  const host = new URL(document.referrer).hostname;
+  return sources.find((domain) => host === domain || host.endsWith('.' + domain)) ?? '';
+}
+
+export const discoverySource = discoveryChannel();
+
 export type AnalyticsEvent =
   | 'generate_lead' // a booking or contact form was sent
   | 'contact_open' // a call-to-action opened the contact form
@@ -31,7 +44,7 @@ export function track(event: AnalyticsEvent, params: Record<string, string | num
   if (typeof window === 'undefined') return;
   window.dataLayer = window.dataLayer || [];
   // the object form is what Google Tag Manager's custom-event triggers read; gtag sends it to GA4 when loaded
-  const context = { ...params, landing_page: landingPage, page: publicPath() };
+  const context = { ...params, ...(discoverySource && { discovery_source: discoverySource }), landing_page: landingPage, page: publicPath() };
   window.dataLayer.push({ event, ...context });
   window.gtag?.('event', event, context);
 }

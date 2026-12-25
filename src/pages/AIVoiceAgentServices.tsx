@@ -10,10 +10,10 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
   return (
     <ServicePageLayout
       title="AI Voice Agents That Handle Calls Like Real Humans"
-      seoTitle="AI Voice Agent Agency for Businesses"
+      seoTitle="AI Voice Agent Agency for Custom Calls and CRM Setup"
       definition="An AI voice agent is software that holds a real phone conversation: it listens, works out what the caller needs, answers from your business information and takes actions such as booking an appointment or updating your CRM. Glitchtune's AI voice agent service designs, connects, tests and runs these agents for you, on inbound and outbound calls."
       subtitle="Tell us which calls take up your day and where they should end up. We build your agent, connect your tools and tune it as your business changes. Test it on your own line first."
-      metaDescription="Hire Glitchtune to design, connect and run your AI voice agent. Test booking, CRM updates and live transfers on your own calls before committing to setup."
+      metaDescription="Hire Glitchtune to build and manage an AI phone agent. Check lead qualification, HubSpot notes, calendar booking and live transfers."
       heroKeyword="AI Voice Agent Services"
       onCtaClick={onCtaClick}
     >
@@ -27,10 +27,10 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
             Start with three calls your staff know well. For a new enquiry, decide which details qualify someone for a meeting. For a booking, show us which calendar holds the real openings. For a complaint, name the person who should take over. These decisions give us a way to check the agent’s work before you send it regular traffic.
           </p>
           <p>
-            We map each call to an outcome, write the questions and check what your phone and calendar accounts allow. A booking needs a saved slot and a confirmation. A transfer needs someone at the other end. If the connection fails, the caller needs to know who will follow up and your team needs a callback number.
+            For a HubSpot example, try a returning caller who requests a sales demo. Ask to see the existing contact, the qualification notes and the invite in the owner’s calendar. Repeat the call with CRM write access disabled. Check who receives the callback request and how the team avoids a duplicate record when access returns.
           </p>
           <p>
-            Ask us to test a double booking, a caller who changes their mind and a transfer that goes unanswered. Compare the transcripts with what reached your team. After launch, send us the calls that missed the mark so we can adjust the rules. Ongoing tuning is included in the monthly plan.
+            For <a href="/use-cases/lead-qualification">sales qualification with CRM sync</a>, <a href="/pricing#growth">Growth</a> includes 4,000 minutes at $697 a month plus $2,497 for setup. We review calls with you and tune the agent after launch. If you already use a voice platform, confirm who owns the account, pays usage charges and fixes failed connections before you sign.
           </p>
         </div>
       </section>
@@ -38,7 +38,7 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
       {/* Key Capabilities */}
       <section className="mb-20">
         <h2 className="text-white text-3xl md:text-4xl mb-10" data-d="">
-          Enterprise capabilities that set us apart
+          What to test before you launch
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {[
@@ -46,7 +46,7 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
             { icon: Globe, title: 'Multi-Language on Custom Plans', desc: 'On the Custom plan, agents speak additional languages and switch between them mid-conversation, serving several markets from one platform.' },
             { icon: Clock, title: '24/7/365 Availability', desc: 'Choose the hours you need covered. Test the handoff at closing time, on weekends and when the holiday schedule changes.' },
             { icon: BarChart3, title: 'Call Review', desc: 'Match transcripts with the bookings, transfers and messages in your systems. Review calls that took the wrong turn with us.' },
-            { icon: Shield, title: 'Enterprise Security', desc: 'End-to-end encryption, PII handling protocols, and configurable data retention policies. Security documentation is available on request.' },
+            { icon: Shield, title: 'Enterprise Security', desc: 'Agree on which call details belong in your CRM, who may see them and how long records should stay available. Review our security information before sharing data.' },
             { icon: Users, title: 'Calls Answered in Parallel', desc: 'Several callers at once are answered together, with the same quality. Scale for seasonal peaks without provisioning or hiring.' },
           ].map((item) => (
             <div key={item.title} className="bg-night-1 border border-line rounded-none p-6 hover:border-amber/30 transition-colors">
@@ -66,7 +66,7 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
         <div className="space-y-8">
           {[
             { step: '01', title: 'Workflow Analysis', desc: 'We map your existing call flows, identify automation opportunities, and define success metrics. Our team analyzes call recordings, scripts, and escalation patterns to understand exactly how your agents operate today.' },
-            { step: '02', title: 'Agent Training', desc: 'Your custom AI agent is built with your brand voice, product knowledge, compliance requirements, and conversation protocols. We train on thousands of real interactions to ensure natural handling of edge cases.' },
+            { step: '02', title: 'Agent Training', desc: 'We use your approved wording, service details and escalation rules. Try a caller who changes the booking halfway through or asks a question outside the script.' },
             { step: '03', title: 'System Integration', desc: 'Connect to your CRM, calendar, ticketing system, payment processor, and telephony infrastructure. Our platform integrates with Salesforce, HubSpot, Zendesk, Twilio and other tools through their APIs.' },
             { step: '04', title: 'Staged Deployment', desc: 'Launch with a controlled percentage of calls, monitor performance against your KPIs, and expand coverage as confidence builds. Setup is planned to take two to four weeks from kickoff.' },
           ].map((item) => (
@@ -119,7 +119,7 @@ export default function AIVoiceAgentServices({ onCtaClick }: Props) {
             Whether an agent pays for itself depends on your call volume and on what a missed or slow call costs you. The comparison is simple because both sides are priced by time: a person is paid by the hour, and a Glitchtune plan by the minute, from $297 a month with 1,000 minutes included, plus a one-time $997 setup.
           </p>
           <p>
-            Cost is only part of it. An agent answers on the first ring at any hour, follows the same process on every call and never puts a caller on hold, so calls that used to reach voicemail end with a booking or a logged request.
+            If you already operate a staffed desk, <a className="text-amber underline" href="/compare/ai-voice-agents-vs-call-centers">compare call center costs</a> with the minutes you can move to the agent. Count the time your staff still spend on transfers and callbacks.
           </p>
           <p>
             The surest way to know is to test it. We build a free proof-of-concept agent for your calls, you try it on real calls, and the transcripts show what it handled before you commit anything. For a quick estimate first, try the{' '}<a className="text-amber underline" href="/tools/missed-call-calculator">missed-call calculator</a>.

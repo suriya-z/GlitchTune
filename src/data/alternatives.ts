@@ -214,7 +214,7 @@ const detail: Record<string, Detail> = {
         h: 'A first year, added up',
         p: [
           'Take 300 calls a month at about three minutes each, which is 900 minutes. Smith.ai’s AI Receptionist at 300 calls is $500 a month, or $6,000 a year. Its human Pro plan is $2,100 a month, or $25,200 a year, before per-call add-ons. Glitchtune’s Starter plan is $297 a month plus $997 setup: $4,561 in the first year and $3,564 a year after that.',
-          'The three-minute average is an assumption. If your calls are longer, minutes run out sooner on a per-minute plan and per-call pricing looks better. If they are shorter, the reverse. Use your own phone records.',
+          'At two minutes per call, 300 calls use 600 minutes and Starter still costs $4,561 in year one. At five minutes, 1,500 minutes adds $210 a month in overage. That brings Starter to $507 a month and $7,081 in year one. Check the cost of booking and staffed transfers on your Smith.ai quote. Glitchtune transfers to your own staff.',
         ],
       },
       {

@@ -61,6 +61,9 @@ export default function ServicePageLayout({
     isRelatedTo: { '@id': 'https://glitchtune.com/#service' },
     url: canonicalUrl,
     serviceType: heroKeyword,
+    mainEntityOfPage: { '@id': canonicalUrl + '#webpage' },
+    ...(location.pathname === '/ai-receptionist' && { offers: { '@id': 'https://glitchtune.com/pricing#starter' } }),
+    ...(location.pathname === '/ai-voice-agent-services' && { offers: { '@id': 'https://glitchtune.com/pricing#growth' } }),
     areaServed: [
       { '@type': 'Country', name: 'United States' },
       { '@type': 'Country', name: 'Canada' },
