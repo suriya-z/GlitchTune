@@ -18,7 +18,7 @@ export const blogPostPaths = [
 const SOLUTIONS_LASTMOD = '2026-12-25';
 
 export const pages: SitePage[] = [
-  { path: '/', lastmod: '2026-12-25' },
+  { path: '/', lastmod: '2026-12-26' },
   { path: '/pricing', lastmod: '2026-12-25' },
   { path: '/ai-receptionist-cost', lastmod: '2026-12-25' },
   { path: '/free-test-agent', lastmod: '2026-12-25' },

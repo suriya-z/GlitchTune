@@ -106,7 +106,7 @@ VOICE     [ h2 (1-7)                              text + link (9-12)     ]
           mark. (A slate line with take number, direction and time was tried and dropped.) While a voice
           speaks, its words come up in ink and the print is drawn from the live audio; it stays after.
           The emotion is sent with the line, never shown. Phone: the calls become pills over the sheet.
-JOBS      paper: [ h2 (1-8) text (10-12) ]  index rows (1-7) | the row's sample call (9-12)
+JOBS      paper: [ h2 (1-8) text (10-12) ]  index rows (1-6) | the row's sample call (7-12)
 PRICING   paper: [ h2 | text ]  three columns, the middle one black
 SETUP     paper, about one screen, still: [ label / h2 / text, centred ]
           [ 1 Analyze | 2 Build | 3 Integrate | 4 Launch ] pill tabs
@@ -121,7 +121,7 @@ SETUP     paper, about one screen, still: [ label / h2 / text, centred ]
 QUESTIONS [ sticky h2, link, tool marks (1-4) ] [ accordion (6-12) ]
 BOOKING   [ h2, text, facts (1-5) ] [ booking widget (7-12) ]
 FOOTER    still, no motion, one screen on a desktop. Night ground:
-          [ h2 in serif italic, text, phone, email, button (1-4) ] [ Services | Resources | Company (6-12) ]
+          [ h2, text, phone, email, button (1-4) ] [ Services | Resources | Company (6-12) ]
           [ Glitchtune, heavy, about three quarters of the measure, centred ]
           [ legal | back to the top ]
           Below 900px the lead block stands above the three columns and the name takes the full
@@ -165,7 +165,7 @@ short columns of pages, the name large underneath, all on the night ground.
 - **One screen.** About 680px tall at 1340px wide. Anything added has to keep it there.
 - **The index lists pages only:** Services (five), Resources (FAQ and the two comparisons), Company
   (Pricing, Blog) and one link to the voice demo. The home page's sections are not listed.
-- **Type:** the h2 is the system serif in italic (Georgia; no font file is loaded for it). The name
+- **Type:** the h2 and the name are both Archivo (the h2 was a serif italic until 2026-12-26). The name
   is Archivo at its normal width, weight 900, in the logo's own capitalisation. The wide capitals
   the rest of the site uses for display are not used here: the client rejected them in the footer.
 - The name is fitted with container units (`100cqw` over its width in em, 5.24). If the name's
@@ -197,8 +197,9 @@ short columns of pages, the name large underneath, all on the night ground.
 - The scroll-played sample call ("One call, start to finish") and the amber statement ("Never miss
   a call"): the client found both useless. The voice demo now runs straight into the jobs index.
 - The "Stop card fraud" row of the jobs index.
-- The hero has one button, "CALL NOW", which starts the live call with the agent. The nav button
-  reads "Book a Demo" and goes to the booking section.
+- The hero has one button, "Talk to the agent", which starts the live call in the browser (it was "CALL NOW",
+  which read as dialling a phone). The free test agent is a text link beside it, and the nav button for it is
+  outlined, so the first screen has one main action.
 
 ## Genericness test
 

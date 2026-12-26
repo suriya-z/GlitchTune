@@ -549,7 +549,8 @@ html.lenis body {
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 1rem 1.75rem;
 }
 .hero__scene {
   position: relative;
@@ -969,7 +970,7 @@ html:not(.motion) .cal__stamp {
   column-gap: var(--gutter);
   align-items: baseline;
   padding-block: clamp(1.1rem, 2.6vh, 1.75rem);
-  width: calc(7 / 12 * 100%);
+  width: calc(50% - var(--gutter) / 2);
 }
 .job__name {
   grid-column: 1 / -1;
@@ -1005,7 +1006,7 @@ html:not(.motion) .cal__stamp {
   transition: transform 0.45s var(--ease);
 }
 .job__text {
-  grid-column: 1 / span 9;
+  grid-column: 1 / span 11;
   margin-top: 0.6rem;
   color: var(--muted);
   max-width: 46ch;
@@ -1039,7 +1040,7 @@ html:not(.motion) .cal__stamp {
   top: clamp(1.1rem, 2.6vh, 1.75rem);
   right: 0;
   z-index: 2;
-  width: calc(4 / 12 * 100% - var(--gutter) / 2);
+  width: calc(50% - var(--gutter) / 2);
   display: grid;
   gap: 0.9rem;
   padding: 1.5rem;
@@ -1097,8 +1098,10 @@ html:not(.motion) .cal__stamp {
   border-bottom: 1.5px solid var(--fg);
 }
 .plan {
+  /* the three plans share their rows, so a longer description in one keeps every price on one line */
   display: grid;
-  grid-template-rows: auto auto auto 1fr auto;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
   row-gap: 1.25rem;
   padding: clamp(1.25rem, 2.2vw, 2rem);
   border-left: 1px solid var(--line);
@@ -2266,11 +2269,7 @@ html:not(.motion) .band:not(.is-shown) {
   width: min(100%, 23rem);
   padding: 1rem 1.1rem;
   border: 1px solid rgb(10 10 10 / 0.08);
-  border-radius: 14px;
   background: #fff;
-  box-shadow:
-    0 1px 2px rgb(10 10 10 / 0.06),
-    0 14px 30px -18px rgb(10 10 10 / 0.3);
   color: #0a0a0a;
   font-size: 0.875rem;
   line-height: 1.4;
@@ -2426,7 +2425,6 @@ html:not(.motion) .band:not(.is-shown) {
   width: 3.25rem;
   height: 3.25rem;
   border: 1px solid rgb(10 10 10 / 0.08);
-  border-radius: 12px;
   background: #fff;
 }
 .how-hub__tool img {
@@ -3285,12 +3283,10 @@ html:not(.motion) .band:not(.is-shown) {
 
 /* who to reach */
 .foot__head {
-  font-family: Georgia, 'Times New Roman', serif;
   font-size: clamp(1.9rem, 1.3rem + 1.6vw, 2.75rem);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-variation-settings: 'wdth' 100, 'wght' 720;
 }
 .foot__pitch {
   max-width: 34ch;

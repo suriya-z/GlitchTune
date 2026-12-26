@@ -153,8 +153,10 @@ const Page = memo(function Page({ onStartCall }: { onStartCall: () => void }) {
               The done-for-you voice system that books, sells and supports for your business, around the clock.
             </p>
             <div className="hero__actions" data-reveal data-intro data-delay="0.5">
-              <Btn label="CALL NOW" onClick={onStartCall} />
-              <Btn href="/free-test-agent" label="Get a free test agent" variant="ghost" />
+              <Btn label="Talk to the agent" onClick={onStartCall} />
+              <a className="link" href="/free-test-agent">
+                Get a free test agent
+              </a>
             </div>
           </div>
 

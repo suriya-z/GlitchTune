@@ -137,7 +137,7 @@ function SiteNav({ onCta }: { onCta: () => void }) {
         <div className="nav__actions">
           {/* a link to the page that explains the test, so it works before the script loads; with it, the form opens here */}
           <a
-            className="btn btn--s nav__cta"
+            className="btn btn--ghost btn--s nav__cta"
             href="/free-test-agent"
             data-own-click
             onClick={(e) => {
