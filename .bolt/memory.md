@@ -2,7 +2,7 @@
 
 ## Product intent & audience
 
-- Node.js starter scaffolded with vite-react; evolved into glitchtune.com, a ~39-page static site (incl. a healthcare page, AI receptionist blog post, and a custom 404) with voice functionality via a Supabase edge function.
+- Node.js starter scaffolded with vite-react; evolved into glitchtune.com, a ~50-page static site (incl. a healthcare page, AI receptionist blog post, custom 404) with voice functionality via a Supabase edge function.
 - Audience: end visitors of glitchtune.com; user works on content/SEO as well as code.
 - `/ai-call-automation` leads the service pages with a concrete "rescheduling" example workflow replacing the former generic intro copy.
 
@@ -26,17 +26,19 @@
 - Workflow: user edits code directly on GitHub; changes sync into Bolt automatically, but Bolt cannot pull on demand. Bolt edits must reach GitHub before user edits there, or sync can revert them. When asked to "update from GitHub", build with what's in Bolt and ask the user what changed if something's missing.
 - Deployment: Netlify builds from GitHub; live site only updates after a Netlify rebuild. User approves publish explicitly (e.g. "do not publish yet").
 - User supplies patches; apply cleanly to named files, preserving newer work, then run `npm run typecheck` and `npm run build` and point to preview.
-- SEO hygiene: keep `metaDescription` under ~160 chars (Google truncates); bump `pages.ts` lastmod dates alongside content edits.
-- Voice backend: Supabase edge function, model "sonic-3.6"; redeployed from Bolt-side code to keep live Supabase matching the repo.
-- Build uses fast browserless prerender; ~39 pages generated plus 404 page; custom page-checker script validates built pages.
+- SEO hygiene: keep `metaDescription` under ~160 chars (Google truncates); bump `pages.ts` lastmod dates alongside content edits. New from GitHub: a search-engine update notification script (dry-run by default, only sends when explicitly run post-launch) plus its site-verification file (meant to be public, no secret).
+- Voice backend: Supabase edge function; keep live Supabase matching the repo by redeploying from Bolt-side code.
+- Build uses fast browserless prerender (~50 pages + 404); custom page-checker script validates built pages.
+- Code rule: only one "ignore this check" comment allowed; two currently exist (one in the voice demo box flagged for removal on request).
 - `.bolt/prompt` holds authoritative design/stack instructions; not restated here.
 
 ## Open questions & assumptions
 
-- Unresolved: whether the latest GitHub edits are actually present in Bolt after the last sync (user asked to update from GitHub; not confirmable from Bolt's side).
+- Resolved: latest GitHub edits are now in Bolt (verified via build; user asked to check GitHub and new files arrived).
+- Unresolved: whether to remove the duplicate "ignore this check" comment in the voice demo box.
 - Unresolved: `/ai-call-automation` preview check — rescheduling example present and "book a demo for your call flow" anchor lands correctly (timing risk).
 - Unresolved: homepage wave removal/spacing, centred mobile hero, hero animation tuning not yet reviewed in a browser.
 - Unresolved: healthcare page meta description is 175 chars (may be truncated); user hasn't confirmed shortening it.
 - Unresolved: Supabase voice function not yet confirmed working end-to-end on a real call.
-- Unresolved: patched changes not yet published/pushed to GitHub; nothing published as of last turn.
+- Unresolved: nothing published as of last turn; page checker reported 3 warnings, 0 errors.
 - Assumption: GitHub ↔ Bolt sync and Netlify deploys from the same repo remain source of truth; Supabase functions deployed from Bolt-side code.
