@@ -22,7 +22,7 @@ export const pages: SitePage[] = [
   { path: '/pricing', lastmod: '2026-12-25' },
   { path: '/ai-receptionist-cost', lastmod: '2026-12-25' },
   { path: '/free-test-agent', lastmod: '2026-12-25' },
-  { path: '/demo', lastmod: '2026-12-20' },
+  { path: '/demo', lastmod: '2026-12-26' },
   { path: '/how-it-works', lastmod: '2026-12-20' },
   { path: '/ai-voice-agent-services', lastmod: '2026-12-25' },
   { path: '/ai-phone-agent', lastmod: '2026-12-25' },

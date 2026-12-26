@@ -3255,6 +3255,171 @@ html:not(.motion) .band:not(.is-shown) {
   }
 }
 
+/* ---- the demo page: one agent to call beside the diary it writes in, then three sample calls side by side ---- */
+.hear__title {
+  max-width: 21ch;
+  margin-left: -0.04em;
+  font-size: clamp(2.4rem, 1rem + 5.4vw, 6.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variation-settings: var(--set-mega);
+}
+.hear__first {
+  align-items: start;
+  row-gap: 2.5rem;
+  margin-top: clamp(1.75rem, 5vh, 3rem);
+}
+.hear__copy {
+  grid-column: 1 / span 4;
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+.hear__h {
+  font-size: clamp(1.4rem, 1.1rem + 0.9vw, 1.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'wdth' 106, 'wght' 700;
+}
+.hear__note {
+  color: var(--muted);
+  font-size: var(--t-s);
+}
+.hear__shot {
+  grid-column: 5 / -1;
+}
+.hear__shot img {
+  width: 100%;
+  height: auto;
+}
+.hear__shot figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+.hear__ways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(2.5rem, 7vh, 4rem);
+  border-top: 1.5px solid var(--fg);
+}
+.hear__ways > li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.5rem clamp(1rem, 1.6vw, 1.75rem) 0;
+  border-left: 1px solid var(--line);
+}
+.hear__ways > li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.hear__ways p {
+  max-width: 40ch;
+  color: var(--muted);
+}
+.hear__ways .link {
+  margin-top: auto;
+}
+.hear__passed {
+  padding-bottom: 1.25rem;
+}
+.hear__passed p + p {
+  margin-top: 0.6rem;
+}
+.hear__label {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+/* the three calls share their rows, so titles, results and hand-off rules line up across them */
+.hear__calls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  column-gap: clamp(1.5rem, 3vw, 3.5rem);
+}
+.hear__calls > li {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1.5px solid var(--fg);
+}
+.hear__call-head {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  justify-items: start;
+}
+.hear__calls ol {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+.hear__calls .sol-say {
+  max-width: 94%;
+  font-size: var(--t-body);
+  line-height: 1.4;
+}
+.hear__calls .sol-done {
+  margin-top: 0;
+}
+.hear__calls .sol-done li {
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+}
+.hear__calls .sol-done li span:last-child {
+  grid-column: 2;
+}
+.hear__person .data {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+}
+.hear__own {
+  grid-column: 1 / span 7;
+}
+.hear__own-copy {
+  grid-column: 9 / -1;
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+@media (max-width: 1023px) {
+  .hear__copy,
+  .hear__shot,
+  .hear__own,
+  .hear__own-copy {
+    grid-column: 1 / -1;
+  }
+  .hear__own-copy {
+    margin-top: 1.5rem;
+  }
+  .hear__calls {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 3rem;
+  }
+}
+@media (max-width: 639px) {
+  /* the right half of the diary, where the new visit is, at a size that can be read */
+  .hear__shot img {
+    aspect-ratio: 7 / 6;
+    object-fit: cover;
+    object-position: 100% 100%;
+  }
+  .hear__ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hear__ways > li {
+    padding: 1.5rem 0;
+    border-left: 0;
+  }
+  .hear__ways > li + li {
+    border-top: 1px solid var(--line);
+  }
+}
+
 /* ---- footer: one compact screen, and still. Who to reach on the left, three short columns of
    pages on the right, the name set large under them. ---- */
 .foot {

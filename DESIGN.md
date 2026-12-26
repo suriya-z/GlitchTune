@@ -192,6 +192,16 @@ short columns of pages, the name large underneath, all on the night ground.
 - A new page needs an entry in both data files, in `scripts/generate-routes.js`,
   `scripts/prerender.js` and `public/sitemap.xml` (the host serves a 404 for a route with no file).
 
+## Demo page
+
+- Laid out on the full grid like the solution pages (`src/pages/Demo.tsx`, `.hear` in `site.css`), at the client's
+  request: the earlier 768px column in the middle left wide empty margins.
+- First screen: the title across the page, then one agent to call (1-4) beside a picture of the diary it writes in
+  (5-12). It has one button. The general agent, the phone line and the five voices follow as three ruled columns.
+- The diary picture (`public/images/dental-diary.webp`) is a capture of the dental agent's own screen after a scripted
+  call. Retake it when that screen changes.
+- Do not name the suppliers behind the agent on this page.
+
 ## Removed at the client's request
 
 - The scroll-played sample call ("One call, start to finish") and the amber statement ("Never miss

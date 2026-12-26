@@ -1,5 +1,5 @@
 type Common = { label: string; variant?: 'solid' | 'ghost'; small?: boolean; arrow?: boolean };
-type Props = Common & ({ href: string; onClick?: undefined } | { href?: undefined; onClick: () => void });
+type Props = Common & ({ href: string; onClick?: () => void } | { href?: undefined; onClick: () => void });
 
 /** The one button: the fill sweeps across and the label widens into tune. A link when it has an href. */
 export default function Btn({ label, variant = 'solid', small, arrow = true, href, onClick }: Props) {
@@ -17,7 +17,7 @@ export default function Btn({ label, variant = 'solid', small, arrow = true, hre
     </>
   );
   return href !== undefined ? (
-    <a className={className} href={href}>
+    <a className={className} href={href} onClick={onClick}>
       {inner}
     </a>
   ) : (

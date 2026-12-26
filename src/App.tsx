@@ -98,7 +98,7 @@ function App() {
           <Route path="/compare/ai-receptionist-vs-answering-service" element={<Inner><CompareReceptionistVsAnsweringService onCtaClick={openContact} /></Inner>} />
           <Route path="/compare/build-vs-buy-ai-receptionist" element={<Inner><CompareBuildVsBuy onCtaClick={openContact} /></Inner>} />
           <Route path="/ai-receptionist-cost" element={<Inner><AIReceptionistCost onCtaClick={openContact} /></Inner>} />
-          <Route path="/demo" element={<Inner><Demo onCtaClick={openContact} /></Inner>} />
+          <Route path="/demo" element={<Shell><Demo onCtaClick={openContact} /></Shell>} />
           <Route path="/how-it-works" element={<Inner><HowWeWork onCtaClick={openContact} /></Inner>} />
           <Route path="/free-test-agent" element={<Inner><FreeTestAgent onCtaClick={openContact} /></Inner>} />
           {alternativePages.map(({ path, Page }) => (
