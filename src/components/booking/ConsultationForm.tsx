@@ -90,7 +90,10 @@ export default function ConsultationForm({ selectedDate, selectedTime, onBack }:
       current_crm: currentCrm.trim(),
       ai_voice_goals: aiVoiceGoals.trim(),
       ideal_outcome: idealOutcome.trim(),
-      selected_date: selectedDate.toISOString().split('T')[0],
+      // the day the visitor picked, in their own time zone: toISOString() would shift it to the UTC day
+      selected_date: [selectedDate.getFullYear(), selectedDate.getMonth() + 1, selectedDate.getDate()]
+        .map((n) => String(n).padStart(2, '0'))
+        .join('-'),
       selected_time: selectedTime,
       timezone,
     });
